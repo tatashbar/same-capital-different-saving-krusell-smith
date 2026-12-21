@@ -1,0 +1,4 @@
+adjusted lower and upper squared margins, rounded down 26219 3585430 thousandths
+ratios and sensitivity passed
+raw cap, bias floor 7380947 309
+tail upper millionths, projected bias lower, squared cap upper 110082 87 8500641

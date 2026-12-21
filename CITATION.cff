@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Same capital, different saving: believed to 0.003%, proved to 0.1%. What can actually be proved about approximate aggregation in the Krusell-Smith economy"
+authors:
+  - family-names: "Atashbar"
+    given-names: "Tohid"
+    orcid: "https://orcid.org/0009-0006-9907-2777"
+version: "1.0"
+date-released: "2026-12-21"
+license: CC-BY-4.0
+repository-code: "https://github.com/tatashbar/same-capital-different-saving-krusell-smith"
+abstract: "Krusell and Smith (1998) found that in their benchmark economy with uninsured job risk, next quarter's capital can be forecast from current capital and the regime alone: for their fitted rule they report an in-sample accuracy of about 0.003%, from simulations of a computed approximate solution. That is a measurement, not a theorem. We ask what can be proved for every strictly stationary sequential equilibrium of the benchmark, a class, shown to be nonempty, whose public state may include the wealth distribution and the contingent tree of future capital. Capital stays in (36.23, 50.30]. No log-linear rule with slopes near those reported in the literature is exact, whatever its intercepts. A reference log-linear rule has long-run root mean square log error, bias included, above 3.480 ppm (aggregate tests alone cannot lift this floor above 3.879 ppm) and at most 1,424 ppm (0.15%). An explicit adjusted rule that uses only capital and the regime has error at most 995 ppm (0.0995%); no floor is proved for it. With positive probability the reference rule misses next capital by more than 744 ppm in a single quarter. Most proofs are computer-assisted. Not proved: uniqueness, and an equilibrium that depends on the regime and the wealth distribution alone. The results have not yet been peer reviewed."
+keywords:
+  - "Krusell-Smith economy"
+  - "approximate aggregation"
+  - "incomplete markets"
+  - "forecast error bounds"
+  - "computer-assisted proof"

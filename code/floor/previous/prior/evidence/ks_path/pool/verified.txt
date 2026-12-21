@@ -1,0 +1,13 @@
+initial elasticity margin (billionths, down) 4150952
+elasticity step margin (billionths, down) 2429708
+marginal pooled consumption margin (billionths, down) 671282
+return term margin (billionths, down) 178759
+conditional loss scale margin (billionths, down) 1152062
+conditional loss 0 0 billionths (down) 47390
+conditional loss 0 1 billionths (down) 13623
+job spread 0 margin (billionths, down) 17070
+bias 0 margin (billionths, down) 677
+conditional loss 1 0 billionths (down) 61420
+conditional loss 1 1 billionths (down) 16912
+job spread 1 margin (billionths, down) 27026
+bias 1 margin (billionths, down) 140

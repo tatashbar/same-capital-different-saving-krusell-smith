@@ -1,0 +1,25 @@
+return below 1.014 margin lower bound in billionths 3179300
+return above .99 margin lower bound in billionths 1644150
+wage below 4.2 margin lower bound in billionths 254719290
+wage/return first four steps margin lower bound in billionths 69364565
+wage/return remaining steps margin lower bound in billionths 19262575
+return below 1.014 margin lower bound in billionths 914590
+return above .99 margin lower bound in billionths 2696450
+wage below 4.2 margin lower bound in billionths 267454580
+wage/return first four steps margin lower bound in billionths 78501797
+wage/return remaining steps margin lower bound in billionths 30498333
+tangent stock increment below 3 margin lower bound in billionths 457836239
+tangent stock increment below 3 margin lower bound in billionths 450715728
+cash coefficient margin lower bound in billionths 368172
+wage coefficient margin lower bound in billionths 84490979
+small-asset ratio constant margin lower bound in billionths 150505050505
+large-asset ratio constant margin lower bound in billionths 225448660714
+geometric factor margin lower bound in billionths 1100000
+final asset margin lower bound in billionths 342832659
+ratio coefficient margin lower bound in billionths 37950475
+bad return cap margin lower bound in billionths 179300
+bad wage floor margin lower bound in billionths 3523230
+top wealth contradiction margin lower bound in billionths 15700000
+excess return bound margin lower bound in billionths 54
+potential derivative allowance margin lower bound in billionths 55618134000
+perturbed drift margin margin lower bound in billionths 177174000

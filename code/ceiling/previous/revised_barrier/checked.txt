@@ -1,0 +1,12 @@
+pointwise margin 0 in 1e-10 508387850
+pointwise margin 1 in 1e-10 10658020
+pointwise margin 2 in 1e-10 38513
+pointwise margin 3 in 1e-10 36466434
+period 2670 active 390
+missing mass in 1e-12 up 44
+mean stock center in 1e-10 397295628404
+mean log lower in 1e-10 36808413987
+mean log upper in 1e-10 36816986770
+weighted drift in 1e-10 703022
+earlier drift in 1e-10 48294573
+fitted ppm squared 1363456

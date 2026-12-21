@@ -1,0 +1,4 @@
+Outer harmonic comparison in 1e-10 units, minimum spread, maximum spread, maximum level 150611240 166128679 33462552155
+Saving curvature above .05 rounded up 21457
+Second derivative bounds rounded up, stock and saving 5345 50341
+Stock knots D at zero, scale 10000000000000 lower 117011121 upper 154325406

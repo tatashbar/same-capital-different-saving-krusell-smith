@@ -1,0 +1,9 @@
+main 3000 dates, zero input U E and slope (billionths) 33280574374 33281163233 1181613324
+main 9501 dates, zero input U E and slope (billionths) 34281664765 34281679891 49541213
+terminal upper and contradiction margin (billionths) 36439199113 864800887
+gap 15000 dates, zero input U E and slope (billionths) 35793010852 35793010939 1116492622
+gap 23001 dates, zero input U E and slope (billionths) 35795791067 35795791165 14303675
+terminal upper and contradiction margin (billionths) 36422292127 962707873
+wide 15000 dates, zero input U E and slope (billionths) 35872730692 35872730778 1116492622
+wide 26001 dates, zero input U E and slope (billionths) 35873044728 35873044729 2792471
+terminal upper and contradiction margin (billionths) 36208141249 1176858751

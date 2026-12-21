@@ -1,0 +1,10 @@
+Lower margins at scale 100000000000000 {('harmonic', 0): 2302354801, ('arithmetic', 0): 161188691915, ('V', 0): 2983721018829, ('P', 0): 2895499947040, ('U', 0): 26021696060478, ('harmonic', 1): 1687564237, ('arithmetic', 1): 243692143499, ('V', 1): 2695404615772, ('P', 1): 2614139050660, ('U', 1): 21098954100868}
+tail units 889 0 0 11090284415 17925409220
+tail units 889 0 1 1597055519 837597207
+loss bound in billionths, rounded up 738272
+tail units 889 1 0 11517479716 18599488035
+tail units 889 1 1 2172582521 1221436779
+loss bound in billionths, rounded up 535395
+CDF and integrated harmonic bounds passed
+Equality endpoint passed
+Rare perturbation, time windows, collision interval and mean passed

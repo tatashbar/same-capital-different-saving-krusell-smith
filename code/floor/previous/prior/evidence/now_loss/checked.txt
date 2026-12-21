@@ -1,0 +1,4 @@
+minimum harmonic knot enclosure {'H': 285358}
+12 50 350 150413 624449
+aggregate and harmonic minima {'H': 285358, ('transfer', 0): 241448896409, ('V', 0): 362688565007, ('U', 0): 27583074999995, ('transfer', 1): 167868429954, ('V', 1): 279591343715, ('U', 1): 22841298638657}
+run coverings and allocation checks passed

@@ -1,0 +1,7 @@
+regime 0 slack after interpolation in billionths 177
+regime 1 slack after interpolation in billionths 279
+minimum stationary mean 70229/1790
+mean 39.3 error ppm 59
+mean 39.5 error ppm 238
+mean 40 error ppm 1371/2
+mean 40.35 error ppm 3995/4

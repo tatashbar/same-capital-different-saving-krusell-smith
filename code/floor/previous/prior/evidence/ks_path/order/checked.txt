@@ -1,0 +1,9 @@
+Unrestricted floor bad-run band 0 drift upper millionths 30221506
+Unrestricted floor bad-run band 1 drift upper millionths 27290211
+Unrestricted floor bad-run band 2 drift upper millionths 28024600
+Unrestricted floor bad-run band 3 drift upper millionths 25957184
+Unrestricted floor bad-run band 4 drift upper millionths 26753060
+Unrestricted floor bad-run band 5 drift upper millionths 24500576
+Unrestricted floor bad-run band 6 drift upper millionths 26524111
+Unrestricted floor bad-run band 7 drift upper millionths 23103916
+Unrestricted floor bad-run band 8 drift upper millionths 13326568

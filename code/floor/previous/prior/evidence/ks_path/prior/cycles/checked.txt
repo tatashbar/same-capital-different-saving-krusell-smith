@@ -1,0 +1,6 @@
+Log sensitivity <= .0793
+Two-cycle coefficient 604/625
+Low bad two-cycle estimates passed.
+Finite amplification, word length 1 factor 37/10 contradiction coefficient 6097/6250
+Finite amplification, word length 2 factor 3/2 contradiction coefficient 468915603849/500000000000
+Finite amplification, word length 3 factor 21/20 contradiction coefficient 9847227680829/10000000000000

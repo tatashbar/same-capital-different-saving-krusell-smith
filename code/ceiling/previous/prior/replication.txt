@@ -1,0 +1,316 @@
+All copies of shared tables agree.
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+=== basis ===
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+asset <= 200, regime 0 spread ceiling in units 1e-8 236927470
+asset <= 200, regime 1 spread ceiling in units 1e-8 235473172
+asset >= 200, max ratio excess times 1e8, rounded up 4931779
+scale margin, billionths down 1512733
+0 0 conditional loss floor in billionths 54826
+0 1 conditional loss floor in billionths 18563
+0 bias test margin in billionths down 17
+1 0 conditional loss floor in billionths 63790
+1 1 conditional loss floor in billionths 19292
+1 bias test margin in billionths down 37
+job spread margin in billionths 0 4513
+job spread margin in billionths 1 1023
+conditional losses, billionths [[57224, 19072], [66715, 19830]]
+spreads 1 50390 39910
+spreads 2 50891 40228
+spreads 3 51140 40354
+spreads 4 51263 40408
+effective losses, billionths [[61643, 20461], [71877, 21275]]
+All transfer inequalities passed
+All tangent checks passed
+Regime 0 Euler margin, billionths 16
+Regime 1 Euler margin, billionths 17
+Mean log stock floor, units of 1e-9 3670900481
+1 37 39 374052 22 2500
+1 37 38 374154 27 2514
+1 37 37 374289 33 2501
+0 34 36 358929 33 2513
+0 35 36 359177 27 2510
+0 36 36 359443 22 2510
+=== lower ===
+Stage 0 updates: 150
+Stage 0 updates: 300
+Stage 0 updates: 450
+Stage 0 updates: 600
+Stage 0 updates: 750
+Stage 1 updates: 150
+Stage 1 updates: 300
+Stage 1 updates: 450
+Stage 1 updates: 600
+shape margins, numerator floor 724519/850000 curvature margin 7042687/42006150000
+max landing 5030047/100000 ceiling 252/5
+1812 221759 388242 6074 4963
+1850 207955 374008 6298 5155
+1900 190631 355933 6607 5418
+2000 151516 316141 7083 5833
+2100 109308 273735 7459 6169
+2200 64765 229400 7763 6449
+2300 13733 179417 7915 6598
+2400 -67747 100277 7432 6142
+2500 -158999 13472 6803 5582
+max landing 25140187/500000 ceiling 503/10
+1812 212100 380555 5807 4751
+1850 199081 366957 6058 4964
+1900 183162 349972 6410 5261
+2000 145422 311278 6931 5712
+2100 104129 269590 7335 6070
+2200 60203 225737 7660 6365
+2300 11156 177387 7859 6554
+2400 -69774 98842 7389 6112
+2500 -160847 12204 6766 5557
+max landing 25140109/500000 ceiling 503/10
+1812 210584 379383 5765 4719
+1850 197857 365988 6025 4938
+1900 182251 349246 6387 5242
+2000 144743 310737 6914 5698
+2100 103548 269145 7322 6059
+2200 59731 225351 7649 6357
+2300 10932 177187 7854 6549
+2400 -69974 98710 7385 6109
+2500 -161095 12037 6761 5553
+Final stock height 503/10
+Improved increments in millionths
+1811 1812 203584 373827
+1850 1851 197857 365988
+1900 1901 182251 349246
+2000 2001 144743 310737
+2100 2101 103548 269145
+2200 2201 59731 225351
+2300 2301 10932 177187
+2400 2401 -69974 98710
+2500 2501 -161095 12037
+=== euler ===
+Cells 1468 Scaled regime bounds and left stock indices [(3645460171372, 2071), (3733482614158, 2083)]
+Mean log K upper in trillionths 3689471392765
+=== extension ===
+Matched all 19084 conditional drift rows with inherited CDFs.
+=== proof ===
+Upper bounds on curvature costs in thousandths (rounded up), q and K: 19835734 3818246
+Scale 10000000000000 cells 704 subdivisions 8 512 sectors 32
+fitted
+previous regime 0 scaled maximum 54375969511141 stock index 1883
+previous regime 1 scaled maximum 28970182383623 stock index 2323
+stock allowance 39062500000 next capital allowance 16784667969 scaled MSE upper 41728923115351
+RMSE ppm 2043 scaled slack in ppm squared 9566884649000000
+adjusted
+previous regime 0 scaled maximum 100620714787977 stock index 1934
+previous regime 1 scaled maximum -52257631283804 stock index 1817
+stock allowance 39062500000 next capital allowance 16784667969 scaled MSE upper 24237388920056
+RMSE ppm 1557 scaled slack in ppm squared 5101079944000000
+fitted MSE upper in 1e-7 squared ppm 41728923115351 slack in same units 9566884649
+adjusted MSE upper in 1e-7 squared ppm 24237388920056 slack in same units 5101079944
+Ceiling ratios, price sensitivity test and obstruction margins verified.
+=== mpc ===
+Cash MPC upper bounds in millionths. Columns B0 B1 G0 G1. Ratio excesses in millionths.
+1 393527 214717 492891 204638 3925414 3018675
+2 333265 161181 396371 151514 1929643 1440149
+3 285856 132141 319960 123800 1274191 944185
+5 214619 100430 214315 94227 779436 600607
+7 166078 82771 153966 78126 592560 495508
+8 148098 76232 133567 72233 514351 472750
+10 120131 66033 105285 63231 401325 455546
+12 99516 58552 86781 56363 319666 370695
+15 78038 50338 68380 48823 234453 270883
+18 63657 44482 56529 43356 179849 206513
+20 56757 41449 50957 40500 153788 176406
+25 44967 35929 41440 35350 110133 125815
+30 37899 32157 35716 31751 85269 96954
+35 33343 29446 31908 29183 69909 79238
+40 30199 27440 29200 27237 59789 67619
+50 26225 24708 25685 24578 47524 53606
+60 23888 22944 23583 22858 40539 45654
+80 21166 20650 21002 20591 32488 36522
+100 19572 19243 19461 19193 27760 31202
+150 17482 17346 17432 17318 21267 23873
+200 16410 16338 16380 16317 17716 19878
+300 15252 15217 15234 15202 13662 15325
+400 14533 14510 14517 14497 11224 12581
+=== poor ===
+Prior increments and 50.9
+Cutoff, horizon, no mean premise ppm, with mean premise ppm, slope in ppm per stock unit, B and G intercepts in ppm
+1 14 4096 3363 100 3740 2986
+3 25 24074 21064 550 21439 20689
+5 32 73648 66902 1250 67495 66310
+7 40 175091 164329 1550 165196 163462
+10 55 495565 478371 2700 479355 477388
+12 55 843358 815057 6900 817325 812788
+Regime, cutoff, population ppm, wealth ppm, consumption ppm, unemployed CDF ppm, employed CDF ppm
+B 1/2 5286 56 1629 31715 2350
+B 1 10281 216 3811 60592 4691
+B 2 26367 1123 13858 122130 15727
+B 3 49959 3202 31449 191185 34267
+B 4 84962 7299 60254 271050 64286
+B 5 133106 14458 102717 355124 108438
+B 6 196611 25765 161653 449303 168534
+B 7 277488 42842 239406 546906 247552
+B 8 381313 67067 340608 649275 351540
+B 9 504568 99988 462508 745765 477768
+B 10 646759 141960 608557 844528 630433
+B 11 799689 194125 771705 913182 793950
+B 12 946604 251810 880066 979553 951155
+B 13 1000000 312301 903306 1000000 1000000
+B 15 1000000 409924 924447 1000000 1000000
+B 18 1000000 496826 937376 1000000 1000000
+B 20 1000000 552029 944994 1000000 1000000
+B 25 1000000 690036 968785 1000000 1000000
+B 30 1000000 828044 985323 1000000 1000000
+B 35 1000000 966051 997486 1000000 1000000
+B consumption lower bound in millionths: 2411492
+G 1/2 5286 56 2770 33037 4130
+G 1 10281 216 5886 63108 8080
+G 2 26367 1123 17585 126918 22178
+G 3 49854 3202 36482 198252 43671
+G 4 84809 7278 66140 280362 76661
+G 5 132105 14383 108411 366275 122348
+G 6 194923 25651 166598 462022 183794
+G 7 275940 42813 243830 560455 264085
+G 8 379484 67067 342556 662764 367681
+G 9 502558 99988 462538 757926 491917
+G 10 646500 141960 605274 854245 641684
+G 11 799689 194125 764258 918608 799910
+G 12 946604 251810 881766 980831 952876
+G 13 1000000 312301 904580 1000000 1000000
+G 15 1000000 409924 925178 1000000 1000000
+G 18 1000000 496826 937862 1000000 1000000
+G 20 1000000 552029 945368 1000000 1000000
+G 25 1000000 690036 969003 1000000 1000000
+G 30 1000000 828044 985427 1000000 1000000
+G 35 1000000 966051 997504 1000000 1000000
+G consumption lower bound in millionths: 2482408
+Refined increments and 50.3
+Cutoff, horizon, no mean premise ppm, with mean premise ppm, slope in ppm per stock unit, B and G intercepts in ppm
+1 14 3921 3142 150 3487 2796
+3 25 22969 19491 550 19841 19141
+5 32 70021 61715 1875 62177 61253
+7 40 166716 151674 3100 152257 151091
+10 55 473715 446491 5400 446987 445995
+12 55 811660 766186 9200 767513 764859
+Regime, cutoff, population ppm, wealth ppm, consumption ppm, unemployed CDF ppm, employed CDF ppm
+B 1/2 5067 54 1567 30402 2252
+B 1 9883 209 3650 58323 4501
+B 2 25446 1083 13280 118384 15120
+B 3 48167 3086 30097 185942 32859
+B 4 81623 6990 57326 262752 61498
+B 5 127623 13794 97448 345509 103414
+B 6 188963 24573 153457 439497 161126
+B 7 268078 40842 227425 534222 238507
+B 8 367993 63970 323185 638076 337984
+B 9 488382 95379 440813 732552 461252
+B 10 631245 135554 582114 831963 608943
+B 11 780277 185558 741096 903525 769770
+B 12 925898 241543 874905 967643 922701
+B 13 1000000 301069 899010 1000000 1000000
+B 15 1000000 400535 921630 1000000 1000000
+B 18 1000000 496826 936675 1000000 1000000
+B 20 1000000 552029 944344 1000000 1000000
+B 25 1000000 690036 968407 1000000 1000000
+B 30 1000000 828044 985142 1000000 1000000
+B 35 1000000 966051 997455 1000000 1000000
+B consumption lower bound in millionths: 2487586
+G 1/2 5067 54 2663 31669 3959
+G 1 9883 209 5649 60745 7764
+G 2 25446 1083 16873 123031 21380
+G 3 48167 3086 35031 192831 42139
+G 4 81415 6973 63059 271819 73481
+G 5 126688 13710 103092 356450 117114
+G 6 187864 24503 158707 452079 176855
+G 7 266145 40717 231612 547626 254417
+G 8 367397 63837 325822 651610 355555
+G 9 487443 95310 440958 744807 476720
+G 10 630038 135554 581216 842059 621204
+G 11 778395 185558 735919 909555 777655
+G 12 924571 241543 876692 969665 925425
+G 13 1000000 301069 900318 1000000 1000000
+G 15 1000000 400535 922500 1000000 1000000
+G 18 1000000 496826 937213 1000000 1000000
+G 20 1000000 552029 944769 1000000 1000000
+G 25 1000000 690036 968655 1000000 1000000
+G 30 1000000 828044 985261 1000000 1000000
+G 35 1000000 966051 997475 1000000 1000000
+G consumption lower bound in millionths: 2546750
+=== history ===
+transition 0 0 kappa 1/20 reversed difference 5/9
+transition 0 1 kappa 21/1000 reversed difference 35/64
+spread margin in 1e-9 units (down) 0 4513
+R min slack, y max slack in 1e-9 units (down) 0 16306 2716048
+transition 1 0 kappa 13/500 reversed difference 13/45
+transition 1 1 kappa 22/1875 reversed difference 11/36
+spread margin in 1e-9 units (down) 1 1023
+R min slack, y max slack in 1e-9 units (down) 1 1838173 12068422
+uniform W1 bound, millionths (up) 3684574
+job truncation 5 quarters, log error in 1e-9 units (up) 498463
+job truncation 10 quarters, log error in 1e-9 units (up) 26899
+job truncation 12 quarters, log error in 1e-9 units (up) 8369
+job truncation 15 quarters, log error in 1e-9 units (up) 1453
+job truncation 16 quarters, log error in 1e-9 units (up) 811
+job truncation 20 quarters, log error in 1e-9 units (up) 79
+job truncation 25 quarters, log error in 1e-9 units (up) 5
+wage scaling ratio power test slack, 1e-9 (down) 3984530
+C min, C max, normalized wealth max, C/q max, odds correction max in millionths (outward) 2357523 3358395 17578093 74813 1124928
+relative harmonic loss 0 0 1e-12 (down) 15676800
+relative harmonic loss 0 1 1e-12 (down) 4405537
+contraction slack 0 1e-12 (down) 218503
+relative harmonic loss 1 0 1e-12 (down) 20317708
+relative harmonic loss 1 1 1e-12 (down) 5469034
+contraction slack 1 1e-12 (down) 278000
+wealth reset 100 quarters, log RMS in 1e-9 units (up) 31653975
+wealth reset 1000 quarters, log RMS in 1e-9 units (up) 10032146
+wealth reset 10000 quarters, log RMS in 1e-9 units (up) 3102616
+wealth reset 100000 quarters, log RMS in 1e-9 units (up) 767622
+wealth reset 300000 quarters, log RMS in 1e-9 units (up) 230326
+wealth reset 500000 quarters, log RMS in 1e-9 units (up) 82876
+wealth reset 700000 quarters, log RMS in 1e-9 units (up) 30399
+wealth reset 1000000 quarters, log RMS in 1e-9 units (up) 6780
+policy depth 1500 additional log error in 1e-9 units (up) 21993
+policy depth 1800 additional log error in 1e-9 units (up) 1079
+policy depth 2000 additional log error in 1e-9 units (up) 145
+policy depth 2200 additional log error in 1e-9 units (up) 20
+=== upper ===
+Human wealth slack (millionths, down) 0 0 40123
+Human wealth slack (millionths, down) 0 1 40298
+Human wealth slack (millionths, down) 1 0 53686
+Human wealth slack (millionths, down) 1 1 53811
+Transfer targets (billionths) 1 50521594 40002144
+Transfer targets (billionths) 2 51089090 40355917
+Transfer targets (billionths) 3 51372107 40497060
+Transfer targets (billionths) 4 51512235 40558119
+Transfer targets (billionths) 5 51581362 40586017
+Transfer targets (billionths) 6 51615399 40599192
+Transfer targets (billionths) 7 51632142 40605530
+Ratio margins (parts per billion, down) [[210026, 176412], [387487, 156835]]
+Loss margins (trillionths, down) [[38216, 10936], [47550, 11711]]
+Penalty coefficient (millionths, up) 39302
+Interpolated Euler slack (trillionths, down) 0 16031
+Increase in stock floor at K=40 (billionths, down) 0 19117
+Interpolated Euler slack (trillionths, down) 1 15914
+Increase in stock floor at K=40 (billionths, down) 1 17691
+All inequalities passed.
+=== barrier ===
+cycle length 480 cap inactive steps (at least) 456 peak steps 12
+harmonic Euler base minus 0.000002 slack in 1e-12 units (down) 697959
+grid slope above zero slack in 1e-12 units (down) 962504500000
+grid slope below .969 slack in 1e-12 units (down) 1910500000
+band including endpoints slack in 1e-12 units (down) 1580200000
+jump bound .390 slack in 1e-12 units (down) 12423660000
+jump floor -.60 slack in 1e-12 units (down) 89652160000
+derivative over -.9998 slack in 1e-12 units (down) 446743057
+coupling TV ceiling in 1e-12 units (up) 55448
+discarded mass, 1e-12 up 450
+mean stock on submeasure, 1e-8 down 3998847935
+mean log stock chord on submeasure, 1e-10 down 36878946728
+mean drift lower on submeasure, 1e-10 down 1606572
+any rule squared ppm lower on submeasure 1158685
+fitted squared ppm lower on submeasure 1967775
+All new certificate outputs match.

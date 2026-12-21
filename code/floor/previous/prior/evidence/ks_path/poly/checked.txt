@@ -1,0 +1,8 @@
+1 0 shift .00066 Euler margin, billionths 2307
+1 1 shift .00059 Euler margin, billionths 1597
+0 0 shift -.000005 Euler margin, billionths 147
+0 1 shift -.000005 Euler margin, billionths 156
+0 0 shift .000005 Euler margin, billionths 162
+0 1 shift .000005 Euler margin, billionths 169
+RMS log bound exceeds 1181/100 ppm
+RMS log bound exceeds 1171/100 ppm

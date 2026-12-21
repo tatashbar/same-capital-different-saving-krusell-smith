@@ -1,0 +1,5 @@
+witness adjusted.txt scale 10000000000000 cells 704 subdivisions 12 320
+previous regime 0 maximum 33173590709733 index 1851 substep 12 right u 4481921883931 2416809580398
+previous regime 1 maximum -7414923385622 index 1835 substep 12 right u 7828029038924 5231516261621
+stock allowance 85765604663 saving allowance 103939697266 scaled MSE upper 13069038963985
+RMSE ppm 1144 scaled slack in ppm squared 18321036015000000

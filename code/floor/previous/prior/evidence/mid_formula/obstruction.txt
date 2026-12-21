@@ -1,0 +1,3 @@
+aggregate Euler residual after mesh, billionths down 0 200043
+aggregate Euler residual after mesh, billionths down 1 209060
+All aggregate consistency and relative error checks passed

@@ -1,0 +1,2 @@
+0 4141 minimum knot margin (1e-8) 23858
+1 3623 minimum knot margin (1e-8) 26390

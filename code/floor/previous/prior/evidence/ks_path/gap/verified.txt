@@ -1,0 +1,5 @@
+0 [-232988146   21043696]
+1 [-305600743  -36350621]
+At start of recession, zero and final knot, slope [35807553 35807554] [317894846 324180339] 1123865
+At start of expansion block, zero and final knot, slope [35818080 35818080] [35820968 35820968] 15320
+B and G counts 15000 8001 upper mean 4561137/125000 margin 27997/31250

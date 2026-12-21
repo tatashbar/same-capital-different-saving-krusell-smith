@@ -1,0 +1,21 @@
+Sharpened H_B floor at b, millionths 256067830
+cap 330
+minimum slack (1e-12) 1904 failures 0
+Good drift and negative tail margin, millionths 330 295 40327949 229216
+cap 310
+minimum slack (1e-12) 1331 failures 0
+Good drift and negative tail margin, millionths 310 285 40104567 144327
+cap 300
+minimum slack (1e-12) 4631 failures 0
+Good drift and negative tail margin, millionths 300 280 40239856 97578
+cap 290
+minimum slack (1e-12) 2223 failures 0
+Good drift and negative tail margin, millionths 290 275 40837941 62056
+Gap floor millionths 2044573
+Unemployed residual at cash 80, floor in millionths 2409685
+Asset 80 saving increments in billionths, U E -2353266290 155181290
+Bad drift upper bound, millionths 31015066
+All finite checks passed.
+Asset 80 gap floor millionths 2317240
+Saving increments at 80, units 1e-8 -233003401 17808062
+Bad drift upper bound, negative slope margin, millionths 35608253 999

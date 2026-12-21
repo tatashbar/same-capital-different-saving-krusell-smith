@@ -1,0 +1,187 @@
+\pdfmapfile{+lm.map}\pdfmapfile{+cm.map}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,top=0.88in,bottom=0.86in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{14314A}\definecolor{accent}{HTML}{086B63}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Stationary limits on Krusell--Smith forecasting rules}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{accent} MACROECONOMICS \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Krusell--Smith \enspace / \enspace Computer-assisted argument \enspace / \enspace Draft for review}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{{\large\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\bfseries\sffamily\color{accent}#1}\par\nopagebreak}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\inv}{\mathcal H}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\titlep}[1]{{\LARGE\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\nextp}[1]{\newpage\titlep{#1}\vspace{3pt}}
+\begin{document}
+\titlep{How far can a capital forecast go?}
+\hd{Stationary limits in the infinite-horizon Krusell--Smith economy}
+Consider any stationary competitive equilibrium of the zero-benefit benchmark on page 2. Let $m,M$ be the essential infimum and supremum of aggregate capital $K$. Write $K'$ for next period's capital, chosen before the next shock. All probabilities refer to this equilibrium.
+
+\sub{Main result \enspace / \enspace An impossible pair of bounds}
+With positive probability, at least one of the applicable inequalities below fails.
+\begin{align}
+ B:\qquad m^{.043}K^{.957}&\le K'\le m+.970(K-m),\nonumber\\
+ G:\qquad M^{.030}K^{.970}&\le K'\le M-.957(M-K).\tag{1}
+\end{align}
+These bounds allow the wealth distribution to influence saving. Even with that freedom, they cannot hold almost surely. The proof uses a finite set of computer-checked rational inequalities and analytical bounds valid for every horizon.
+
+\sub{Consequence for exact aggregation}
+Suppose $K'=f_i(K)$ almost surely, $f_B\le f_G$ on the stationary support, and the secant slopes of both functions lie in $[.957,.970]$, measured either in levels or in logs. In logs the slope between $a<b$ means
+\[
+ \frac{\log f_i(b)-\log f_i(a)}{\log b-\log a}.
+\]
+This is impossible. Both regimes occur on the same capital support because capital is predetermined and every aggregate transition has positive probability. The continuous increasing maps therefore satisfy $f_B(m)=m$ and $f_G(M)=M$ by stationarity and ordering. Comparing each map to its indicated endpoint gives (1), using the weighted arithmetic--geometric mean inequality. The same argument works on a disconnected support. A singleton would give (1) directly.
+
+In particular this excludes ordered log-linear forecasts with \emph{any intercepts} and both slopes in the indicated band. The band is a research choice around the original reported slopes $.965$ and $.962$ [1]. Krusell and Smith describe an approximation. Their empirical fit is compatible with this result.
+
+\sub{What remains open in this argument}
+The proof does not exhibit two points of stationary support with the same $(K,i)$ and different $K'$. An exact function outside the stated bounds remains possible. The result is conditional on a stationary equilibrium and establishes neither its existence nor its uniqueness. It gives no useful frequency estimate for long runs. Page 7 gives a separate error bound for one specified forecast. This draft has not been independently refereed.
+\nextp{1 \quad The economy and its stationary range}
+Use the original zero-benefit, common-discount-factor, capital-only benchmark [1], with labor units and transitions as in [2] and benefits reset to zero. Write $B,G$ for aggregate regimes, $U,E$ for employment states, and $d=1-\delta$. Parameters are
+\[
+ \beta=.99,\quad \alpha=.36,\quad d=.975,\quad z=(.99,1.01),\quad
+ \ell=10/9,\quad L=(1,16/15).
+\]
+The unemployment rates are $(.10,.04)$. Use a unit mass of households with exact conditional population flows. In order $BU,BE,GU,GE$ the joint transition matrix is
+\[
+ P=\begin{pmatrix}
+ 21/40&7/20&1/32&3/32\\
+ 7/180&7/8-7/180&1/480&1/8-1/480\\
+ 3/32&1/32&7/24&7/12\\
+ 7/768&1/8-7/768&7/288&7/8-7/288
+ \end{pmatrix}.
+\]
+Its aggregate transition matrix $Q$ has diagonal $7/8$. Conditional employment transitions divide the relevant entries of $P$ by $Q_{ij}$. Within each group they transport today's benchmark employment shares into tomorrow's. At aggregate capital $k$ in regime $j$, output, resources, gross return and employed income are
+\[
+ Y_j=z_j k^\alpha L_j^{1-\alpha},\quad F_j=dk+Y_j,\quad
+ R_j=d+\alpha Y_j/k,\quad y_j=(1-\alpha)\ell Y_j/L_j .
+\]
+Households maximize $\E\sum_{t\ge0}\beta^t\log c_t$ subject to $c+s=x=R_j a+e y_j$, $s=a'\ge0$, $e\in\{0,1\}$. The mean of $s$ is $k'=F_j(k)-C$ where $C$ is mean consumption. Choices precede the next shock. With positive cash, saving zero would force zero consumption upon unemployment. Thus $1/c=\beta\E[R'/c']$.
+
+Assume a stationary law with $0<K<\infty$ almost surely, full household optimization with finite values, positive consumption and no further aggregate shocks. Personal transitions apply conditional on each household history. A household can cut current saving and all later consumption by a fraction $\epsilon$, carrying forward any unused labor income. Optimality implies $s/c\le\beta/(1-\beta)$ by differentiation at zero, so $c\ge .01 x$. The unemployment probability exceeds $.03$, and $c'\le R's$ when unemployed. Thus $1/c\ge .03\beta/s$ and $s\ge .02x$.
+
+\sub{A first compact interval}
+We have $.02F_B(K)\le K'\le F_G(K)$. The maps are increasing, with $.02F_B(10^{-4})>10^{-4}$ and $F_G(400)<400$. Each ratio to $K$ decreases with $K$, so every path from any positive finite stock enters $[10^{-4},400]$ and stays there. Stationarity puts probability one on that interval.
+
+The harmonic mean inequality applied to individual Euler equations and then integrated gives
+\[
+ C\le \sum_j Q_{ij}\frac{C'_j}{\beta R_j(K')}.
+\]
+Take histories with $K'\to m$. Since $K\ge m$ and $C'_j\le F_G(K')-m$, continuity gives
+\[
+ \beta R_B(m)(F_B(m)-m)\le F_G(m)-m.
+\]
+If $m\le4$, the ratio of the right side to $F_B(m)-m$ is below $1.08$, whereas $\beta R_B(4)>1.08$. Indeed $m^{.64}<3$ and $z_G L_G^{.64}<1.052592$. Hence $m>4$.
+\nextp{2 \quad Capital floors and long runs}
+\sub{A sharper stationary interval}
+Set $b=.04525$, $u=(.9375,.9485)$ and $U_i(k)=bF_i(k)+u_i$. The rational check in \code{common.py} with parameters from \code{verify.py} gives
+\[
+ \sum_j Q_{ij}\frac{U_j(q)}{\beta R_j(q)}
+ \le \frac{u_i+bq}{1-b}\qquad(q>0).
+\]
+Use $1.052592$ above and $1.052591$ below $z_GL_G^{.64}$ for the numerator and return. Set $q=t^{25}$ and multiply the right-minus-left difference by $\beta t^{32}R_BR_G$ using the lower returns. On each interval with endpoints from $0,1.14,1.15,1.16,1.17$, substitute $t=a+(b_*-a)v/(1+v)$ with endpoints $a,b_*$ and clear $(1+v)^{57}$. On the last ray use $t=1.17+v$. Every coefficient is positive.
+
+Let $D$ be the essential supremum of $(C-U_i(K))_+$. It is finite. In the preceding aggregate Euler bound insert $C'_j\le U_j(K')+D$ and use $K'=F_i(K)-C$. Rearrangement yields $D\le(1-b)D/(\beta d)$, hence $D=0$. It follows that
+\[
+ K'\ge p_i(K)=(1-b)F_i(K)-u_i .
+\]
+Both maps are increasing and concave, with $p_G\ge p_B$ above 4. The differences $p_B(k)-k$ and $p_G(k)-k$ are positive at 4 and at their respective upper test points $36.23,42.20$. Concavity makes the differences positive throughout those intervals. Thus $m>36.23$ by taking the infimum, and $M>42.20$ by iterating on sufficiently long good runs.
+
+\sub{Assume (1) for the rest of the contradiction}
+Every finite run of a given regime has positive probability. Along a bad run, $K-m$ obeys $K'-m\le .970(K-m)$. Along a good run,
+\[
+ \log(M/K')\le .970\log(M/K).
+\]
+Thus the stock approaches the corresponding endpoint uniformly over starting stocks. All almost sure inequalities can be used simultaneously on any finite continuation tree outside a null set, by positive transition probabilities.
+
+Let $k_*$ solve $\beta R_B(k_*)=1$. Direct checks give $37.397<k_*<37.398$. For $m<k_*$ we first test whether employed households could accumulate too much wealth during a bad run. For higher $m$, or if the other endpoint $M$ is too large for that test, we bound average saving from above.
+\nextp{3 \quad When a recession makes wealth grow}
+\sub{A budget bound for each household}
+Write $D_t=\prod_{j=1}^t R_j^{-1}$ for realized discount factors with $D_0=1$. Iterating Euler gives $\E_0[1/(D_tc_t)]=\beta^{-t}/c_0$. Thus $\E_0[D_tc_t]\ge\beta^t c_0$. Sum discounted household budgets through any finite horizon and drop nonnegative terminal assets. Passing to the limit gives
+\[
+ c_0\le .01(x_0+H),\qquad H=\E_0\sum_{t\ge1}D_t e_ty_t .
+\]
+The following rows have $M\le h$ and $m$ in the specified interval. Under (1), an upper bound $k\ge l$ for current capital propagates to $g_B(k)=l+.970(k-l)$ or $g_G(k)=h-.957(h-k)$, according to today's regime. The table bounds $H$ at $K\le l$ for an employed household in a recession.
+\begin{center}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Range of $m$ & $l$ & $h$ & Upper bound on $H_{BE}$\\\midrule
+$[36.23,36.53)$ &36.53&44.00&252.727\\
+$[36.53,36.83)$ &36.83&43.70&253.367\\
+$[36.83,37.13)$ &37.13&43.45&254.385\\
+$[37.13,k_*)$ &37.40&43.18&255.545\\\bottomrule
+\end{tabular}\end{center}
+In each row, $99y_B(m)-H_{BE}>.1$ using the left endpoint for the income. All four states at all grid points satisfy $H<300$. For the check use spacing $.00025$ on $[l,h]$. Round $g_i(k)$ up to grid point $q$. For each joint state $v$ with current regime $i$, \code{pv.py} verifies a nonnegative, nondecreasing table $A$ satisfying
+\[
+ A_v(k)\ge\sum_j P_{vj}\frac{e_j y_j(q)+A_j(q)}{R_j(q)} .
+\]
+Here $j$ ranges over joint states with prices indexed by their regime. Income rises and returns fall with capital. Induction from zero over all finite horizons proves the table suffices. The number of iterations used to find it is immaterial.
+
+\sub{Contradiction in each row}
+After a finite bad run $K$ stays below some $q_0<\min(l,k_*)$ while bad times continue. Thus $\beta R_B(K)\ge1+\eta$ for a fixed $\eta>0$. Employed saving exceeds $(1+\eta)a+.001$ and all saving exceeds $(1+\eta)a-3$. A positive mass stays employed for enough quarters to reach $a>6/\eta$. Thereafter this cohort's wealth grows by a factor at least $1+\eta/2$ each quarter regardless of employment. Its mass is fixed once selected. Some finite extension of the run forces mean wealth above 400, a contradiction.
+\nextp{4 \quad Bounding saving in the remaining cases}
+\sub{Which runs are left?}
+If $m\ge k_*$ and $M\le43$, use bad runs (band 0). Otherwise the cases left over from page 4 use good runs. In each such band take $a_0\le m$, $h<M\le H_*$ as follows. Overlap is harmless.
+\begin{center}
+\begin{tabular}{@{}crrl@{}}\toprule
+Band & $a_0$ & $h$ & $H_*$\\\midrule
+1 &37.397 &43 &43.18\\
+2 &37.13 &43.18 &43.45\\
+3 &36.83 &43.45 &43.70\\
+4 &36.53 &43.70 &44\\
+5--14 &36.23 &44 or higher &successive endpoints below\\\bottomrule
+\end{tabular}
+\end{center}
+The successive right endpoints from band 5 are $44.5,45.5,47.5,51.5,59.5,74.5,99.5,139.5,239.5,400$. Each is the next band's left endpoint. For band 0 set $(a_0,h,H_*)=(37.397,42.20,43)$. The following bounds apply to any continuation from the indicated floors.
+
+\sub{From capital floors to consumption floors}
+Use the grid $a_0+n\Delta\le h$ specified in \code{bands.py}. From floor $k$, round $a_0^{.043}k^{.957}$ in bad times or $h^{.030}k^{.970}$ in good times down to a grid floor $q$. These are valid by (1). At each floor and joint state start with consumption bound $L(x)=.01x$. Suppose the next bounds $L_j$ are increasing and concave with $L_j(0)=0$. With upper returns $r_j$ and lower incomes $w_j$ at $q$, define
+\[
+ J_v(s)=\left(\beta\sum_jP_{vj}r_j/L_j(r_js+w_j)\right)^{-1}.
+\]
+For actual saving $s$, $c\ge J_v(s)$ by Euler, since $L_j(Rs+y)\ge(R/r_j)L_j(r_js+w_j)$ whenever $R\le r_j,y\ge w_j$. The weighted harmonic mean is increasing and concave by the identity $(\sum p_j/v_j)^{-1}=\min_{\sum b_j=1}\sum b_j^2v_j/p_j$ for positive inputs. Thus $J_v$ is concave and increasing with $J_v(0)=0$ by continuity. The inverse of $s\mapsto s+J_v(s)$ is convex and bounds saving above. Subtract it from cash to obtain a concave increasing consumption floor, at least $.01x$ since $J_v(s)\ge .01s/\beta$.
+
+For $w\le J_v(s)$ the point $(s+w,w)$ lies below this floor. Connect selected such points to the origin by chords with decreasing slopes in $[.01,1]$. Extend with slope $.01$, valid by taking chords to $(X,.01X)$ as $X\to\infty$. This is one update of \code{lower.cpp}. Each finite number of updates gives a valid bound.
+\nextp{5 \quad From individual saving to mean capital}
+In band 0 consider any bad quarter. In the other bands take a sufficiently long good run so $K\ge h$. On a capital cell with floor $k$ use return at $k$ capped at $1/\beta$ and employed income at the right endpoint, both rounded up. The cap is valid by $m\ge k_*$ in band 0 and by $K\ge h\ge43$ otherwise. The final cell extends to $H_*$. With these cash bounds $x(a)$, the functions $x(a)-L(x(a))$ are increasing, convex and 1-Lipschitz. Maximize over all applicable cells, using only the last cell for good runs.
+
+On the mesh $a=0,1/8,\ldots,200$ round these maxima up as in \code{savings.py}. Join by chords, extending with slope one, to get saving bounds $S_e(a)$ for each employment state. The checker verifies slopes in $[0,1]$. The extension is valid by the Lipschitz bound. Let $T$ be the conditional employment matrix given a continuation in the same regime. In the order $U,E$ its first column is $(3/5,2/45)$ for bad runs and $(1/3,1/36)$ for good runs.
+
+\sub{A certificate that controls every wealth level}
+For each band, increasing nonnegative convex functions $V_e$ satisfy for all $a\ge0$
+\[
+ a+\sum_j T_{ej} V_j(S_e(a))-V_e(a)\le D,\qquad
+ D=\begin{cases}37&\text{bad run},\\43&\text{good run}.\end{cases}
+\]
+The verification is on page 7. To avoid assuming second moments, start an auxiliary household at $\tilde a_0=\min(a_0^{\rm actual},A)$ and use $\tilde a_{t+1}=\min(a_{t+1}^{\rm actual},S_{e_t}(\tilde a_t))$. The asset gap never exceeds its initial value by the Lipschitz bound. Condition on a run of $n$ further same-regime transitions. The employment matrix is still $T$. Sum the displayed inequality over quarters and households. The $V$ terms telescope by monotonicity, yielding
+\[
+ \frac1n\sum_{t=0}^{n-1} K_t\le D+\frac{\max_e V_e(A)}n+
+ \int(a^{\rm actual}_0-A)_+\,d\mu_0 .
+\]
+Fix the starting population $\mu_0$ after entering the indicated range. All finite continuations are available. Send $n$ to infinity and then $A$ to infinity, using finite mean assets. In band 0 the left side tends to $m\ge k_*>37$. In the other bands it tends to $M>43$. Both are impossible. This proves the result.
+
+\sub{A separate test with a numerical error threshold}
+The argument on page 4 also works without (1). Suppose $K'$ always stays below or at $37.39+.970(K-37.39)_+$ in bad times and $43+.957(\max(K,37.4)-43)$ in good times, raising the good slope to $.970$ above 43. These ceilings force $M\le43$ since both are increasing and strictly below $K$ for $K>43$.
+\nextp{6 \quad Error threshold and verification details}
+\sub{One explicit forecasting rule}
+The bad ceiling has fixed point $37.39<k_*$. A long bad run now brings $K$ below $37.395$ and keeps it there. The extra grid on $[37.4,43]$ still bounds future labor income, since its bad transition is higher. The extra row in \code{pv.py} gives $H_{BE}\le253.564$ at the first grid point, $H<300$ globally and $99y_B(36.23)>253.78$. Page 4's cohort argument again gives a contradiction. Thus one of these ceilings must be exceeded with positive probability.
+
+For illustration take two test functions in the units of this note.
+\[
+ p_B(k)=36.61(k/36.61)^{.965},\qquad
+ p_G(k)=42.46(k/42.46)^{.963}.
+\]
+I chose these coefficients for this test. Tangents at the two fixed points bound them above by concavity. For $B$ the smallest gap between the ceiling and tangent occurs at $37.39$ and equals $.035(37.39-36.61)$. For $G$ it occurs at 43 and equals $.037(43-42.46)$. Both exceed $.0199$. Hence $\Pr(K'-p_i(K)>.0199)>0$ for any stationary equilibrium under the stated assumptions.
+
+\sub{Checking the inequality on page 6}
+In bands 1--14 use $V_e(a)=Ba^2+l_e a+w e$. Band 0 uses convex linear interpolation of \code{potential.txt} up to 200, then $V_e(200)+m_e t+12t^2$ for $t=a-200$. Coefficients in the two text files are scaled by $10^6$. On each mesh interval the forward term is convex, so its chord bounds it above. Subtracting a quadratic of coefficient $B$ costs at most $B(1/8)^2/4$ in chord error. Use $B=12$ conservatively in band 0, including the additional mesh from 200 to 202.5. Above that point all arguments in band 0 are in their quadratic parts. In other bands this holds from 200. The squared terms cancel. With $\delta_e=S_e(200)-200$ and $m_e=V'_e(200+)$, the remaining slope $1+2B\delta_e+\sum_jT_{ej}m_j-m_e$ is nonpositive in every case. The largest verified bounds are $36.5523$ for band 0 and $40.8657$ for the other bands, rounded up.
+
+\sub{Sources and replication}
+\footnotesize
+Run \code{sh run.sh} in the extracted archive. The checker uses rational arithmetic and directed integer rounding. The analytic steps require separate review.\\[3pt]
+[1] P. Krusell and A. A. Smith Jr. (1998). \href{https://doi.org/10.1086/250034}{Income and Wealth Heterogeneity in the Macroeconomy}. \emph{Journal of Political Economy} 106, 867--896, especially pp. 876--878.\\[3pt]
+[2] W. J. Den Haan, K. L. Judd and M. Juillard (2010). \href{https://doi.org/10.1016/j.jedc.2009.07.001}{Computational suite of models with heterogeneous agents: Incomplete markets and aggregate uncertainty}. \emph{JEDC} 34, 1--3, tables 1--2.\\[3pt]
+\end{document}

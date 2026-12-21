@@ -1,0 +1,9 @@
+Regime, gap slopes in thousandths, fixed log stock, lower MAE (ppm), lower MSE (ppm squared)
+G 37 39 3.725 313 199483
+G 37 39 3.740 26 3112
+G 37 39 3.74031 22 2509
+G 37 38 3.74134 27 2511
+G 37 37 3.74269 33 2510
+B 34 36 3.58906 33 2513
+B 35 36 3.59154 27 2500
+B 36 36 3.59419 22 2512

@@ -1,0 +1,9 @@
+now_groups/strength
+now_groups/audit
+now_groups/gain
+now_lead/check
+now_lead/alt
+now_loss/exact
+now_groups/covering
+Requested checks passed.
+Separate additional run of now_loss/harmonic matched harmonic.txt.

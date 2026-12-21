@@ -1,0 +1,3 @@
+a and w endpoints (millionths, outward) 1045104 1074203 973622 1002712
+worst with interpolation (billionths, up) -16940 -80401 -196337
+all checks passed

@@ -1,0 +1,11 @@
+Scale 10000000000000 cells 704 subdivisions 8 512 sectors 32
+fitted
+previous regime 0 scaled maximum 54375969511141 stock index 1883
+previous regime 1 scaled maximum 28970182383623 stock index 2323
+stock allowance 39062500000 next capital allowance 16784667969 scaled MSE upper 41728923115351
+RMSE ppm 2043 scaled slack in ppm squared 9566884649000000
+adjusted
+previous regime 0 scaled maximum 100620714787977 stock index 1934
+previous regime 1 scaled maximum -52257631283804 stock index 1817
+stock allowance 39062500000 next capital allowance 16784667969 scaled MSE upper 24237388920056
+RMSE ppm 1557 scaled slack in ppm squared 5101079944000000

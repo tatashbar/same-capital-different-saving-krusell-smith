@@ -1,0 +1,8 @@
+3.725 .0025 printed negative residual billionths 369940
+3.8 .0025 printed negative residual billionths 213816
+3.725 .0025 wide negative residual billionths 331501
+3.725 .004 wide negative residual billionths 143874
+3.725 .0045 wide negative residual billionths 81394
+3.74 .0045 wide negative residual billionths 45214
+3.76 .004 wide negative residual billionths 60581
+3.8 .0035 wide negative residual billionths 32575

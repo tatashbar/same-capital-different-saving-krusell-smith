@@ -1,0 +1,8 @@
+Backward employment floors 3/8 59/64
+Barrier 443/4 upper fixed round 188 E ceiling at 2.56 [197600000, 209200000]
+Barrier 94 upper fixed round 216 E ceiling at 2.56 [193000000, 204600000]
+Barrier 92 upper fixed round 217 E ceiling at 2.56 [192400000, 204000000]
+Barrier 367/4 upper fixed round 217 E ceiling at 2.56 [192400000, 203992270]
+Fixed barrier 367/4
+Lower consumption spreads [Fraction(4272541, 100000000), Fraction(906067, 25000000)]
+Idiosyncratic Jensen correction in units of 1e-8 [2123, 1382]

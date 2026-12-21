@@ -1,0 +1,10 @@
+concavity upper, millionths -259046
+MAE denominator 2.20, RMS denominator .788
+3.725 .0025 printed negative residual in billionths 369944 MAE and RMS ppm 167 468
+3.8 .0025 printed negative residual in billionths 213822 MAE and RMS ppm 96 270
+3.725 .0025 wide negative residual in billionths 331498 MAE and RMS ppm 150 418
+3.725 .004 wide negative residual in billionths 143870 MAE and RMS ppm 65 181
+3.725 .0045 wide negative residual in billionths 81390 MAE and RMS ppm 36 101
+3.74 .0045 wide negative residual in billionths 45211 MAE and RMS ppm 20 55
+3.76 .004 wide negative residual in billionths 60578 MAE and RMS ppm 27 76
+3.8 .0035 wide negative residual in billionths 32573 MAE and RMS ppm 14 40

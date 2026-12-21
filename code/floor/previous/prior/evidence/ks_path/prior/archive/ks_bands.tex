@@ -1,0 +1,224 @@
+\pdfmapfile{+lm.map}\pdfmapfile{+cm.map}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,top=0.88in,bottom=0.86in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{14314A}\definecolor{accent}{HTML}{086B63}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Certified consumption bands in the Krusell--Smith economy}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{accent} MACROECONOMICS \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Krusell--Smith \enspace / \enspace Computer-assisted argument \enspace / \enspace Draft for review}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{{\large\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\bfseries\sffamily\color{accent}#1}\par\nopagebreak}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\inv}{\mathcal H}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\titlep}[1]{{\LARGE\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\nextp}[1]{\newpage\titlep{#1}\vspace{3pt}}
+\begin{document}
+\titlep{How much can mean capital miss?}
+\hd{Two-sided consumption bounds for the Krusell--Smith economy}
+\textbf{Result.} In any equilibrium specified on page 2, take a current stock $36\le K\le45$ and regime $i$. For each class below, the accompanying table gives rational endpoints $\underline C_i,\overline C_i$ depending only on $K,i$. For every admissible wealth distribution in that class,
+\[
+ \underline C_i\le C\le\overline C_i,\qquad
+ \left|K'-\left[F_i(K)-\frac{\underline C_i+\overline C_i}{2}\right]\right|
+ \le\frac{\overline C_i-\underline C_i}{2}.
+\]
+The full width bounds the difference in next capital between any two economies in the same class at the same $K,i$. The table below divides the half-width by \emph{current} capital and rounds up uniformly across both regimes and the entire interval.
+
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrr@{}}\toprule
+Current wealth restrictions & No top cap & Top tenth holds at most 30\%\\\midrule
+No lower-tail restriction &1.3027\% &0.9482\%\\
+Broad lower-tail limits &0.4823\% &\textbf{0.4747\%}\\
+Stronger lower-tail limits &0.3404\% &\textbf{0.3366\%}\\\bottomrule
+\end{tabular}
+\end{center}
+\sub{Exactly which distributions qualify?}
+Each entry gives the maximum percentage of households allowed to hold \emph{strictly less} than the indicated fraction of mean capital. Apply every entry in the chosen row. Dashes impose no condition.
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrrrrrrrr@{}}\toprule
+Fraction of $K$ &.05 &.10&.15&.25&.40&.50&.65&.75&.85\\\midrule
+Broad &5&10&--&25&--&50&--&75&--\\
+Stronger &1&--&5&10&25&--&50&--&75\\\bottomrule
+\end{tabular}
+\end{center}
+The cap concerns the combined wealth of the richest 10\%, splitting ties if needed. These cutoffs are research choices. They need independent empirical justification for any particular population. There is no upper bound on individual assets, no independence assumption between employment and wealth, and no requirement that the restrictions persist tomorrow.
+
+\sub{Example at $K=39$}
+Under the broad limits and the cap, bad-state consumption lies in $[2.46645042,2.82408327]$ and good-state consumption in $[2.58901426,2.84553185]$. These point bounds use $K$ exactly. The interval table is slightly more conservative. The cap on the richest tenth helps most when little else is known about wealth.
+
+This is a computer-assisted proof draft. Its exact inequalities hold for a continuum of stocks and unbounded wealth. The error rates do not extend automatically to a different calibration or initial capital range. No claim of sharpness or independent peer review is made.
+\nextp{1 \quad Economy and household policies}
+Use the original zero-benefit, common-discount-factor, capital-only benchmark [1], with labor units and transitions as in [2] and benefits reset to zero. Write $B,G$ for aggregate regimes, $U,E$ for employment states, and $d=1-\delta$. Parameters are
+\[
+ \beta=.99,\quad \alpha=.36,\quad d=.975,\quad z=(.99,1.01),\quad
+ \ell=10/9,\quad L=(1,16/15).
+\]
+The unemployment rates are $(.10,.04)$. Use a unit mass of households with exact conditional population flows. In order $BU,BE,GU,GE$ the joint transition matrix is
+\[
+ P=\begin{pmatrix}
+ 21/40&7/20&1/32&3/32\\
+ 7/180&7/8-7/180&1/480&1/8-1/480\\
+ 3/32&1/32&7/24&7/12\\
+ 7/768&1/8-7/768&7/288&7/8-7/288
+ \end{pmatrix}.
+\]
+Its aggregate transition matrix $Q$ has diagonal $7/8$. Conditional employment transitions divide the relevant entries of $P$ by $Q_{ij}$. Within each group they transport today's benchmark employment shares into tomorrow's. At aggregate capital $k$ in regime $j$, output, resources, gross return and employed income are
+\[
+ Y_j=z_j k^\alpha L_j^{1-\alpha},\quad F_j=dk+Y_j,\quad
+ R_j=d+\alpha Y_j/k,\quad y_j=(1-\alpha)\ell Y_j/L_j .
+\]
+Households maximize $\E\sum_{t\ge0}\beta^t\log c_t$ subject to $c+s=x=R_j a+e y_j$, $s=a'\ge0$, $e\in\{0,1\}$. The mean of $s$ is $k'=F_j(k)-C$ where $C$ is mean consumption. Choices precede the next shock. With positive cash, saving zero would force zero consumption upon unemployment. Thus $1/c=\beta\E[R'/c']$.
+The unit mass has nonnegative assets, finite mean and positive cash almost everywhere. Take any sequential competitive equilibrium with optimal plans of finite value and no additional aggregate shocks. There is no assumption that the wealth distribution is stationary. The result bounds every such equilibrium. The argument does not establish existence for every initial distribution.
+
+\sub{Policy shape on the actual future price tree}
+At each node write $c_h(x)$ for optimal consumption given cash $x$ and joint state $h$. Hold the entire aggregate price tree fixed. If $j$ indexes child states, set
+\[
+ J_h(s)=\left(\beta\sum_jP_{hj}R_j/c_j(R_js+e_j y_j)\right)^{-1}.
+\]
+Then $c=J_h(s)$ and $x=s+c$. Each policy, extended by zero, is concave, increasing, and has secant slopes in $[.01,1]$. Also $c_E(x)\ge c_U(x)$ at the same cash and aggregate node.
+
+To prove this, work back from $c=x$ at any terminal date. The weighted harmonic mean is increasing and concave, since $(\sum p_j/v_j)^{-1}=\min_{\sum b_j=1}\sum b_j^2v_j/p_j$ by Cauchy--Schwarz. Thus $J_h$ is increasing and concave with $J_h(0)=0$ by unemployment risk. The inverse of $s+J_h(s)$ is convex, and subtracting it from cash gives concave consumption. From $J_h(s)\ge .01s/\beta$ we have $c\ge .01x$. Concavity on the entire ray then bounds every secant slope below by $.01$. The conditional chance of employment is higher for an employed parent under each aggregate transition. This orders $J_E\ge J_U$ and hence $c_E\ge c_U$ at common cash.
+\nextp{2 \quad A bound from the aggregate Euler equation}
+\sub{Passage to infinite time}
+Unemployment probability exceeds $.03$. Euler gives $1/c\ge .03\beta/s$, hence $s\ge .02x$ at all nonterminal nodes, including in equilibrium. From $K'\le F_G(K)$, $K'\ge .02F_B(K)$ and monotonicity, starting at $36\le K\le45$ keeps capital in $[10^{-4},400]$ since both endpoints point inward. Prices on the actual tree are bounded above and bounded away from zero.
+
+For any given positive cash, finite-horizon optimizers admit a diagonal subsequence on this countable tree. Cash at step $t$ is at least $x_0(.02d)^t$ and at most an exponential in $t$. Thus discounted absolute log consumption is summable along the limit plan. Euler and budgets pass to the limit at every fixed node. Against any feasible alternative, concavity of log and telescoping budgets give
+\[
+ \E\sum_{t=0}^T\beta^t(\log\tilde c_t-\log c_t)
+ \le \beta^T\E[(s_T-\tilde s_T)/c_T]\le99\beta^T.
+\]
+Positive parts are summable by the cash upper bound. Strict concavity implies uniqueness, so all subsequences have the same limit. This proves the preceding policy facts for every cash input. In particular, scaling cash down by a factor $\lambda\le1$ leaves consumption at least $\lambda$ times as large.
+
+\sub{A first upper bound}
+The harmonic mean is at most the arithmetic mean. Integrating Euler gives, with $q=K'$,
+\[
+ C\le \sum_j Q_{ij} C'_j/(\beta R_j(q)). \tag{1}
+\]
+Here $j$ indexes aggregate regimes. Set $b=.04525$, $u=(.9375,.9485)$ and $A_i(k)=bF_i(k)+u_i$. For every $q>0$,
+\[
+ \sum_j Q_{ij} A_j(q)/(\beta R_j(q))\le (u_i+bq)/(1-b).
+\]
+The check \code{poly} uses $1.052592$ above and $1.052591$ below $z_GL_G^{.64}$ in resources and returns. Substitute $q=t^{25}$ and multiply the difference by $\beta t^{32} R_BR_G$ with the lower returns. On the intervals cut at $0,1.14,1.15,1.16,1.17$, use $t=(a+b_*v)/(1+v)$ with endpoints $a,b_*$ and multiply by $(1+v)^{57}$. Use $t=1.17+v$ on the last ray. All resulting coefficients are positive.
+
+For $D=\sup(C-A_i(K))_+$ over the tree, substitution in (1) yields $D\le (1-b)D/(\beta d)$ because $q=F_i(K)-C$. Thus $D=0$. The increasing floors $F_i-A_i$ exceed 36 at 36, so every future stock is at least 36.
+\nextp{3 \quad Tightening the two household bounds}
+\sub{An aggregate upper table with two uses}
+On the grid from 36 to 45 with step $.001$, start $V_i(k)$ at $A_i(k)$ rounded up. Its two implications are
+\[
+ K\le k\ \Longrightarrow\ C\le V_i(k),\qquad
+ K\ge k\ \Longrightarrow\ K'\ge F_i^-(k)-V_i(k).
+\]
+Here and below $+$ and $-$ denote upper and lower rational enclosures. The two claims follow initially by monotonicity of $A_i$ and $F_i-A_i$. For each trial $q$ on the same grid set
+\[
+ T_i(q)=\sum_j Q_{ij}V_j(q)/(\beta R_j^-(q))-\epsilon_i .
+\]
+Use zero corrections initially. Page 6 proves the positive corrections for the second pass. If $K'\le q$, then $C\le T_i(q)$ by (1) with the correction. Otherwise $C<F_i(K)-q$. Thus both implications survive replacing $V_i(k)$ by the smaller of its old value and
+\[
+ \min_q\max\{F_i^+(k)-q,\ T_i(q)\}.
+\]
+For the second implication, in the first case $K'\ge F_i(k)-T_i(q)$, and in the second case $K'>q$. The trial grid need not contain the true successor. By monotonicity it suffices to test the two points surrounding the crossing. Repeat until unchanged.
+
+\sub{Lower and upper consumption at every cash level}
+For lower bounds $L$ use floors $36$ through 45 in steps of $.01$. At floor $k$ in regime $i$, round $F_i^-(k)-V_i(k)$ down to a floor $q$. For $K\ge k$, $K'\ge q$. For upper bounds $U$ use a common future capital ceiling $H$ from page 5. Start $L(x)=.01x$, $U(x)=x$. For each candidate saving $s$ bound $J_h(s)$ on page 2 by the same formula, substituting
+\[
+ \begin{array}{c|ccc}
+ &\text{child consumption}&\text{return}&\text{employed income}\\\hline
+ \text{lower}&L_j\text{ at floor }q&R_j^+(q)&y_j^-(q)\\
+ \text{upper}&U_j\text{ at cap }H&R_j^-(H)&y_j^+(H)
+ \end{array}
+\]
+Indeed the true $c_j(rs+y)/r$ increases with $y$ and decreases with $r$ by concavity. This justifies using the same return twice even if the computed upper curve is not concave.
+
+A lower value $w\le J_h(s)$ gives a point $(s+w,w)$ below the cash policy. Take chords with decreasing slopes at least $.01$ and extend at $.01$. An upper value $w\ge J_h(s)$ gives $c(x)\le\max(x-s,w)$ by comparing actual saving with $s$. Minimize over knots and the budget. Keep the best value at each saving knot until unchanged.
+\nextp{4 \quad A ceiling for all future capital}
+\sub{Growth in one quarter}
+Let $D_i(k)=(.99d-1)k+(1-.01\alpha)Y_i(k)$. This equals resources less current capital and $.01R_i(k)k$. The tangent to $D_G$ at 42 has negative slope and is below $2.58$ at 36. Hence $D_i(k)<2.58$ for $k\ge36$, and both functions decrease above 42. The employed consumption floors at 36 evaluated at the minimum employed wage, weighted by the employment shares, exceed $1.33$ in both regimes. The minimum slope $.01$ then gives $K'-K\le g=1.25$ everywhere.
+
+\sub{Excluding a first crossing}
+Take a proposed ceiling $H>45$ with $f=H-g\ge45$. Before the first violation the current stock must be in $[f,H]$. At least $n=\min(40,\lfloor(H-45)/g\rfloor-1)$ prior periods have occurred and $K_{-j}\ge f-jg$ for $1\le j\le n$. Use these lower stocks for wages and $H$ for lower returns. The first test uses only nonnegative assets. Later tests use household upper policies proved under the preceding, larger ceiling.
+
+For each length $t\le n$ of consecutive employment immediately before today, start at zero assets $t$ quarters ago. For $j=t,\ldots,1$ update the asset floor $a$ to
+\[
+ \min_i \{x_i-U_{iE}(x_i)\},\qquad x_i=R_i^-(H)a+y_i^-(f-jg)
+\]
+with downward cash rounding. This works since $x-U(x)$ is nondecreasing. Denote the resulting floors by $a_t$, including $a_0=0$. They are nondecreasing.
+
+Given employment status today, the conditional probability of employment one date earlier is at least $p_U=3/8$ or $p_E=59/64$, respectively. These are the minima over the four aggregate transitions of the employed-to-current-state flow divided by the current share. The conditional employment process is Markov in reverse time for a fixed aggregate history. Thus conditional on state $e$ the chance of a streak of at least $t\ge1$ is at least $p_e p_E^{t-1}$.
+
+\sub{Testing the cap}
+At the capital floor 45, the residual
+\[
+ b_e(a)=L_{ie}(R_i^-(H)a+e y_i^-(f))-.01R_i^-(H)a
+\]
+is nondecreasing. The actual consumption exceeds or equals $.01R_i(K)a+b_e(a)$. Average $b_e(a_t)$ under the preceding lower survival probabilities, truncating the streak at $n$, then average over employment to get $b_i$. If $D_i(f)\le b_i$ in both regimes, $K'\le K$ at the proposed crossing, which is impossible. Successive verified ceilings are $110.75,94,92,91.75$. No simulated history is used.
+
+\nextp{5 \quad Feeding the household bounds back}
+\sub{A separation at common assets}
+Write $d_i(a)=c_{iE}(R_i a+y_i)-c_{iU}(R_i a)$. This compares policies on the same tree. The policy ordering and slope give $d_i(a)\ge .0254$. Write $p_{iej}$ for the conditional probability of unemployment next quarter given aggregate transition $i\to j$ and current employment $e$, and $\Delta_{ij}=p_{iUj}-p_{iEj}>0$.
+
+At current assets $a$, let $s$ be the unemployed household's saving. If $s<1$, the upper knot at saving one implies $c_{iU}\le1.05$, whereas $c_{iE}\ge1.50$. For $s\ge1$, let $v_j$ and $v_j+D_j$ be the two child consumptions at assets $s$. From the ceiling, returns are in $[.99,1.014]$, and the floor at cash $.99$ gives $v_j\ge.4$. Suppose $D_j\ge w_j>0$. Then
+\[
+ J_E(s)-J_U(s)=\beta J_E(s)J_U(s)
+ \sum_j Q_{ij} R_j\Delta_{ij}\frac{D_j}{v_j(v_j+D_j)} .
+\]
+Here $J_E\ge J_U\ge1/(\beta\sum_j Q_{ij}R_j/v_j)$. Use $D_j/(v_j+D_j)\ge w_j/[v_j(1+w_j/.4)]$ and Cauchy--Schwarz. The difference is at least
+\[
+ b_i^*=\left[\beta\sum_j Q_{ij}1.014(1/w_j+2.5)/\Delta_{ij}\right]^{-1}.
+\]
+At cash $R_i a+b_i^*$ the employed policy consumes at least $c_{iU}+b_i^*$ by the saving inversion. The remaining wage adds at least $.01(y_i-b_i^*)$. Updating $w_i$ to $.0254+.99b_i^*$ ten times, rounding down, gives $w_B\ge.042$, $w_G\ge.036$. All updates stay below $.1$.
+
+\sub{Strict improvement to (1)}
+Condition first on aggregate transition $i\to j$. For $p=p_{iej}$ and child consumptions $v,v+D$, the arithmetic mean exceeds the harmonic mean by
+\[
+ \frac{p(1-p)D^2}{p(v+D)+(1-p)v}
+ \ \ge\ \frac{\min(p(1-p),(1-p)^2)\, w_j^2}{pv+(1-p)(v+D)} .
+\]
+Apply the arithmetic upper bound across aggregates after taking the conditional harmonic means. Integrate over parents and use Jensen for the reciprocal. Whenever $K'\le45$, $C'_j\le3.2$ by the first bound. Subtract from (1) at least
+\[
+ \epsilon_i=\sum_j Q_{ij}
+ \frac{\min_e\{\min(p_{iej}(1-p_{iej}),(1-p_{iej})^2)\}w_j^2}
+ {3.2\beta\cdot1.014},
+\]
+rounded down to $.00002123$ and $.00001382$. This is used only for the branch $K'\le q\le45$.
+\nextp{6 \quad Integrating over every allowed distribution}
+\sub{Removing the unknown link between employment and wealth}
+For a closed cell $k\le K\le q$ of width $.01$ take $r=R_i^-(q)$, $y=y_i^-(k)$, $L_e$ at capital floor $k$ and $X=a/K$. For any rational offset $d_0$ define
+\[
+ A_e(z)=L_e(rkz+ey)-.01rkz,\qquad
+ h(z)=\min\{A_U(z)+d_0,A_E(z)\}.
+\]
+These functions are nondecreasing and concave by construction. Since $a=KX\ge kX$, consumption in the aggregate satisfies
+\[
+ C\ge .01rk-u_i^{\rm jobless}d_0+\E h(X).
+\]
+Here $u_i^{\rm jobless}$ is the unemployment share. The only use of the mean is $\E X=1$. The checker tries ten offsets from differences $A_E-A_U$ at selected arguments, using rational approximations. Each is valid regardless of the wealth--employment correlation. Keep the largest lower bound. For the upper bound take $V_i(q)$.
+
+\sub{Lower-tail limits}
+Order households by wealth, splitting atoms as needed. Page 1 gives a step function $z(p)$ below the quantile of $X$ at population rank $p$. For example, the broad floors from poorest to richest are $0,.05,.10,.25,.50,.75$ on masses $.05,.05,.15,.25,.25,.25$. Thus $\E h(X)\ge\int_0^1 h(z(p))\,dp$. With no restrictions use the zero floor.
+
+\sub{Adding the cap on the top tenth}
+Let $t$ be the 90th percentile. The bottom 90\% contribute at least $.70$ to $\E X$. They hold at most $t$ each, while the top tenth hold at least $t$. Therefore $7/9\le t\le3$. Cover all possible $t$ by intervals $[b-.05,b]$ with $b$ in steps of $.05$ up to 3, starting at $.80$ or at the largest imposed floor plus $.05$, whichever is greater. The top tenth contribute at least $.10h(\max\{b-.05,z(.9)\})$.
+
+On each bottom group with floor $z$, every normalized asset lies in $[z,b]$. Replace $h$ there by the lower chord between $z$ and $b$. Its nonnegative slope decreases with $z$. To minimize this linear cost, allocate the amount still required to reach $.70$ first to the groups with largest $z$, up to their capacities. Exchanging a unit from a more costly group to an available cheaper one proves this rule. If the group has mass $p$ and receives extra wealth $d$, charge $d/(b-z)$ units of population at $h(b)$ and the rest at $h(z)$. This relaxes within-group ordering and remains a lower bound. Minimize over the intervals for $t$ and keep the better of this and the preceding bound.
+\nextp{7 \quad Certificates and limits}
+\sub{What stopped changing}
+The first aggregate iteration stopped on round 335. The first lower household iteration stopped on round 1,982. The ceiling test then used the upper household iteration at each new cap. At $91.75$ it stopped on round 217. The resulting correction on page 6 changed the aggregate and household tables. Their second pass stopped on rounds 423 and 1,971 respectively. The same ceiling and corrections were recovered, so repeating this deterministic procedure gives the same band.
+
+All bounds are valid after each finite step. Equality of the integer tables certifies stabilization at the resolution and with the operations used here. Finer knots, more informational restrictions, or a different inequality may shrink them further. For example the feedback reduced the bad-state ceiling at $K=39$ from $2.82451458$ to $2.82408327$. Most of the improvement in the forecast error comes from the distributional restrictions.
+
+\sub{How to audit the calculation}
+Run \code{sh reproduce.sh} inside the consumption folder. The supplied table uses scale $10^8$ for consumption and 100 for capital. The script \code{forecast.py} evaluates it at any rational stock in the range. It encloses the output term by rational bounds. Use the table for applications and the separate point calculations in \code{verified.txt} for the example on page 1.
+
+\begin{itemize}
+\item \code{common.py} encloses $Y$ by comparing integer 25th powers with $z_i^{25} K^9 L_i^{16}$. All decimal parameters in the proof are rational. The aggregate recursion uses integer ceilings, with each product of scaled consumption and $10^8$ below $3.2\cdot10^{16}$.
+\item In the C++ recursions, cash has scale $10^8$. Reciprocals use scale $10^{11}$, rounding denominators in the direction opposite the requested bound. Euler ordinates round outward to $10^{-7}$. For the first upper update all positive saving knots start above the largest cash query, so the evaluations initially equal the budget. Retaining earlier values and using integer updates makes every stored knot monotone. No real asset is forced onto this grid.
+\item For each capital cell, the lower calculation uses return at the upper endpoint and income at the lower endpoint. The proportional floor is rounded down. For $A_e(z)$ round cash down, subtract the proportional part rounded up and allow two additional units of $10^{-8}$ for the cash argument. Evaluate the chords with their exact weights. The upper bound uses the cell's right endpoint. Thus all interior stocks are covered, including irrational ones.
+\end{itemize}
+\sub{Model sources}
+\footnotesize
+[1] P. Krusell and A. A. Smith Jr. (1998). \href{https://doi.org/10.1086/250034}{Income and Wealth Heterogeneity in the Macroeconomy}. \emph{Journal of Political Economy} 106, 867--896, especially pp. 876--878.\\[3pt]
+[2] W. J. Den Haan, K. L. Judd and M. Juillard (2010). \href{https://doi.org/10.1016/j.jedc.2009.07.001}{Computational suite of models with heterogeneous agents: Incomplete markets and aggregate uncertainty}. \emph{JEDC} 34, 1--3, tables 1--2.\\[3pt]
+\end{document}

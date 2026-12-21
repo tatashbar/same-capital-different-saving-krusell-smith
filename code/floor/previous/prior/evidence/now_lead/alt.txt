@@ -1,0 +1,2 @@
+curvature and derivative checks passed
+scaled 10^12 6078260777332 100 4088284439

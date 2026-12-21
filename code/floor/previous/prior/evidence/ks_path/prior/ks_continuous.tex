@@ -1,0 +1,186 @@
+\pdfmapfile{+lm.map}\pdfmapfile{+cm.map}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,top=0.88in,bottom=0.86in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{14314A}\definecolor{accent}{HTML}{086B63}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Continuous forecasts on interval support}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{accent} MACROECONOMICS \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Krusell--Smith \enspace / \enspace Computer-assisted argument \enspace / \enspace Draft for review}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{{\large\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\bfseries\sffamily\color{accent}#1}\par\nopagebreak}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\inv}{\mathcal H}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\titlep}[1]{{\LARGE\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\nextp}[1]{\newpage\titlep{#1}\vspace{3pt}}
+\newcommand{\KK}{\mathcal K}
+\begin{document}
+\renewcommand{\arraystretch}{1.14}
+\titlep{Continuous forecasts on interval support}
+\hd{An impossibility argument for the Krusell--Smith model}
+
+\sub{Proposed theorem}
+Consider any stationary sequential equilibrium of the infinite-horizon quarterly log economy on page 2. Suppose the support of aggregate capital is an interval. There is no pair of continuous functions $f_B,f_G$ for which
+\[
+             K_{t+1}=f_{i_t}(K_t)\qquad\text{almost surely}.
+\]
+There is no bound on slopes, no ordering assumption, no restriction on the number of reversals and no imposed limit on wealth concentration. Only current mean capital and the current productivity regime enter the forecast.
+
+\sub{What the conclusion means for the data}
+Fix an equilibrium with interval support. For at least one regime the closed support of $(K_t,K_{t+1})$ must contain two points $(k,q_1)$ and $(k,q_2)$ with $q_1<q_2$. Otherwise each regime's compact support would be the graph of a single-valued function. Its projection onto the stock interval is a continuous bijection from a compact space to a Hausdorff space, with continuous inverse. The resulting functions would give exact continuous forecasts.
+
+Every continuous rule therefore has essential worst-case absolute error at least $(q_2-q_1)/2$ in that equilibrium. Indeed the absolute error is continuous on each compact joint support and its maximum equals its essential supremum. We do not identify those points numerically. They may occur only as limits and the claim gives no uniform numerical error floor across equilibria.
+
+\sub{Two routes to the contradiction}
+Both routes first locate the least recession fixed point $b$, the greatest expansion fixed point $g$, and the upper endpoint $M$ of the stock support. The decisive step is to bound $M$ even if a forecast sends a lower stock above $g$. A bound on future payroll then leads to a contradiction at $b$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Route & Stock ceiling used & Payroll ceiling & Smallest terminal margin\\\midrule
+One-period Euler loss &43.47&328&.105537\\
+Employment histories &43.33&320&.526242\\\bottomrule
+\end{tabular}
+\end{center}
+
+The margins measure contradictions in bounds on the mean of a fixed-stock population. They are not forecast errors. The routes share the model, household method and some arithmetic code.
+
+\sub{Scope}
+The argument leaves open continuous rules on arbitrary disconnected supports and measurable rules with discontinuities. The proof does not establish that stationary support must be an interval. This is an internally checked computer-assisted draft. The companion archive contains the proof appendices and integer witnesses.
+
+\nextp{Equilibrium and the support argument}
+\hd{What is assumed, and what follows from exact forecasting}
+
+Households maximize $\mathrm{E}\sum_{t\ge0}.99^t\log c_t$. There are no benefits, taxes, borrowing or additional aggregate shocks. The asset choice $s$ precedes both new shocks. At capital $k>0$ in regime $i$, write
+\[
+\begin{aligned}
+ Y_i(k)&=z_i k^{9/25}L_i^{16/25}, &F_i(k)&=.975 k+Y_i(k),\\
+ R_i(k)&=.975+.36Y_i(k)/k, & y_i(k)&=(32/45)Y_i(k)/L_i,\\
+ c+s&=R_i(k)a+e y_i(k), & K'&=F_i(k)-C .
+\end{aligned}
+\]
+Here $C$ is aggregate consumption, $a$ is wealth and $e=0,1$ is employment. In bad and good order, $z=(.99,1.01)$ and $L=(1,16/15)$. Employment shares are $.90,.96$. In order $BU,BE,GU,GE$ the joint shock law is
+\[
+ P=\frac1{11520}\begin{pmatrix}
+6048&4032&360&1080\\448&9632&24&1416\\
+1080&360&3360&6720\\105&1335&280&9800
+\end{pmatrix}.
+\]
+The aggregate transition $Q$ stays in its regime with probability $7/8$. Conditional employment transitions are the corresponding blocks of $P$ divided by $Q_{ij}$. Assume exact population flows after every personal history, positive finite mean capital, individual finite-value optimality and market clearing. The archived paper R gives model sources and the household derivations on pages 2--4.
+
+\sub{Consequences of the hypothesis}
+Suppose a continuous pair is exact. Because capital precedes the regime draw, both regimes have the same support $S=[m,M]$. Continuity and stationarity give $S=f_B(S)\cup f_G(S)$. Every finite continuation has positive conditional probability. Thus the forecasts determine all finite portions of every support price tree. Each rule maps the interval into itself, so both have fixed points.
+
+R's aggregate Euler and resource bounds imply $36.23<m$, $M\le400$ and
+\[
+ f_i(k)\ge p_i(k)=.95475 F_i(k)-u_i,\qquad u=(.9375,.9485).
+\]
+The dynamics appendix tightens the ceiling to 120. These bounds use no forecast slope.
+
+\sub{When a limit population loses wealth}
+A weak limit can have deficit $D=k-\int a\,d\mu$. On the compact closure of public states, $D'=\rho_i(k)D$, with $\rho_i=.99R_i$. This follows from $s_e(a)=\rho_i a+o(a)$ uniformly over the stock box. The existence appendix proves the limiting argument. At a fixed stock with $\rho_i>1$ the future deficit would explode unless zero. With $\rho_i<1$, use an arbitrarily long constant past to obtain a state with zero deficit. At equality, neither shortcut works.
+
+\nextp{Why the critical recession stock fails}
+\hd{The step that requires an interval of stocks}
+
+Let $b$ be the least fixed point of $f_B$ and $g$ the greatest of $f_G$. Define $k_*$ by $\rho_B(k_*)=1$, so $37.397<k_*<37.398$. The drift test in R p. 5 excludes any bad fixed point at or above 42.2. It only needs an invariant population there, supplied by the constant backward path on page 2. The good floor $p_G$ puts every good fixed point above 42.2.
+
+\sub{Locating the lower endpoint}
+Since $p_G(m)>m$, a bad predecessor $\ell$ satisfies $f_B(\ell)=m$. The intermediate value theorem gives $b\le\ell$. The integrated household Euler inequality
+\[
+ C\le\sum_j Q_{ij}C'_j/(\beta R_j(K'))
+\]
+applied at this predecessor gives two useful implications by R p. 6. If $m<37.385$ then $\ell<37.397$. If $m\le37.398$ then $\ell-m\le.009$. Neither implication uses the old bound on how fast a forecast can change.
+
+\sub{Suppose $b\ge k_*$}
+Then $m\ge37.385$. R p. 8 supplies an upper envelope for bad saving with long-run mean at most 35.8241 for current stocks from $k_*$ through 43.8. The successor calculations only use lower stock thresholds. A future stock above 43.8 automatically meets any tabulated threshold. This excludes bad fixed points strictly above $k_*$ by the constant backward path argument. We are left with $b=k_*$ and $f_B(x)<x$ above $b$.
+
+\sub{Building a past that keeps the mean}
+For $I=[41,42.2]$ the bad image crosses 41 and goes above 41.98. The good forecast at 41 is below 41.95 by the household consumption floor. The good image goes above 42.2. Thus $I\subset f_B(I)\cup f_G(I)$. Every point in $I$ has an infinite chain of predecessors in $I$. Each 64 consecutive discounted returns on such a chain have product below .9996. The proof counts the good steps below 41.2 separately.
+
+Lift successively longer finite chains to public states, extract a diagonal limit, and use $D'=\rho_iD$. The terminal state then has full mean because the past products tend to zero. All descendants keep the full mean.
+
+Some starting point in $I$ stays at or above $b$ under repeated bad shocks. Indeed if $f_B^n(I)$ first reaches $b$ or below, it also contains $f_B^{n-1}(41)>b$ since $41\in f_B(I)$. The image is an interval, hence contains $b$ itself. A trajectory landing there stays there.
+
+The mean along this bad continuation is always at least $b>37.397$, contradicting the 35.8241 upper bound. Consequently $b<k_*$ and $b-m\le.009$. See \code{critical/critical.md} for the drift and truncation details.
+
+\nextp{Bounding the highest reachable stock}
+\hd{A fixed point and a support endpoint need different arguments}
+
+\sub{The expansion fixed stock}
+At a good fixed stock, the good transition returns to that same stock. Add a household table index that records this fact until the first bad decision. At that decision revert to the ordinary floor $p_B$. This uses no ordering of the two forecast rules at other stocks.
+
+The 40 good-stock drift tests in \code{stock} give $42.2<g<43.25$. The first refined cell gives an upper mean of 43.2258 against 43.25. A nonmonotone rule could still send another stock above $g$.
+
+\sub{The last move into the top of the support}
+Suppose $M>43.47$. Take actual histories with successor stocks $q\to M$, passing to a common regime and a limiting current stock $z$. Consumption floors exclude $z\le42.2$. A bad forecast above 42.2 lies strictly below the diagonal by continuity and absence of fixed points there. Hence the predecessor is good. Similarly $z\le g<43.25$. The initial consumption floor then gives $M<44.3$.
+
+For a household with current saving $s$, let $v_{je'}=c'_{je'}(R_j(q)s+e'y_j(q))/(\beta R_j(q))$, where $c'$ is the successor cash policy. Its current consumption equals the weighted harmonic mean of $v$ by Euler. Define
+\[
+ D_e(v)=\sum_{j,e'}P_{Ge,je'}v_{je'}-
+ \left(\sum_{j,e'}P_{Ge,je'}/v_{je'}\right)^{-1}.
+\]
+This loss is convex. Lower and upper household curves enclose the four inputs for each saving cell. Evaluating the 16 corners gives an upper bound over the whole box. At large saving the common increase in all inputs can only reduce the loss. The top-stock appendix proves the entire tail comparison.
+
+\sub{The numerical contradiction}
+At these predecessors an employed household saves at least .9. Conditional loss ceilings rounded up are 1.114719 for unemployed and .149956 for employed households. Hence mean loss is below .19. Aggregate the arithmetic term by the exact employment flows. Since no successor can save more in aggregate than $M$, take limits to obtain
+\[
+ F_G(43.25)-M\ge \sum_j Q_{Gj}\frac{F_j(M)-M}{\beta R_j(M)}-.19 .
+\]
+The left side decreases with $M$ and the right side increases through 44.3. At 43.47 the right side exceeds the left by at least .005800. Therefore $M\le43.47$. These arguments use actual histories before taking limits. They require no assumption about uniform wealth tails.
+
+This ceiling suffices for the first route on page 5. The second uses the last 100 quarters of employment transitions to tighten the bound further.
+
+\nextp{The contradiction at the recession fixed point}
+\hd{How an upper bound on future capital constrains saving}
+
+Write $W_j=.64Y_j$ and let $H_i$ be the expected value of all future payrolls discounted by realized returns. At a node with next stock $q$, the recursion is
+\[
+ H_i=\sum_j Q_{ij}\frac{W_j(q)+H'_j}{R_j(q)} .
+\]
+For a nonnegative constant upper vector the right side increases with $q$. At 43.65 the vector $(327.3,325.84)$ dominates its update in both coordinates. Iterating from zero gives $H_i\le328$. The cubic lower bounds in \code{stock/lemmas.md} give $H_B\ge230$ and $H_G\ge232$.
+
+\sub{An invariant population at $b$}
+Since $\rho_B(b)>1$, a limiting population there has mean $b$. Along the constant bad path, $s_e(a)\ge\rho_B(b)a-C_0$ for a finite constant $C_0$ by the budget bound. Any positive mass above $2C_0/(\rho_B(b)-1)$ would grow geometrically and violate the constant mean. All populations along this path thus share a compact wealth bound. Average the first $n$ populations and take a weak limit. Continuity of the transition and cancellation of the first and last terms give invariance with mean $b$.
+
+Let $A$ be its largest asset. Both employment states occur at $A$ in the support by positive transitions. Employed saving is at most $A$ there. Its lower budget bound implies
+\[
+ H_B(b)\ge 99y_B(b)-.30+100(\rho_B(b)-1)A.
+\]
+The payroll recursion at $b$ then improves the good-state lower bound as well.
+
+\sub{Testing all possible largest assets}
+For each range of $A$ and $b$, household consumption lower bounds imply saving upper bounds. Improve them by 68 bad Euler updates, keeping good bounds fixed. For $P^B$ the employment transition conditional on remaining bad, each increasing potential $V_e$ satisfies
+\[
+ a+\sum_{e'}P^B_{ee'}V_{e'}(s_e(a))-V_e(a)\le d
+ \qquad(0\le a\le A).
+\]
+The witnesses use interpolation and a separate tail inequality. Integrating cancels both potential terms and gives $b\le d$. Every certified $d$ lies strictly below the left endpoint of its stock band. The 328 tests alone give the contradiction. See the household, cap310 and cap328 appendices for the constructions.
+
+\nextp{A second bound and the remaining cases}
+\hd{A sharper estimate from employment histories}
+
+Under the same assumptions, suppose $M\ge43.33$. Repeat the top argument with $q$ approaching $M$ in $[43.30,43.47]$. Bound the loss at each saving level and take the supremum over all higher levels. This gives a nonincreasing upper bound. Label assets by $\min(1200,\lfloor100a\rfloor)$. The upper consumption curves give a lower bound on each successor label. For each child employment state, mix the parent label distributions with the exact conditional employment flows. Take the worst prior regime at each cutoff. Starting with all probability at label zero, 100 updates give upper bounds on cumulative probabilities. This bounds mean loss by summation by parts. The cap of 12 applies only to labels.
+
+Conditional loss ceilings of .224243 and .028383 give aggregate loss below .04. The inequality on page 4 fails at 43.33 by at least .014378329. Hence $M<43.33$. At that ceiling the payroll vector $(320,318.577)$ dominates its update. This supplies a second set of terminal tests.
+
+\begin{center}\small
+\begin{tabular}{@{}rlrrr@{}}\toprule
+Payroll cap & Bad stock range & Tests & Least mean margin & Policy slack $\times 10^{12}$\\\midrule
+328&36.23--36.60&128&.246440&670\\
+328&36.60--37.00&20&.105537&7394\\
+328&37.00--37.40&6&.320901&4530\\
+320&36.23--37.01&18&.526242&5382\\
+320&37.00--37.40&6&3.566504&863\\\bottomrule
+\end{tabular}
+\end{center}
+Use only the portion below $k_*$. The overlap is deliberate. Margins are lower bounds.
+
+\sub{How disconnected would support have to be?}
+The width appendix bounds any increase in stock by .889154. If a component $J=[l,h]$ had length at least .89, continuity would force each image to lie in $J$ or below $l$. The set $K\le h$ is then invariant. In its conditional stationary law, $h$ has a predecessor in $J$, so one map preserves $J$ and has a fixed point there. Thus $l<43.25$. The floor $p_B(l+.89)>l$ forces both maps to preserve $J$. Conditioning on $J$ contradicts the interval result.
+
+\sub{What remains open}
+Smaller components and supports with no intervals remain possible under these tests. The argument assumes a stationary equilibrium. It does not prove existence. The archive contains exact tests, alternate checks of the five policy tables, and a record of internal review. The analytic reductions and common code still merit independent review.
+\end{document}

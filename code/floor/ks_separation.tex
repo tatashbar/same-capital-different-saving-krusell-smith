@@ -1,0 +1,140 @@
+\pdfmapfile{+lm.map}\pdfmapfile{+cm.map}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,top=0.88in,bottom=0.86in,headheight=15pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,lmodern,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{14314A}\definecolor{accent}{HTML}{086B63}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Forecast limits in the Krusell--Smith economy}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{accent} MACROECONOMICS \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Krusell--Smith \enspace / \enspace Computer-assisted argument \enspace / \enspace Draft for review}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{{\large\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\bfseries\sffamily\color{accent}#1}\par\nopagebreak}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\inv}{\mathcal H}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\titlep}[1]{{\LARGE\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\nextp}[1]{\newpage\titlep{#1}\vspace{3pt}}
+\newcommand{\KK}{\mathcal K}
+\begin{document}
+\renewcommand{\arraystretch}{1.13}
+\titlep{How close can a capital forecast get?}
+\hd{A uniform exclusion in the Krusell--Smith economy}
+The three gaps in the middle interval close. Even if both intercepts and both slopes are fitted again after every sample, there is a positive lower bound on the long-run root mean square error (RMSE). The argument uses extremely rare sequences of shocks. It establishes strict positivity but gives little guidance about typical errors.
+\sub{Theorem \quad No log-linear rule in the rectangle is exact in mean square}
+Let $X=\log K$ be current log capital and $i=B,G$ the recession or expansion regime. Forecast $X'$ by $a_i+\beta_i X$. In the benchmark below, for \emph{every} stationary sequential equilibrium, arbitrary real intercepts and all
+\[
+ .964\le\beta_B\le.966,\qquad .961\le\beta_G\le.963,
+\]
+the following bound holds in natural log units, with $H=2{,}640{,}000$.
+\[
+ \boxed{\quad \sqrt{\E(X'-a_i-\beta_i X)^2}
+ \ \ge\ 10^{-8}\sqrt{\frac{(7/8)^H8^{-2002}}{H}}>10^{-77476}.\quad}
+\]
+The same constant bounds the almost sure lower limit of the best sample RMSE from every admissible start. The minimum population RMSE over all these laws and rules is attained. Its exact value is unknown. Zero \emph{signed} average error is possible by choosing the intercepts, so mean square matters here.
+\sub{Matched bounds for three specified forecasts}
+All figures below are parts per million (ppm) of log capital. The last column divides the certified upper endpoint by the certified lower endpoint for that very rule.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Forecast & Lower & Upper & Ratio below\\\midrule
+Fitted pair, centers $36.61,\ 42.46$ & 3.480 & 2,793 & 803\\
+Shifted intercepts, $s=850$ &61 &2,696&44.2\\
+Capped expansion forecast, $s=1{,}100$ &50&2,930&58.6\\\bottomrule
+\end{tabular}
+\end{center}
+The last rule produces errors of both signs in every stationary equilibrium. Its ratio partly reflects a deliberate shift in the forecast. The fitted rule still has the most informative lower bound for the original question. The target ceiling of $100$ ppm, or $0.01\%$, remains open for all three.
+\sub{Benchmark and scope}
+Quarterly log utility, discount factor $.99$, depreciation $.025$, capital share $.36$, productivity $(.99,1.01)$, labor $(1,16/15)$, no borrowing or unemployment benefits. Employment shares are $(.90,.96)$ with exact conditional flows. Regimes persist with probability $7/8$. See the existence appendix, \S1, for the full matrix. All economic choices have infinite horizons. Only the tests use finite horizons.
+\nextp{Why the three missing cells close}
+Write $d_i=1-\beta_i$, $z=a_G/d_G$ and $p=d_Bz-a_B$. Then the forecast is $X+d_i(z-X)-p\,1_{\{i=B\}}$. The three missing pairs $(z,10^6p)$ were $(3.755,5100)$, $(3.760,5000)$ and $(3.760,5100)$. The earlier middle table recorded zero where that method gave no useful bound. An older finite-history argument already gave a much smaller positive bound.
+\sub{One test for the whole closed cell range}
+For $(\beta_B,\beta_G)=(.965,.962)$, $3.755\le z\le3.760$ and $.0050\le p\le.0051$, the RMSE in log units satisfies
+\[
+ \mathrm{RMSE}\ \ge\ 10^{-6}\sqrt{(7/8)^{2990}8^{-301}/3290}>10^{-231}.
+\]
+Suppose every tested error is at most $10^{-6}$. After 350 expansion decisions the distance to $z$ is at most $.36(.966)^{350}+10^{-6}/.034<.000032$. For 2,640 further expansion decisions, including the terminal stock, this requires $42.73\le K\le42.95$. At each prefix also test up to 300 further arbitrary shocks.
+ 
+At each trial saving $a$, a lower bound $w$ on the household Euler value gives a lower consumption point $(a+w,w)$. Concavity allows chords. Lower consumption bounds give upper saving bounds. Iterate the implied upper bounds on terminal wealth, separating employment states. Convexity of true terminal wealth in initial assets justifies upper chords. A slope bound controls the unbounded tail. Integrating the resulting upper envelope gives
+\[
+ \E_{\rm households}a_{\rm end}\le37.809392+.113905(42.95)
+ =42.70161175<42.73.
+\]
+Market clearing rules this out. A second construction gives $42.6762344085$.
+\sub{How the argument covers a continuum of slopes}
+The earlier 50 ppm exterior tests leave $3.74052<z<3.76789$, $z-p/d_B>3.58929$ and $.003<p<.0065$. Put $u_B=\exp(z-p/d_B)$. Tests inside this region use tolerance $10^{-8}$.
+ 
+\textbf{If $u_B\le37.104$}, follow a group remaining employed for 9,600 recession dates, then all its descendants for $644\cdot4080$ further dates. Its contribution alone exceeds $57.6$, above the stock ceiling $50.9$.
+ 
+\textbf{Otherwise, if $z\le3.7507$}, a switch to expansion after 400 recession decisions violates the integrated Euler inequality even allowing the tolerance on both child branches. \textbf{For larger $z$}, the expansion test gives $42.25365896<42.54$.
+ 
+A failed test supplies at least one violating node. Multiplying the conditional probabilities along its finite word and dividing by the number of dates gives the probability bound inside each square root. The proof in \code{now\_map/proof.md} tracks the word lengths, all enclosures and the transfer to sample errors.
+\nextp{The fitted rule and the main loss}
+Use the specified fixed forecast $f_i(X)=X+d_i(\log k_i^*-X)$ with $d=(.035,.037)$ and $k^*=(36.61,42.46)$. These slopes differ from those in the three missing cells. Let $e=10^6(X'-f_i(X))$ and $R=\sqrt{\E e^2}$. The old floor was $3.366388$ ppm before rounding. The new one is $3.480$ ppm.
+\sub{Using job histories at equal assets}
+Compare the employed and unemployed Euler conditions at the same assets. Track the shortfall in the resulting consumption difference against households that were employed or unemployed last quarter. An employed comparison at the same assets need not have the same mass. The coupling in \code{now\_groups/groups.md} controls this mismatch.
+ 
+Carrying the stronger inequality across a regime transition requires a payment when the next test weight is too small. With row and column order $B,G$, the correction to the weighted inequality is
+\[
+ 10^6(.029)(L^1_{ij}-L^0_{ij})(\lambda-\lambda'/c_{ij})_+,\qquad
+ c=10^{-3}\begin{pmatrix}79&18\\157&27\end{pmatrix}.
+\]
+Here $L^0$ is the direct loss and $L^1$ incorporates one prior job transition. The improvement cannot be applied at every date for free. The new test chooses weights from the current regime, an auxiliary stock and the preceding weight. The two checkers test all $2\cdot361\cdot241=174{,}002$ rows. Only this auxiliary process is rounded.
+\sub{Where further precision would help}
+Write $D$ for the RMS log distance in ppm between actual and auxiliary capital. If $R\le3.480$, the contraction of the fitted forecast implies $D<900$. The verified row inequalities, averaged over time, require
+\[
+ 6.078259\ \le\ R^2/2+6.0576\cdot10^{-6}DR+10^{-10}D.
+\]
+Substitution contradicts the inequality by more than $.004$. Eliminating the last two costs entirely would give only $\sqrt{2(6.078259)}$, between $3.486$ and $3.487$ ppm.
+ 
+The largest identified loss comes earlier, when individual optimality is reduced to aggregate inequalities. A constructed stationary allocation passes the listed aggregate tests, including the stronger four-date harmonic comparison, with RMSE below $3.879$ ppm. It violates household optimality. The best uniform floor using just those restrictions therefore lies in $[3.480,3.879)$ ppm. Further adjustments to those aggregate tests alone have less than $.399$ ppm of room.
+ 
+Enforcing all household conditions could do more. The floor if that step were made exact is unknown. A recovered average slack of $444.23$ in the displayed inequality would suffice for $30$ ppm, using $D<1660$ under that hypothesis. This is a sufficient condition only. The simulation figure supplied in the question is a target.
+\nextp{Two-sided forecasts and the remaining question}
+\sub{The fitted upper bound}
+Let $C$ be aggregate consumption and $\rho_i$ the discounted gross return. Integrated Euler implies $\E_t W'\ge T$ for $W=C/(K\rho_i)$ and $T=C/K'$. An increasing convex function preserves this inequality in expectation. The new test adds a positive multiple of $(W-h)_+$ to a linear function of $W$, with $h=.065-.0045(X-3.76)/.18$. This distinguishes unusually high consumption. Combining the test with household drift bounds and a telescoping polynomial gives $\E e^2\le7{,}800{,}000$ in squared ppm. Two polynomial checks certify the same conclusion.
+\sub{A forecast that must err in both directions}
+Add $p_B=s$ and $p_G=1105s/1111$ ppm to the fitted \emph{log} prediction. For $s=850$ this is the entire rule. For $s=1100$, when $i=G$ and $K\le42.20$, cap the predicted \emph{level} at $42.20$. In all other cases keep the shifted prediction.
+ 
+For the raw shift, let $x=\E X$, $k=1105/1111$ and $V=\E p_i^2$. Regime persistence and predetermination imply
+\[
+ 2\E[p_i e]=10^6s\{.035(x-\log36.61)+k(.037)(x-\log42.46)\}.
+\]
+The chosen ratio cancels the conditional mean growth term. Use $\E(e-p_i)^2=\E e^2+V-2\E[p_i e]$ with the earlier affine bound on $\E e^2$ and the new constant bound. Cauchy's inequality gives the floor from the same projection.
+ 
+For the capped rule, both forecasts always exceed the minimum of stationary stock support by a common positive amount. Successors near this minimum give negative errors. A long expansion from below the cap forces a crossing and a positive error. Such a crossing can add to squared error at most once per expansion run. For the lower bound, a hypothetical RMSE of at most 50 ppm forces the cap to bind with probability at most $.112+(50/210)^2$. The remaining projection exceeds 50 ppm, a contradiction. See \code{now\_lead/clip.md}.
+\sub{A wider class of forecasts}
+For positive measurable level rules $F_i$ require only the following upper bound for pairs in the same regime with $u<37.40$ and $u<v<45.30$ on the support.
+\[
+ F_i(v)\le\max\{F_i(u)+.966(v-u),\,F_i(u)(v/u)^{.966}\}.
+\]
+Arbitrary downward jumps are allowed. Two independent observations violate this comparison with realized successors by over $.0004$ units of capital with uniformly positive probability. Hence some common positive probability of error above $3.9$ ppm is unavoidable. The probability is unquantified.
+ 
+For unrestricted measurable rules the minimum squared log error is $\E\operatorname{Var}(X'\mid K,i)$. The pair argument uses \emph{distinct} stocks. It does not prove that this variance is positive. Continuous log rules are dense in squared mean, so excluding exact continuous fits alone would also be insufficient.
+\nextp{Status, margins and independent checks}
+\small
+\textbf{Unconditional} means proved within the benchmark on page 1. All ppm entries refer to log RMSE unless specified. Numerical comparisons use integer or outward rational bounds. The search for useful weights and the example allocation used floating point. Simulation supplies no premise.
+\sub{Unconditional results}
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{.264\linewidth}p{.357\linewidth}p{.325\linewidth}@{}}
+\toprule
+Claim & Margin or decisive check & Second calculation\\\midrule
+Stationary existence and paths from admissible starts & Strict drift when any first moment is missing & Bounded concave test in place of log drift\\
+Slope rectangle, arbitrary intercepts & Switch slack $>.0000024$. Cohort exceeds stock limit by $6.7$ & Switch $>.000002508$. Separate cohort and payroll tests\\
+General expansion case & $42.54-42.25365896$ & $42.54-42.2191578316$\\
+Three cells and all points between & $42.73-42.70161175$. Smallest center slack $>.00019964$ & $42.73-42.6762344085$ with separate cash recursion\\
+Larger slope square $[.961,.966]^2$ & Weaker floor $>10^{-1363725}$ in log units & Two 47-million-date tests\\
+Fitted floor $3.480$ & Weighted inequality slack $>.0040875$ & Taylor derivatives, slack $>.0040882$\\
+Fitted ceiling $2{,}793$ & Polynomial slack $.000234770$, reserve $.000001$ & Separate expansion gives $.000097095$ before reserve\\
+Shift $850$, $61$ to $2{,}696$ & Squared margins $>26$ and $>3585$ & Convex combination cancels the mean\\
+Cap rule, $50$ to $2{,}930$ & Auxiliary event $\le.110082$, squared cap $\le8{,}500{,}641$ & Backward event bound $\le.108707$\\
+Measurable rules on p.\ 4 & Normalized payroll $98.9243305<98.95$ & $98.9248341<98.95$. Probability unevaluated\\
+\bottomrule
+\end{tabular}}
+\sub{Conditional and method-specific results}
+The aggregate relaxation allows RMSE below $3.879$. Two cost checks give $15.0413$ and $15.03932$ squared ppm before a correction below $10^{-7}$. The separate harmonic test leaves $1.63163\cdot10^{-9}$ slack. Its derivative bounds and other allocation checks are shared. Both fitted checks reuse the submitted witnesses. Both upper checks use earlier stock and drift enclosures. The $30$ ppm implication assumes recovered slack of $444.23$.
+\sub{Open questions}
+The sharp family minimum, a $30$ ppm fitted floor, a $100$ ppm ceiling, a fitted ratio below $100$ and positive conditional variance for unrestricted forecasts all remain open.
+\sub{Correction to the earlier existence statement}
+\emph{Existence and wealth tails in the log economy}, \S\S1--6, proves existence. Section 3 requires the prescribed job shares, finite positive mean assets, nonnegative assets and positive cash almost everywhere. Sections 4--6 permit an inherited public population and contingent capital tree. Only productivity supplies new aggregate shocks. Neither uniqueness nor dependence solely on past shocks follows. The archive includes the original and independent proofs, all new margins and the replay scripts.
+\end{document}

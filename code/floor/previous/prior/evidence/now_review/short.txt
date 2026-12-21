@@ -1,0 +1,8 @@
+grid from 36610 employed, maximum in ten-millionths 2441564725 2692641774
+gap 96323243
+grid from 36910 employed, maximum in ten-millionths 2471787778 2712048218
+gap 75149879
+grid from 37110 employed, maximum in ten-millionths 2492158200 2725150212
+gap 62277420
+wealth 14517811606 required 24668/17
+Growth, probability and horizon checks passed

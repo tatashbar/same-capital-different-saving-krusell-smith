@@ -1,0 +1,12 @@
+job spread margin in billionths 0 4513
+job spread margin in billionths 1 1023
+conditional losses, billionths [[57224, 19072], [66715, 19830]]
+Regime 0 Euler margin, billionths 16
+Regime 1 Euler margin, billionths 17
+Mean log stock floor, units of 1e-9 3670853176
+1 37 39 374047 22 2512
+1 37 38 374150 27 2508
+1 37 37 374284 33 2519
+0 34 36 358924 33 2508
+0 35 36 359172 27 2506
+0 36 36 359438 22 2506

@@ -1,0 +1,11 @@
+Payroll at 4333/100 regime 0 margin in billionths rounded down 253296
+Payroll at 4333/100 regime 1 margin in billionths rounded down 138100
+Payroll at 4347/100 regime 0 margin in billionths rounded down 7957887
+Payroll at 4347/100 regime 1 margin in billionths rounded down 5873661
+Budget residual margin in billionths rounded down 9090909
+Upper stabilization 689
+Bad predecessor margin in billionths rounded down 116736289
+loss ceiling in millionths 2 224243
+loss ceiling in millionths 3 28383
+Loss below .04 margin in billionths rounded down 3783161
+Maximum stock contradiction margin in billionths rounded down 14378329

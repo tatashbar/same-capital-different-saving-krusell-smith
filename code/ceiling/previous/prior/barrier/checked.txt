@@ -1,0 +1,15 @@
+cycle length 480 cap inactive steps (at least) 456 peak steps 12
+harmonic Euler base minus 0.000002 slack in 1e-12 units (down) 697959
+grid slope above zero slack in 1e-12 units (down) 962504500000
+grid slope below .969 slack in 1e-12 units (down) 1910500000
+band including endpoints slack in 1e-12 units (down) 1580200000
+jump bound .390 slack in 1e-12 units (down) 12423660000
+jump floor -.60 slack in 1e-12 units (down) 89652160000
+derivative over -.9998 slack in 1e-12 units (down) 446743057
+coupling TV ceiling in 1e-12 units (up) 55448
+discarded mass, 1e-12 up 450
+mean stock on submeasure, 1e-8 down 3998847935
+mean log stock chord on submeasure, 1e-10 down 36878946728
+mean drift lower on submeasure, 1e-10 down 1606572
+any rule squared ppm lower on submeasure 1158685
+fitted squared ppm lower on submeasure 1967775

@@ -1,0 +1,6 @@
+stock through 36.85 gain in millionths down 49187 return excess in billionths down 329459 cohort buffer down 1135
+stock through 37.262 gain in millionths down 5436 return excess in billionths down 80727 cohort buffer down 1135
+stock through 37.3075 gain in millionths down 17876 return excess in billionths down 53534 cohort buffer down 266
+Cohort and time budget passed
+H 260000000 negative log10 RMSE floor times 1000 down 7539867307
+H 47000000 negative log10 RMSE floor times 1000 down 1363724583

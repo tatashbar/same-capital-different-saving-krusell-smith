@@ -1,0 +1,5 @@
+# Search and verification
+
+The two numeric programs generate candidate coefficients by linear programming on sampled states. Run from this directory with one OpenBLAS thread as described in the main README. The adjusted witness was retained after iteration 19 of the refined calculation, counting from zero. The fitted witness came from iteration 13. The logs record those searches up to selection. Columns give the output name, iteration, constraint matrix size, penalized linear objective, sampled score, regime deviations, multiplier and elapsed time. The solver and choices of active constraints may vary by platform. The proof uses only the rounded witness files in the proof directory.
+
+The two seed files initialize the forecast components. The code fixes them during this stage of the search and varies the testing functions. To experiment with another rule, supply other forecast coefficients in the last two rows of a seed. The full verification is needed for every candidate. The direction of rounding in the proof is independent of the numerical search.

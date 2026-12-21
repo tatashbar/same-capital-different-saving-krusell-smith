@@ -1,0 +1,45 @@
+from build import *
+T=[[Q(3,5),Q(2,5)],[Q(2,45),Q(43,45)]]
+def verify():
+    raw=[list(map(int,s.split())) for s in Path('saving').read_text().splitlines()]
+    need(len(raw)==80)
+    for t,row in enumerate(raw):
+        need(len(row)==204 and row[:2]==[3700+t%40,t//40])
+    starts=[3700,3700]
+    print('A group, left, right, maximum drift x1e6 (up), margin x1e6 (down), unemployed gap x1e6 (down)')
+    for line in Path('potentials').read_text().splitlines():
+        lo,hi,b,i,d,*q=map(int,line.split())
+        need(len(q)==206 and b in (0,1) and d>=0 and starts[b]==lo<hi<=3740)
+        starts[b]=hi
+        g=[[Q(max(row[2+101*e+j] for row in raw if lo<=row[0]<hi and b==row[1]),S) for j in range(101)] for e in range(2)]
+        gap=beta*pay(Q(lo,100),0)+99*rate(Q(hi,100),0)-g[0][100]-Q('3.203')
+        if b:need(gap>Q('1.65'))
+        else:
+            need(0<=i<36 and g[1][i]>=i)
+            for j in range(i+1,101):
+                g[1][j]=j+Q(100-j,100-i)*(g[1][i]-i)
+        q=[Q(t,10**7) for t in q]
+        vals=[q[:101],q[101:202]];m=q[202:204];B=q[204]
+        need(B>0 and min(q)>=0)
+        def V(e,x):
+            if x>=100:return vals[e][100]+m[e]*(x-100)+B*(x-100)**2
+            j=int(x)
+            return vals[e][j]+(x-j)*(vals[e][j+1]-vals[e][j])
+        def drift(e,x,y):
+            return x+sum(T[e][j]*V(j,y) for j in range(2))-V(e,x)
+        mx=Q(0)
+        for e,dlt in enumerate([Q('-1.65'),Q(d,100000)]):
+            v=vals[e]
+            slopes=[y-x for x,y in zip(v,v[1:])]+[m[e]]
+            need(min(slopes)>=0 and slopes==sorted(slopes))
+            for j,y in enumerate(g[e]):mx=max(mx,drift(e,Q(j),y))
+            if b:
+                need(g[e][-1]-100<=dlt and dlt>=-2)
+                for j in range(17):
+                    a=100+Q(j,8)
+                    mx=max(mx,drift(e,a,a+dlt)+B/256)
+                need(1+2*B*dlt+sum(t*x for t,x in zip(T[e],m))-m[e]<=0)
+        print(b,lo,hi,rnd(mx*10**6,True),rnd((Q(lo,100)-mx)*10**6),rnd(gap*10**6) if b else 'n/a')
+        need(mx<Q(lo,100))
+    need(starts==[3740,3740])
+if __name__=='__main__': verify()

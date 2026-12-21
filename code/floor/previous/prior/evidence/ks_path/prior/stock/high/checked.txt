@@ -1,0 +1,17 @@
+Aggregate checks passed.
+Band 1 drift upper bound rounded up in units of .0001 428617
+Band 2 drift upper bound rounded up in units of .0001 419948
+Band 3 drift upper bound rounded up in units of .0001 413166
+Band 4 drift upper bound rounded up in units of .0001 404024
+Band 5 drift upper bound rounded up in units of .0001 417006
+Band 6 drift upper bound rounded up in units of .0001 386753
+Band 7 drift upper bound rounded up in units of .0001 361854
+Band 8 drift upper bound rounded up in units of .0001 328329
+Band 9 drift upper bound rounded up in units of .0001 296335
+Band 10 drift upper bound rounded up in units of .0001 262870
+Band 11 drift upper bound rounded up in units of .0001 229823
+Band 12 drift upper bound rounded up in units of .0001 200003
+Band 13 drift upper bound rounded up in units of .0001 181993
+Band 14 drift upper bound rounded up in units of .0001 233796
+Band 15 drift upper bound rounded up in units of .0001 214441
+All drift checks passed.

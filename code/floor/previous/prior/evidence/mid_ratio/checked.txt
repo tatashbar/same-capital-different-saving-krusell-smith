@@ -1,0 +1,9 @@
+coefficient sums 74860 80259 1150874
+fits 11.56 max times 10^9 up -30801
+adjusted signed squared ppm, up 8171325
+coefficient sums 138389 131841 1950134
+hold 14.8996 max times 10^9 up -778347
+adjusted signed squared ppm, up 12835535
+coefficient sums 57122 58754 862826
+low -1.5129 max times 10^9 up -1450026
+adjusted signed squared ppm, up -2564943

@@ -1,0 +1,2 @@
+Cells 1468 Scaled regime bounds and left stock indices [(3645460171372, 2071), (3733482614158, 2083)]
+Mean log K upper in trillionths 3689471392765

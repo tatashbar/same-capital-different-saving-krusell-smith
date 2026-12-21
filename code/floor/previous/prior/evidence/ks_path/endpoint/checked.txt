@@ -1,0 +1,37 @@
+B lower base 36.23 floor in billionths 58416779
+B lower base 37.304 floor in billionths 7888345
+G lower displacement floor in billionths 1630309
+G minimum threshold floor in billionths 296440000
+G upper ceiling floor in billionths 25930
+B upper slope floor in billionths 2718
+B upper base 36.75 floor in billionths 352038
+B upper base 37.304 floor in billionths 931
+Cohort expansion floor in billionths 791
+G floor 3623/100 floor in billionths 7182573
+G floor 421/10 floor in billionths 4300611
+G level displacement floor in billionths 1412
+G refined maximum floor in billionths 6440000
+Grid 36.23 36.85 43.64 employed PV upper in millionths 248850014 global max 274571186
+Gap lower in millionths 4938785
+Grid 36.75 37.40 43.64 employed PV upper in millionths 254530507 global max 278241158
+Gap lower in millionths 563641
+Aggregate checks passed.
+Band 1 drift upper bound rounded up in units of .0001 356607
+Band 2 drift upper bound rounded up in units of .0001 349814
+Band 3 drift upper bound rounded up in units of .0001 343442
+Band 4 drift upper bound rounded up in units of .0001 337765
+Band 5 drift upper bound rounded up in units of .0001 332535
+Band 6 drift upper bound rounded up in units of .0001 328233
+Band 7 drift upper bound rounded up in units of .0001 323639
+Band 8 drift upper bound rounded up in units of .0001 321652
+Band 9 drift upper bound rounded up in units of .0001 313014
+Band 10 drift upper bound rounded up in units of .0001 315909
+Band 11 drift upper bound rounded up in units of .0001 304085
+Band 12 drift upper bound rounded up in units of .0001 295309
+Band 13 drift upper bound rounded up in units of .0001 284735
+Band 14 drift upper bound rounded up in units of .0001 274249
+Band 15 drift upper bound rounded up in units of .0001 255829
+Band 16 drift upper bound rounded up in units of .0001 239471
+Band 17 drift upper bound rounded up in units of .0001 211486
+Band 18 drift upper bound rounded up in units of .0001 140717
+All drift checks passed.

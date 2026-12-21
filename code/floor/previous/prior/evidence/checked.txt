@@ -1,0 +1,89 @@
+Prices and stock bounds passed
+Burn-in and clipping passed
+PV tail, recession growth and time budget passed
+Rare perturbation, time windows, collision interval and mean passed
+Regime, gap slopes in thousandths, fixed log stock, lower MAE (ppm), lower MSE (ppm squared)
+G 37 39 3.725 313 199483
+G 37 39 3.740 26 3112
+G 37 39 3.74031 22 2509
+G 37 38 3.74134 27 2511
+G 37 37 3.74269 33 2510
+B 34 36 3.58906 33 2513
+B 35 36 3.59154 27 2500
+B 36 36 3.59419 22 2512
+a and w endpoints (millionths, outward) 1039349 1055463 992571 1006826
+3740 4620 G margin in billionths, rounded down 46202
+3740 5610 B margin in billionths, rounded down 45678
+3750 4480 G margin in billionths, rounded down 45611
+3750 5670 B margin in billionths, rounded down 44931
+3760 4340 G margin in billionths, rounded down 45290
+3760 5740 B margin in billionths, rounded down 46005
+3770 4200 G margin in billionths, rounded down 45232
+3770 5800 B margin in billionths, rounded down 45574
+3780 4050 G margin in billionths, rounded down 46770
+3780 5860 B margin in billionths, rounded down 45300
+3800 3780 G margin in billionths, rounded down 46650
+3800 5980 B margin in billionths, rounded down 45227
+3818 3500 G margin in billionths, rounded down 52367
+3818 6080 B margin in billionths, rounded down 44391
+Maximum interpolation loss across Z (billionths, up) 362
+a and w endpoints (millionths, outward) 1039349 1055463 992571 1006826
+Z in thousandths 3814
+Margin in billionths, rounded down 43558
+Z in thousandths 3800
+Margin in billionths, rounded down 46698
+Lower margins at scale 100000000000000 {('harmonic', 0): 850192825, ('V', 0): 2074199925894, ('P', 0): 1986026334631, ('U', 0): 26237707571852, ('harmonic', 1): 833417475, ('V', 1): 1799708131380, ('P', 1): 1718490071201, ('U', 1): 21283632335090}
+Passed.
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+asset <= 200, regime 0 spread ceiling in units 1e-8 236927470
+asset <= 200, regime 1 spread ceiling in units 1e-8 235473172
+asset >= 200, max ratio excess times 1e8, rounded up 4931779
+scale margin, billionths down 1512733
+0 0 conditional loss floor in billionths 54826
+0 1 conditional loss floor in billionths 18563
+0 bias test margin in billionths down 17
+1 0 conditional loss floor in billionths 63790
+1 1 conditional loss floor in billionths 19292
+1 bias test margin in billionths down 37
+B residual (billionths, up) -39861
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+43/50 [(3677924, 1821), (3783193, 2330)] 3730558
+21/25 [(3679882, 1821), (3781801, 2322)] 3730841
+22/25 [(3679988, 2287), (3784763, 2378)] 3732376
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+count 853424 max L/base * 1e10 13967442657 test * 1e9 998434136 test 5 *1e10 9934886169 total 10000000003 prob 13663101227 b 1394853365
+Norm checks passed for 19/5
+[3662624, 3663003, 3665119, 3670115, 3683357, 3884576, 4305225, 5621456]
+[3763785, 3766301, 3769049, 3775212, 3790615, 3967801, 4392221, 5727214]
+36 3662664 3765651 3717406
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+count 853424 max L/base * 1e10 14032412755 test * 1e9 998419384 test 5 *1e10 9934858553 total 10000000003 prob 13663094117 b 1395929935
+Norm checks passed for 761/200
+Mean log stock floor, units of 1e-9 3670622346
+New checks completed.

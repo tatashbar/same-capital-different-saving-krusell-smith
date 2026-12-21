@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quarterly capital forecasts</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 system-ui,sans-serif;margin:0;background:#f3f6f7;color:#14314a}
+main{margin:auto;padding:4vh 5vw;max-width:950px}header{font-size:13px;color:#076459;letter-spacing:.1em;font-weight:700}
+h1{font:700 clamp(32px,5vw,46px)/1.1 Georgia,serif;margin:16px 0}h2{font-size:20px}
+div.controls,section{display:flex;gap:20px;flex-wrap:wrap}label{font-weight:600}input,select{font:inherit;color:inherit;display:block;margin-top:5px;width:200px;border:1px solid #90a3a7;padding:10px;background:white;border-radius:4px}
+article{background:white;border-top:4px solid #0c766c;flex:1 0 min(300px,100%);padding:16px 23px}strong{font:700 30px/1.5 system-ui;color:#076459}span{font-size:14px}footer,details{font-size:15px}details{margin:25px 0;overflow-wrap:anywhere}summary{cursor:pointer}#alert{color:#a3381f}p{max-width:76ch}section[hidden]{display:none}
+</style>
+<main><header>KRUSELL–SMITH &nbsp; / &nbsp; STATIONARY LOG ECONOMY</header>
+<h1>Next quarter’s capital</h1>
+<p>Choose current capital and the current productivity regime. The bounds apply if that combination occurs on a stationary path. The model uses no unemployment insurance and a common discount factor of 0.99.</p>
+<div class="controls"><label>Mean capital<input id="stock" inputmode="decimal" value="40"></label><label>Current regime<select id="regime"><option value="0">Recession</option><option value="1">Expansion</option></select></label></div>
+<p id="alert" role="alert"></p>
+<section id="output" aria-live="polite">
+<article><span>TABLE FORECAST</span><br><strong id="prediction"></strong><br>Relative error at most <b id="bound"></b></article>
+<article><span>AFFINE FORECAST</span><br><strong id="line"></strong><br>Relative error at most <b id="linebound"></b></article>
+<article><span>CERTIFIED RANGE OF NEXT CAPITAL</span><h2 id="band"></h2>Both rules use only current capital and regime.</article>
+</section>
+<details><summary>Calculation and rounding</summary><p>The lower limit uses a curvature-corrected chord and the upper limit uses a certified bound on the increase in capital. The table rule returns their harmonic mean. At shared endpoints it takes the row on the right except at the final knot. The second rule is the straight line from page 4. Errors divide by actual next capital. Error ceilings and interval endpoints round outwards. Displayed forecasts round to nearest. The stated guarantees refer to the exact predictions below.</p><div id="exact"></div></details>
+<footer>The range is a bound for this model. It does not give probabilities within the interval. Read ks_path.pdf and forecast/forecast.md for assumptions and proof.</footer></main>
+<script>
+const rows=ROWS_JSON;
+const D=DENOMINATORn, unit=1000000n, step=20000n;
+function compute(k,i){
+ const idx=Number(k===50900000n?744n:(k-36000000n)/step);
+ const [a,b,j]=rows[idx][i], r=k-36000000n-BigInt(idx)*step;
+ const scale=D*step, l=BigInt(a)*(step-r)+BigInt(b)*r, u=(k+BigInt(j))*(scale/unit);
+ const f=i===0?1327030n*unit+967818n*k:1463140n*unit+969074n*k;
+ if(!(l>0n&&l<=u&&(u-l)*unit<=4383n*(u+l)))throw Error("Invalid certificate");
+ return [[2n*l*u,(l+u)*scale],[100n*(u-l),u+l],[l,scale],[u,scale],[f,unit*unit]];
+}
+function num([a,b],d=0){const s=100000000n,n=(a*s+(d>0?b-1n:d<0?0n:b/2n))/b;return String(n/s)+"."+String(n%s).padStart(8,"0")}
+function el(id){return document.getElementById(id)}
+function refresh(){
+ const t=el("stock").value.trim(),i=+el("regime").value;
+ el("output").hidden=true;el("exact").textContent="";
+ el("alert").textContent="Enter a value above 36.23 and at most 50.9, with up to six decimal places.";
+ if(!/^\d{1,3}(\.\d{0,6})?$/.test(t))return;
+ let [a,b=""]=t.split("."),k=BigInt(a)*unit+BigInt(b.padEnd(6,"0"));
+ if(k<=36230000n||k>50900000n)return;
+ const [q,e,l,u,f]=compute(k,i);el("alert").textContent="";
+ el("prediction").textContent=num(q);el("bound").textContent=num(e,1)+"%";
+ el("line").textContent=num(f);el("linebound").textContent=i?"0.3716%":"0.4431%";
+ el("band").textContent=num(l,-1)+" to "+num(u,1);
+ el("exact").textContent="Table forecast "+q.join(" / ")+". Affine forecast "+f.join(" / ")+".";
+ el("output").hidden=false
+}
+el("stock").oninput=el("regime").onchange=refresh;refresh();
+</script></html>

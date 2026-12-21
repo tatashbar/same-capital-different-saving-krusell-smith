@@ -1,0 +1,7 @@
+bd4: OK
+cdf4: OK
+Additional fine mesh nodes and improvements 57800 57713
+Mesh rows and values 18304 457600
+Largest absolute partials in 1e-10, first and mixed 604775892 385525824
+Largest row range in 1e-10 442560610
+Nodes strictly improved during convexification 3219

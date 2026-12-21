@@ -1,0 +1,31 @@
+Upper stabilization 188
+transfer 0 [  0 321 711]
+transfer 1 [ 92 524 977]
+transfer 2 [  0 284 674]
+transfer 3 [ 83 519 971]
+Old, new, regime, least margin in millionths, cell 120 62 0 146643 619/10
+Old, new, regime, least margin in millionths, cell 120 62 1 4224 619/10
+transfer 0 [  0 338 756]
+transfer 1 [ 92 525 990]
+transfer 2 [  0 310 734]
+transfer 3 [ 83 520 988]
+Old, new, regime, least margin in millionths, cell 62 61 0 159136 609/10
+Old, new, regime, least margin in millionths, cell 62 61 1 8307 609/10
+transfer 0 [  0 339 757]
+transfer 1 [ 92 525 991]
+transfer 2 [  0 311 736]
+transfer 3 [ 83 521 989]
+truncation floors 5951725 5965824
+Contraction bound 0 below threshold 36238275 high 34467692 at 237/5 max contraction 997861066
+Contraction bound 1 below threshold 36224176 high 37209107 at 241/5 max contraction 999922850
+Old, new, regime, margin in millionths, cell 61 266/5 0 181183 531/10
+Old, new, regime, margin in millionths, cell 61 266/5 1 11376 531/10
+transfer 0 [  0 343 769]
+transfer 1 [ 93 526 997]
+transfer 2 [  0 317 751]
+transfer 3 [ 83 523 996]
+truncation floors 6425607 6437042
+Contraction bound 0 below threshold 35764393 high 34385919 at 237/5 max contraction 997861066
+Contraction bound 1 below threshold 35752958 high 37083008 at 244/5 max contraction 999922850
+Old, new, regime, margin in millionths, cell 266/5 53 0 179669 529/10
+Old, new, regime, margin in millionths, cell 266/5 53 1 8341 529/10

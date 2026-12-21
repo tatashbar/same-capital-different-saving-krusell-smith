@@ -1,0 +1,10 @@
+return floor margin in billionths rounded down 94190
+extra good floor margin in billionths rounded down 10889165
+shock 0 displacement spread margin in billionths rounded down 5371386
+shock 0 short rise margin in billionths rounded down 8267748
+shock 1 displacement spread margin in billionths rounded down 11472061
+shock 1 short rise margin in billionths rounded down 1772151
+pass from 330 to 310 margin in billionths rounded down 165185186
+pass from 310 to 300 margin in billionths rounded down 906739476
+sum of cumulative deviations margin in billionths rounded down 368020895
+truncated reversal margin in billionths rounded down 207947221

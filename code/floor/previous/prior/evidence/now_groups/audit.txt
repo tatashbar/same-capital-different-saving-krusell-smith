@@ -1,0 +1,3 @@
+All cell and loss checks passed
+All spread and cap checks passed
+All payment and weight checks passed

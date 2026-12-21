@@ -1,0 +1,2 @@
+stock cents 3693 4273 4295 zero values and slopes in 1e-8 [3780669587 3780682841] 11337383 mean upper, margin in 1e-10 426762344085 537655915
+stock cents 3710 4254 4332 zero values and slopes in 1e-8 [4142728369 4142728426] 1827963 mean upper, margin in 1e-10 422191578316 3208421684

@@ -1,0 +1,7 @@
+spreads 1 50390 39910
+spreads 2 50891 40228
+spreads 3 51140 40354
+spreads 4 51263 40408
+effective losses, billionths [[61643, 20461], [71877, 21275]]
+All transfer inequalities passed
+All tangent checks passed

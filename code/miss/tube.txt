@@ -1,0 +1,8 @@
+regime 0 minimum multiplicative, additive cap slack after chord, down times 10^12 56834452 73619655
+regime 1 minimum multiplicative, additive cap slack after chord, down times 10^12 901099633 7589875316
+beta R_B=1, lower and upper stock times 10^12 37397343344643 37397343344644
+p critical ratio times 10^12 in 1001046080524 1001046080525 slack over exp threshold, down times 10^12 33798
+fitted critical ratio times 10^12 in 1000745015828 1000745015829 slack over exp threshold, down times 10^12 38470
+critical additive excess times 10^12 in 39079751956 39079751959
+wage supersolution, scale 10^6, first row 250293758 252927740 253357827 254885417
+largest ordinate, minimum slack, gap lower, scale 10^6 278096334 69 861061

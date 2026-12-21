@@ -1,0 +1,36 @@
+transition 0 0 kappa 1/20 reversed difference 5/9
+transition 0 1 kappa 21/1000 reversed difference 35/64
+spread margin in 1e-9 units (down) 0 4513
+R min slack, y max slack in 1e-9 units (down) 0 16306 2716048
+transition 1 0 kappa 13/500 reversed difference 13/45
+transition 1 1 kappa 22/1875 reversed difference 11/36
+spread margin in 1e-9 units (down) 1 1023
+R min slack, y max slack in 1e-9 units (down) 1 1838173 12068422
+uniform W1 bound, millionths (up) 3684574
+job truncation 5 quarters, log error in 1e-9 units (up) 498463
+job truncation 10 quarters, log error in 1e-9 units (up) 26899
+job truncation 12 quarters, log error in 1e-9 units (up) 8369
+job truncation 15 quarters, log error in 1e-9 units (up) 1453
+job truncation 16 quarters, log error in 1e-9 units (up) 811
+job truncation 20 quarters, log error in 1e-9 units (up) 79
+job truncation 25 quarters, log error in 1e-9 units (up) 5
+wage scaling ratio power test slack, 1e-9 (down) 3984530
+C min, C max, normalized wealth max, C/q max, odds correction max in millionths (outward) 2357523 3358395 17578093 74813 1124928
+relative harmonic loss 0 0 1e-12 (down) 15676800
+relative harmonic loss 0 1 1e-12 (down) 4405537
+contraction slack 0 1e-12 (down) 218503
+relative harmonic loss 1 0 1e-12 (down) 20317708
+relative harmonic loss 1 1 1e-12 (down) 5469034
+contraction slack 1 1e-12 (down) 278000
+wealth reset 100 quarters, log RMS in 1e-9 units (up) 31653975
+wealth reset 1000 quarters, log RMS in 1e-9 units (up) 10032146
+wealth reset 10000 quarters, log RMS in 1e-9 units (up) 3102616
+wealth reset 100000 quarters, log RMS in 1e-9 units (up) 767622
+wealth reset 300000 quarters, log RMS in 1e-9 units (up) 230326
+wealth reset 500000 quarters, log RMS in 1e-9 units (up) 82876
+wealth reset 700000 quarters, log RMS in 1e-9 units (up) 30399
+wealth reset 1000000 quarters, log RMS in 1e-9 units (up) 6780
+policy depth 1500 additional log error in 1e-9 units (up) 21993
+policy depth 1800 additional log error in 1e-9 units (up) 1079
+policy depth 2000 additional log error in 1e-9 units (up) 145
+policy depth 2200 additional log error in 1e-9 units (up) 20

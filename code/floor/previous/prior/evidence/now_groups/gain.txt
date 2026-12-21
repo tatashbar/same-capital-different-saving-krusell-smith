@@ -1,0 +1,2 @@
+a drift interval 49030564 49030570 original lower 5843502528297/500000000000 new lower 5868017810297/500000000000 RMSE and MAE floors in millionths of ppm 3380511 128949
+b drift interval 46492001 46492006 original lower 85315609619/7812500000 new lower 1370861254029/125000000000 RMSE and MAE floors in millionths of ppm 3268653 125273

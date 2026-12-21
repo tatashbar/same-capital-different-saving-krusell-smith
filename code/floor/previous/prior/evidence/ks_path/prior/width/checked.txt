@@ -1,0 +1,5 @@
+Upper stabilization 195
+0 residual floor millionths 1517228 jump upper millionths 824041
+1 residual floor millionths 1679231 jump upper millionths 889154
+floor above left endpoint, millionths 858844
+floor above left endpoint, millionths 597024

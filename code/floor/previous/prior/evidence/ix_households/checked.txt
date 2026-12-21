@@ -1,0 +1,15 @@
+Updates: 250
+Updates: 500
+Updates: 750
+Updates: 1000
+Updates: 1250
+asset <= 200, regime 0 spread ceiling in units 1e-8 236927470
+asset <= 200, regime 1 spread ceiling in units 1e-8 235473172
+asset >= 200, max ratio excess times 1e8, rounded up 4931779
+scale margin, billionths down 1512733
+0 0 conditional loss floor in billionths 54826
+0 1 conditional loss floor in billionths 18563
+0 bias test margin in billionths down 17
+1 0 conditional loss floor in billionths 63790
+1 1 conditional loss floor in billionths 19292
+1 bias test margin in billionths down 37

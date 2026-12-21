@@ -1,0 +1,42 @@
+Upper PV at first grid point [250.929289 253.56329  254.046641 255.574589] global max 274.723507
+36.23 37.4 43 gap 0.22550977
+Upper PV at first grid point [250.117033 252.726174 254.400221 255.915716] global max 281.656582
+36.23 36.53 44 gap 1.06262577
+Upper PV at first grid point [250.74871  253.366469 254.655887 256.175737] global max 279.806149
+36.53 36.83 43.70 gap 1.17686917
+Upper PV at first grid point [251.757821 254.384155 255.324222 256.848455] global max 278.568909
+36.83 37.13 43.45 gap 0.90976454
+Upper PV at first grid point [252.312642 254.946653 255.544893 257.073009] global max 276.90585
+37.13 37.4 43.18 gap 1.09394533
+Band 0
+Band 1
+Band 2
+Band 3
+Band 4
+Band 5
+Band 6
+Band 7
+Band 8
+Band 9
+Band 10
+Band 11
+Band 12
+Band 13
+Band 14
+Aggregate checks passed.
+Band 0 drift upper bound rounded up 36.5523
+Band 1 drift upper bound rounded up 35.6402
+Band 2 drift upper bound rounded up 37.1912
+Band 3 drift upper bound rounded up 36.9063
+Band 4 drift upper bound rounded up 37.762
+Band 5 drift upper bound rounded up 38.5613
+Band 6 drift upper bound rounded up 40.8657
+Band 7 drift upper bound rounded up 34.5315
+Band 8 drift upper bound rounded up 27.2865
+Band 9 drift upper bound rounded up 22.6897
+Band 10 drift upper bound rounded up 20.601
+Band 11 drift upper bound rounded up 17.8276
+Band 12 drift upper bound rounded up 16.659
+Band 13 drift upper bound rounded up 21.3313
+Band 14 drift upper bound rounded up 20.4065
+All drift checks passed.

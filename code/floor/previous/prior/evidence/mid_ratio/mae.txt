@@ -1,0 +1,2 @@
+Intercepts, up in billionths 3879575 -1584910
+Mean absolute log error, up in billionths 1162166

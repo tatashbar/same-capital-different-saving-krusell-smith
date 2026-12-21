@@ -1,0 +1,31 @@
+maximum return below 1.0131 positive margin x 10^12, rounded down 14599767
+gross return above .99 positive margin x 10^12, rounded down 1644152944
+bad displacement at m below .0104 positive margin x 10^12, rounded down 106957304
+loss anchor 0 positive margin x 10^12, rounded down 7130136994
+consumption anchor 0 positive margin x 10^12, rounded down 8804559896
+net output increases 0 positive margin x 10^12, rounded down 10100615652
+loss anchor 1 positive margin x 10^12, rounded down 326684251
+consumption anchor 1 positive margin x 10^12, rounded down 21122362264
+net output increases 1 positive margin x 10^12, rounded down 12319799015
+initial affine floor positive margin x 10^12, rounded down 9348340000
+inverse return curvature positive margin x 10^12, rounded down 90839913538
+120 floor increment positive margin x 10^12, rounded down 1145265625
+120 secant positive margin x 10^12, rounded down 4869050
+120 contraction positive margin x 10^12, rounded down 6027969
+first ceiling positive margin x 10^12, rounded down 303364825500
+80 floor increment positive margin x 10^12, rounded down 6592898437
+80 secant positive margin x 10^12, rounded down 4771215
+80 contraction positive margin x 10^12, rounded down 5611495
+80 reverse positive margin x 10^12, rounded down 4916402880
+80 ascent positive margin x 10^12, rounded down 4694280000
+43.65 floor increment positive margin x 10^12, rounded down 24752577319
+43.65 secant positive margin x 10^12, rounded down 15612978
+43.65 contraction positive margin x 10^12, rounded down 14538914
+43.65 reverse positive margin x 10^12, rounded down 35055987650
+43.65 ascent positive margin x 10^12, rounded down 312000000
+bad cannot reach M positive margin x 10^12, rounded down 802000000000
+new top below 43.65 positive margin x 10^12, rounded down 40000000000
+improved consumption anchor positive margin x 10^12, rounded down 9040000000
+improved consumption slope positive margin x 10^12, rounded down 4453000000
+wage transfer above 295 positive margin x 10^12, rounded down 665185186894
+wage transfer above 285 positive margin x 10^12, rounded down 1406739476242

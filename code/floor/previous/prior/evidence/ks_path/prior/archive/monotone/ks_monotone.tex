@@ -1,0 +1,406 @@
+\pdfmapfile{+lm.map}\pdfmapfile{+cm.map}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in,top=0.88in,bottom=0.86in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,lmodern,booktabs,xcolor,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{14314A}\definecolor{accent}{HTML}{086B63}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Can a monotone law forecast capital exactly?}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{accent} MACROECONOMICS \quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink}21 December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Krusell--Smith \enspace / \enspace Computer-assisted argument \enspace / \enspace Draft for review}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{{\large\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\bfseries\sffamily\color{accent}#1}\par\nopagebreak}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\inv}{\mathcal H}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\titlep}[1]{{\LARGE\bfseries\sffamily\color{ink}#1\par}}
+\newcommand{\nextp}[1]{\newpage\titlep{#1}\vspace{3pt}}
+\newcommand{\KK}{\mathcal K}
+\begin{document}
+\titlep{Can a monotone law forecast capital exactly?}
+\hd{A computer-assisted impossibility argument for Krusell--Smith}
+\sub{Theorem proposed for independent verification}
+Consider any stationary equilibrium of the infinite-horizon economy on page 2. Let $K$ be per capita capital at the start of the quarter, $i$ current aggregate productivity and $K'$ capital chosen for next quarter. There is no pair of nondecreasing functions $f_B,f_G$ satisfying
+\[
+                    K'=f_i(K)\quad\hbox{almost surely}.
+\]
+The two rules may have jumps. No relation between their slopes, their levels in different regimes, or their values and a log-linear fit is assumed.
+
+\sub{Why this is informative}
+An exact rule would pin down every future price following a given stock and regime. Monotonicity orders these price trees. At the lowest stock, a long recession must leave room for a household to remain employed indefinitely without accumulating unbounded wealth. This forces a large value for future labor income. But its value cannot be arbitrarily large at the high end of the stock range, since households would consume too much to maintain that stock during a long expansion.
+
+The proof uses both restrictions at once. An auxiliary variable records the discounted value of future wages. It links today's household problem to the two possible continuations. The certificate bounds consumption over all combinations consistent with that link. It forces a mean of at most $28.238057$ in a limiting recession population whose mean must exceed $36.23$.
+
+\sub{What this gives for the equal-capital question}
+At least one of the following occurs in the stationary support of $(K,i,K')$.
+\begin{itemize}
+\item Two points have the same current capital and regime but different next capital.
+\item In one regime two points with $K_1<K_2$ have $K'_1>K'_2$.
+\end{itemize}
+Indeed, if the first fails, compactness gives a continuous single-valued rule on the support in each regime. If the second also fails, these rules are nondecreasing, contradicting the theorem. Page 16 shows that a strict reversal is necessary if capital has no atoms. We do not decide which alternative holds. Distinct household distributions alone do not establish unequal aggregate saving.
+
+The result is conditional on existence, imposes no wealth-tail cutoffs and makes no claim about typical forecast errors. The proof uses finite rational inequalities. The mathematical steps and the code have not been independently refereed.
+\nextp{1 \quad Economy and basic bounds}
+Use the original zero-benefit, common-discount-factor, capital-only benchmark [1], with labor units and transitions as in [2] and benefits reset to zero. Write $B,G$ for aggregate regimes, $U,E$ for employment states, and $d=1-\delta$. Parameters are
+\[
+ \beta=.99,\quad \alpha=.36,\quad d=.975,\quad z=(.99,1.01),\quad
+ \ell=10/9,\quad L=(1,16/15).
+\]
+The unemployment rates are $(.10,.04)$. Use a unit mass of households with exact conditional population flows. In order $BU,BE,GU,GE$ the joint transition matrix is
+\[
+ P=\begin{pmatrix}
+ 21/40&7/20&1/32&3/32\\
+ 7/180&7/8-7/180&1/480&1/8-1/480\\
+ 3/32&1/32&7/24&7/12\\
+ 7/768&1/8-7/768&7/288&7/8-7/288
+ \end{pmatrix}.
+\]
+Its aggregate transition matrix $Q$ has diagonal $7/8$. Conditional employment transitions divide the relevant entries of $P$ by $Q_{ij}$. Taken over current employment they transport today's benchmark employment shares into tomorrow's. At aggregate capital $k$ in regime $j$, output, resources, gross return and employed income are
+\[
+ Y_j=z_j k^\alpha L_j^{1-\alpha},\quad F_j=dk+Y_j,\quad
+ R_j=d+\alpha Y_j/k,\quad y_j=(1-\alpha)\ell Y_j/L_j .
+\]
+Households maximize $\E\sum_{t\ge0}\beta^t\log c_t$ subject to $c+s=x=R_j a+e y_j$, $s=a'\ge0$, $e\in\{0,1\}$. The mean of $s$ is $k'=F_j(k)-C$ where $C$ is mean consumption. Choices precede the next shock. With positive cash, saving zero would force zero consumption upon unemployment. Thus $1/c=\beta\E[R'/c']$.
+Use a stationary law with positive finite capital almost surely, finite-value household optima, positive consumption, and no further aggregate shocks. The prescribed conditional transitions apply to every personal history. Capital is determined before the next regime draw. Every finite aggregate continuation has positive conditional probability.
+
+Unemployment probability exceeds $.03$ and unemployed successor consumption is at most $R's$. Thus $1/c\ge .03\beta/s$, so $s\ge .02x$. Reducing saving and every subsequent consumption by a common small fraction is feasible by retaining any excess labor income. The first-order comparison gives $s/c\le99$ and $c\ge.01x$.
+
+\sub{The initial stock range}
+Since $.02F_B(K)\le K'\le F_G(K)$, every path enters $[10^{-4},400]$ and stays there. Both maps are increasing with decreasing ratios to $K$ and point strictly inward at the relevant endpoints. Stationarity gives probability one to that interval.
+
+Let $m,M$ denote the essential infimum and supremum of $K$. Taking the arithmetic upper bound on the harmonic mean in Euler and integrating gives
+\[
+ C\le\sum_j Q_{ij} C'_j/(\beta R_j(K')). \tag{1}
+\]
+Along histories with $K'\to m$, we have $C\ge F_B(m)-K'$ and $C'_j\le F_G(K')-m$. Hence $\beta R_B(m)(F_B(m)-m)\le F_G(m)-m$. If $m\le4$, the net output ratio is less than $1.08$ while $\beta R_B(4)>1.08$. Thus $m>4$.
+\nextp{2 \quad Bounds from capital floors}
+Set $b=.04525$, $u=(.9375,.9485)$ and $U_i=bF_i+u_i$. The exact polynomial test described on page 15 gives
+\[
+ \sum_j Q_{ij}U_j(q)/(\beta R_j(q))\le (u_i+bq)/(1-b),\qquad q>0.
+\]
+In (1) insert $C'_j\le U_j(K')+D$ with $D=\operatorname{ess\,sup}(C-U_i)_+$. Using $K'=F_i-C$ yields $D\le(1-b)D/(\beta d)$, hence $D=0$. Therefore
+\[
+ K'\ge p_i(K)=(1-b)F_i(K)-u_i.
+\]
+The maps are increasing and concave, with $p_G\ge p_B$ above 4. The differences $p_i(k)-k$ are positive at 4 and at $36.23$ for $B$ and $42.2$ for $G$. Taking the infimum and iterating along long good runs gives $m>36.23$ and $M>42.2$.
+
+\sub{Household policies on a given price tree}
+At any positive cash level write
+\[
+ J_v(s)=\left(\beta\sum_j P_{vj}\frac{R_j}{c_j(R_js+e_jy_j)}\right)^{-1}.
+\]
+Here $v,j$ index joint states and $c_j$ is the child policy. Cash and consumption satisfy $x=s+J_v(s)$ and $c=J_v(s)$. At a terminal date use $c=x$. Inductively $J_v$ is increasing and concave, with limit zero at zero by unemployment risk. The harmonic mean is increasing and concave by $(\sum p_j/v_j)^{-1}=\min_{\sum b_j=1}\sum b_j^2v_j/p_j$. Inverting $s+J_v(s)$ gives convex increasing saving, so consumption is concave with slopes in $[.01,1]$. The lower slope follows from $J_v(s)\ge .01s/\beta$ and concavity on the whole ray.
+
+These facts extend to infinite trees and limits of trees with pointwise convergent prices in the compact range. For fixed positive initial cash the lower bounds on saving and consumption give exponential lower bounds at each fixed depth. Bounded prices give exponential upper bounds. Diagonal extraction on finite nodes gives a limit plan satisfying Euler and budgets, with finite discounted log utility. Optimality follows since any feasible alternative has utility gain through $T$ bounded by
+\[
+ \beta^T\E[(s_T-\tilde s_T)/c_T]\le99\beta^T
+\]
+by concavity of log and telescoping Euler. Positive parts are summable. Strict concavity gives uniqueness, so convergence holds without subsequences, locally uniformly in cash by the slope bound. Extend policies by zero at zero. The same argument covers limits of infinite optimal plans. These conclusions require no continuity assumption on a proposed aggregate forecast.
+\nextp{3 \quad The long-run test}
+\sub{How a capital floor bounds household saving}
+Assign a finite list of capital floors. If current stock exceeds a floor $k$, round its implied lower successor bound down to another listed floor $q$. At each joint state and floor start with the valid cash bound $L(x)=.01x$. For each saving knot $s$ use
+\[
+ D_v(s)=\left(\beta\sum_j P_{vj} r_j/L_j(r_js+w_j)\right)^{-1}
+\]
+with $r_j$ an upper return and $w_j$ a lower income from $q$. This is a lower bound on $J_v$ since $c_j(rs+w)/r$ decreases with $r$ and increases with $w$, by concavity. Thus for $v_0\le D_v(s)$ the point $(s+v_0,v_0)$ lies below the true cash policy. Connect retained points and the origin by chords. Extend the last point with slope $.01$. This induction validates any finite number of updates. The file \code{lower.cpp} rounds in the conservative direction and retains decreasing slopes between $.01$ and 1.
+
+A cell with a lower and upper capital endpoint gives an upper cash input by combining the lower endpoint's return with the upper endpoint's wage. Thus $x-L(x)$ there bounds actual saving. Where returns are at most $1/\beta$, also cap the return input at that value. For these tests the return input is at most $1/\beta$. The unrounded upper curves are increasing, convex and 1-Lipschitz. Maxima preserve these properties. Chords on the asset grid $0,1/8,\ldots,200$ and a final ray of slope one remain upper bounds.
+
+\sub{A certificate for mean wealth}
+In a run of identical regimes the conditional employment matrix $T$ has first column $(3/5,2/45)$ for bad times or $(1/3,1/36)$ for good times. Let $S_e$ bound saving. Each test verifies increasing nonnegative functions $V_e$ such that
+\[
+ a+\sum_jT_{ej}V_j(S_e(a))-V_e(a)\le D. \tag{2}
+\]
+The inequality bounds the long-run mean stock above by $D$. To avoid any second-moment assumption, start comparison assets at $\hat a_0=\min(a_0,A)$ and set $\hat a_{t+1}=\min(a_{t+1},S_{e_t}(\hat a_t))$. The difference is at most $(a_0-A)_+$ by the Lipschitz bound. Integrating (2) for comparison assets and telescoping along the run gives
+\[
+ \frac1n\sum_{t<n}K_t\le D+\max_e V_e(A)/n+\int(a_0-A)_+\,d\mu_0.
+\]
+Fix the starting population. Send $n$ and then $A$ to infinity. Only arbitrarily long finite continuations are needed. Outside a null set they all satisfy the equilibrium bounds by countability and positive transition probabilities.
+\nextp{4 \quad Ordering the regimes}
+Assume for contradiction that both proposed forecasts are nondecreasing. Let $\nu$ be the stationary law of the predetermined stock. Both current regime laws of $K$ are equivalent to $\nu$, since each next shock has conditional probability at least $1/8$. Each $f_i$ sends $\nu$ to a measure absolutely continuous with respect to $\nu$. Thus a full-measure set can be chosen closed under all finite compositions, on which the bounds of the proof and all their finite continuations hold.
+
+\sub{No simultaneous decrease or increase}
+Both maps cannot be strictly below $k$ on a positive-measure set. Otherwise some rational cut would have downward crossings of positive probability but no upward crossings by monotonicity, violating stationarity. Indeed, at any such $k$ both maps send all smaller inputs below that cut. The argument for simultaneous increases is the same. Discard the null exceptions, including from all future compositions.
+
+\sub{A falling stock in good times would trap capital too high}
+Suppose $f_G(k)<k$ on a positive-measure set. Choose a typical such $k$ and put $k_n=f_G^n(k)$. This sequence is nonincreasing. Each stock where a strict decrease occurs exceeds $42.2$ by the lower bound $p_G$ on page 3. The next stock also exceeds $42.2$. At each strict step $f_B(k_n)\ge k_n$.
+
+If the sequence first stops at $v$, we may take $f_B(v)\ge v$ too. Indeed the possible stopping values are countable. The map $f_G$ is constant at $v$ between $v$ and the last larger value, on its domain. The open intervals so obtained for distinct $v$ are disjoint by monotonicity. If $f_B(v)<v$, the set $K\le v$ is absorbing, so by stationarity there is zero probability of entering it from above in any finite time. Positive shock probabilities exclude all such stops outside a null set.
+
+The union of the upper rays $[k_n,\infty)$ is therefore invariant on the full-measure set. It has positive probability since a typical $k$ has $\nu([k,\infty))>0$. Within this set every continuation stays above $42.2$. Along repeated bad shocks the stock is monotone after the first step and converges. Eventually it stays in one closed band with consecutive endpoints from
+\[
+ 42.2,\ 43,\ 44,\ 46,\ 49,\ 55,\ 65,\ 85,\ 115,\ 150,\ 200,\ 250,\ 300,\ 400.
+\]
+At any floor $x$ use successor floors $\max(42.2,p_i(x))$, rounded down. With the bad return and wage bounds in each band, \code{high.py} verifies (2) with $D<21$ throughout. This contradicts the floor $42.2$. Consequently $f_G(K)\ge K$ almost surely. The same argument with no simultaneous increases gives $f_B(K)\le K$ when $f_G(K)>K$. The equality case is addressed next.
+\nextp{5 \quad Locating the endpoints}
+If $f_B(k)>k$ with positive probability, some rational cut is crossed upward with positive probability. From above that cut the bad map cannot cross down by monotonicity, and the good map cannot cross down since $f_G\ge\mathrm{id}$ almost surely. This contradicts stationarity. We now have
+\[
+                f_B(k)\le k\le f_G(k)\qquad\text{on a full invariant domain.}
+\]
+\sub{Upper endpoint}
+Suppose $h<M\le H$ for two consecutive entries of
+\[
+ 43.5,\ 43.7,\ 44,\ 44.5,\ 45.5,\ 47.5,\ 51.5,\ 59.5,\ 74.5,\ 99.5,\ 139.5,\ 239.5,\ 400.
+\]
+Start above $h$ with good productivity and continue good times. Every stock on the run lies in $[h,H]$. At all nodes, including those off the run, propagate the capital floors
+\[
+ q_B=\max(36.23,p_B(k)),\qquad q_G=\max(k,p_G(k)).
+\]
+The page 4 test using return at $h$ and wage at $H$ gives $D<h$ for every band. The first three upper bounds are $42.9741,40.1066,36.814$, and the others are below 34. Thus $M\le43.5$.
+
+\sub{Lower endpoint}
+Let $\beta R_B(k_*)=1$, so $37.397<k_*<37.398$. Suppose $m\ge k_*$. Set a mesh of width $.000025$ over $[37.397,43.5]$. At knot $x_t$ initialize a lower bound $A_{i,t}$ on $K'$ when $K\ge x_t$ to $\max(37.397,p_i(x_t))$, rounded down. If $K'=q$ lies in $[x_j,x_{j+1}]$, (1) requires
+\[
+ F_i(x_t)\le x_{j+1}+
+ \sum_r Q_{ir}\frac{F_r(x_{j+1})-A_{r,j}}{\beta R_r(x_{j+1})}.
+\]
+A negative consumption upper bound already excludes the cell. Raise $A_{i,t}$ to at least the left endpoint of the first cell passing this test, or $43.5$ if none passes. Round the right side up and the left side down. Taking running maxima of the right side implements this search even when that side decreases locally.
+
+After 100 updates in \code{restrict.py}, use the resulting successor floors in the household test. On a bad run use the maximum over current capital cells and cap returns at $1/\beta$, valid by hypothesis. The bound is $D\le35.3364$, impossible. Thus
+\[
+                 36.23<m<k_*<42.2<M\le43.5. \tag{3}
+\]
+The finite checks for both steps are in \code{bands.py}, \code{savings.py} and \code{verify.py}.
+\nextp{6 \quad Price trees and limiting populations}
+For each starting regime and each finite shock history the stock is a composition of nondecreasing functions. On the full invariant domain take the lower and upper limits of this whole tree as the starting stock tends to $m$ and $M$. At an endpoint of positive mass use the endpoint itself. Remove any endpoint of zero mass and its finite preimages from the domain.
+
+At the bottom, the first bad transition sends the stock back to $m$ in the limit by $m\le f_B(k)\le k$. The entire continuation after it is again the lower tree for the new regime, since its starting stocks also approach $m$ through the domain. This holds at atoms by equality. At the top the same reasoning applies to good transitions. The policy convergence on page 3 applies to these trees.
+
+\sub{A budget inequality}
+Put $D_t=(R_1\cdots R_t)^{-1}$ and $D_0=1$. The iterated Euler equation gives $\E[1/(D_t c_t)]=\beta^{-t}/c_0$, hence $\E[D_t c_t]\ge\beta^t c_0$. Discount the household budgets through $T-1$ and drop nonnegative terminal assets. Then
+\[
+ c_0\le \kappa_T\left(x+\E\sum_{t=1}^{T-1} D_t e_t y_t\right),\qquad
+ \kappa_T=\frac{1-\beta}{1-\beta^T}. \tag{4}
+\]
+Throughout (3), $R>1$ uniformly and $y<2.75$. Both (4) and its infinite limit apply on the limiting trees at positive cash, and hold trivially at zero.
+
+\sub{Keeping the mean at the lower endpoint}
+Take $m<q_0<k_*$ and choose $T$ large enough that $(1-\kappa_T)R_B(q_0)>1+\eta$ for some $\eta>0$. Starting in bad times at $k\le q_0$, every further bad quarter stays there. By (4) saving at every such node satisfies
+\[
+       s_e(a)\ge (1+\eta)a-D,\qquad D=2.75\kappa_T(T-1).
+\]
+Any positive mass above $2D/\eta$ would grow in wealth by at least a factor $1+\eta/2$ each quarter under every employment path. Some finite bad run would then violate (3). Thus all these bad populations have a common compact asset bound. Choose actual bad populations with stocks tending to $m$, taking stock exactly $m$ in the atomic case. A weakly convergent subsequence has a limit with mean $m$.
+\nextp{7 \quad Invariant populations at the extremes}
+\sub{Keeping the mean at the upper endpoint}
+For stocks sufficiently near $M$, $\beta R_G(k)\le\gamma<1$ uniformly. This follows already at $42.2$. On repeated good transitions the stock stays near $M$. Since $s\le\beta x$, along any employment history
+\[
+   a_n\le\gamma^n a_0+A_0,\qquad A_0=2.75/(1-\gamma).
+\]
+Start in good times along a sequence of stocks approaching $M$, using $M$ itself at an atom. Continue for $n$ good transitions at sequence index $n$. The resulting populations have means tending to $M$ and integrated excess above $A_0$ at most $400\gamma^n$. Thus they are uniformly integrable, since the integral above $2A_0$ is bounded by twice the excess, and the finitely many early distributions have finite means. Extract a weak limit. It has mean $M$ and is supported on $[0,A_0]$ in assets.
+
+\sub{Turning these limits into stationary populations}
+For either endpoint, let $\mu$ be the weak limit just obtained, including employment. Write $P_*$ for the operation of applying the corresponding limiting saving policy and the employment transition $T$ conditional on the same regime. Along any fixed finite repetition, policies converge locally uniformly, are continuous in assets, and have a common linear growth bound. Consequently the actual population after $t$ further repetitions converges weakly to $\mu P_*^t$ with convergence of means. Indeed, restrict first to a bounded initial asset interval, use uniform convergence for each finite employment path, then use uniform integrability and linear growth to remove the restriction.
+
+All these iterates have the same endpoint mean, since the corresponding aggregate stocks tend to that endpoint. Their supports share the bounds just proved. At the upper endpoint $[0,A_0]$ is forward invariant. At the lower endpoint apply the compact bound to every actual later population before passing to the limit.
+
+Take a weakly convergent subsequence of the averages $n^{-1}\sum_{t<n}\mu P_*^t$. Continuity of the saving policies implies that $P_*$ preserves weak convergence. Telescoping proves invariance of the limit. Denote the two invariant populations by $\mu^-,\mu^+$. Their means are $m,M$ and their employment shares are the calibrated ones.
+
+At the bottom let $A$ be the largest asset in the support of $\mu^-$. Both employment states occur in its support at $A$, because each transition to either employment state has strictly positive probability independently of realized saving given current employment. Continuity and invariance imply $s_E(A)\le A$ and $s_U(A)\le A$.
+\nextp{8 \quad The value of future wages}
+Put $W_i=(1-\alpha)Y_i$. At a node in regime $i$ define $H_i$ as the expected discounted value $\E\sum_{t\ge1}D_t W_{i_t}(K_t)$ of future per capita labor income. If the two child values are $h_B,h_G$ and next stock is $q$, then
+\[
+ H_i=\Phi_i(q,h_B,h_G)=\sum_jQ_{ij}\frac{W_j(q)+h_j}{R_j(q)}. \tag{5}
+\]
+The series converges uniformly by (3). It increases weakly with starting stock at fixed regime because each future wage increases and each return decreases along the ordered trees. The endpoint values $H_i^-,H_i^+$ therefore bound every value in that regime, including limits of subtrees.
+
+For a household use its own future labor income in the sum and condition also on current employment. Write $h_{ie}$ for this value. Its weighted mean using current employment shares equals $H_i$ by the population transitions. The difference $\Delta_i=h_{iE}-h_{iU}$ is between zero and $d_i^*$, where $d^*=(3,1.8)$. Indeed its recursion takes the sum over $j$ of
+\[
+ (P_{2i,2j}-P_{2i+1,2j})(y_j(q)+\Delta'_j)/R_j(q)
+\]
+with zero-based indices. The coefficients are positive. Replacing $\Delta'_j$ by $d_j^*$, $y_j$ by $2.75$ and $R_j$ by 1 gives at most $d_i^*$, verified in \code{proof.py}. Start at zero and pass to the limit. In particular $h_{BE}\le H_B+.30$.
+
+\sub{A lower bound from the richest employed household}
+At $A$ in the lower population, (4) at infinity and $s_E(A)\le A$ give
+\[
+ A\ge \beta(R_B(m)A+y_B(m))-.01(H_B^-+.30).
+\]
+Since $\beta R_B(m)>1$, this requires $H_B^-\ge99 y_B(m)-.30$. The bad transition fixes the lower tree, so (5) gives
+\[
+ H_G^-=R_G(m)\left[8H_B^- -7\frac{H_B^-+W_B(m)}{R_B(m)}\right]-W_G(m).
+\]
+The right side increases in $H_B^-$. On cells of width $.001$ from $36.23$ to $37.398$, use the left wage for the lower bound on $H_B^-$ and the right returns and payrolls in the formula. The brackets remain positive. Rounded down, the two minima are at least $253.488799$ and $257.408371$. Use the weaker lower limits
+\[
+                  (\lambda_B,\lambda_G)=(253.4,257.25).
+\]
+\nextp{9 \quad Reducing an upper bound}
+For a first upper bound set $U=(325,323.55)$. The test $\Phi_i(43.5,U_B,U_G)\le U_i$ proves $H_i\le U_i$ by finite induction and uniform convergence. Thus both values lie below or at the common ceiling 325.
+
+The following four implications will successively lower that ceiling. Assume $H_i\le b$ everywhere. Suppose $H_G^+\ge t$. The consumption tests on pages 11--13, applied to the invariant expansion population $\mu^+$, give the fourth column below. The bound in each row contradicts $M>42.2$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Ceiling $b$ & Cutoff $t$ & Next ceiling & Implied $M\le$ & Bound on $H_B^+$\\
+\midrule
+325&307&310&32.376659&309.224687\\
+310&295&297&33.102391&296.334822\\
+297&285&287&35.066347&285.593267\\
+287&278&280&35.937275&278.074179\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column applies after rejecting the cutoff hypothesis. To verify it, use the good transition at the upper endpoint in (5). This gives
+\[
+ H_B^+=R_B(M)\left[8H_G^+-7\frac{H_G^++W_G(M)}{R_G(M)}\right]-W_B(M).
+\]
+Insert $t$ for $H_G^+$, since the expression is increasing in that argument. The bracket is positive at the cutoff. Over each interval of length $.01$ between $42.2$ and $43.5$, take the left endpoint's upper returns and lower payrolls. The largest upper bound is rounded up to millionths in the table. In every row the last column and $t$ are below the next ceiling. Monotonicity of the trees extends these bounds to all nodes, including both extremal trees.
+
+\sub{Why introduce a second variable?}
+A large value of future wages can only be supported by suitable future capital and future wages in the two child states. Formula (5) keeps that restriction even when the capital path itself is unknown. Using the smallest possible capital and the smallest possible child values independently at every step would lose this information.
+
+For each of the five ceilings the certificate gives consumption floors conditional on $H_i$. The first four rule out the respective high values at the top. The fifth, with $b=280$, then rules out the lower population. Each test uses only the ceiling already proved at that step.
+\nextp{10 \quad A household inequality at finitely many points}
+For each ceiling $b$, the file named \code{t} followed by $b$ defines $L_v(x,h)$ for each joint state $v=(i,e)$. It gives 480 cash knots from 0 to 260 and five levels
+\[
+             h_{iu}=\lambda_i+(b-\lambda_i)u/4,\qquad 0\le u\le4.
+\]
+Interpolate linearly in each variable, and continue in cash above 260 with slope $.01$. The tables satisfy $0\le L_v(x,h)\le x$. We prove $c_v(x)\ge L_v(x,H_i)$ by backward induction for every finite truncation of each tree, still labeling nodes by the \emph{infinite} sum (5). Terminal consumption is $x$. The result passes to infinity by page 3.
+
+Fix a positive cash knot $x$ and two adjacent current levels, called $h_0,h_1$ locally. For $u=0,1$ write
+\[
+        C_u=L_v(x,h_u),\qquad s_u=x-C_u>0.
+\]
+For each endpoint use all 125 triples $p=(q,h_B,h_G)$ formed from the five equally spaced stocks between $36.23$ and $43.5$ and the five levels for each child. Write $g=(43.5-36.23)/4$. Let $\overline H_p$ be (5) rounded up with a surcharge $.012g^2/8$. Let $\underline J_p(s_u)$ use the harmonic formula on page 3 with child floors at the two indicated levels, upper returns and lower wages, rounded down overall.
+
+For each $u$, \code{check.cpp} finds a slope $b_u\ge0$ and margin $m_u$ and verifies
+\[
+ \underline J_p(s_u)\ge C_u+b_u(\overline H_p-h_u)+m_u
+ \quad\text{for every }p,\qquad
+ \min(m_0,m_1)\ge \frac{(b_1-b_0)_+(h_1-h_0)}4. \tag{6}
+\]
+The slope search need not be optimal. The checks use every triple. The smallest residual in the second inequality after conservative rounding is reported in units of $10^{-12}$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$b$ &325&310&297&287&280\\
+\midrule
+Minimum residual &79\,247&26\,838&17\,123&33\,074&34\,133\\
+\bottomrule
+\end{tabular}
+\end{center}
+No claim about an untested interior point follows from the signs alone. The next page proves the required extension.
+\nextp{11 \quad Why the checks cover the continuum}
+Take the actual triple $(q,h_B,h_G)$ and weights $\omega_p$ of ordinary product interpolation on its surrounding box. Keep each actual child policy $c$ fixed while varying the input price. For fixed saving $s$, the quantity entering the harmonic mean is
+\[
+ \frac{c(R(q)s+e y(q))}{R(q)}
+       =d_q c((s+w_q)/d_q),\qquad
+ d_q=1/R(q),\quad w_q=e y(q)/R(q).
+\]
+This is concave in $q$. Indeed the perspective $d c((s+w)/d)$ is jointly concave by concavity of $c$, and nondecreasing in both arguments by $c(0)=0$ and monotonicity. Both $d_q$ and $w_q$ are concave. Up to positive factors they have forms $q^{.64}/(d q^{.64}+a)$ and $q/(d q^{.64}+a)$ with $a>0$, as seen by differentiation, or $w_q=0$.
+
+At the stock endpoints of the cell apply the child induction bound at its actual $h_j$ and interpolate the floor in that variable. Upper returns and lower wages only weaken this estimate by the same perspective argument. Thus each actual harmonic input dominates the weighted vertex inputs. The weights for the other child's level sum to one. Concavity and monotonicity of the harmonic mean give
+\[
+                    J_v(s_u)\ge\sum_p\omega_p\underline J_p(s_u).
+\]
+For (5), each $(W_j+h_j)/R_j$ has second derivative at least $-.012$. The negative terms in the quotient rule have absolute sum at most
+\[
+ [4\alpha(1-\alpha)+329(.64)(1.64)(.039)]/36^2<.012,
+\]
+using $R>1$, $R-d<.039$, $W<4$, $h_j\le325$. The other terms are nonnegative. Linear interpolation therefore underestimates the value by at most $.012g^2/8$, and dependence on child values is affine. Hence $h=H_i\le\sum_p\omega_p\overline H_p$.
+
+By (6), $J_v(s_u)\ge C_u+b_u(h-h_u)+m_u$. Write $h=(1-\theta)h_0+\theta h_1$ and interpolate $s_\theta,C_\theta$ similarly. Concavity in saving yields
+\[
+ J_v(s_\theta)-C_\theta\ge
+ \min(m_0,m_1)-\theta(1-\theta)(b_1-b_0)(h_1-h_0)\ge0.
+\]
+Since $s+J_v(s)$ increases, actual saving is at most $s_\theta$. This proves the desired floor at $x$. Concavity extends it across cash intervals and the slope bound covers the entire last ray.
+\nextp{12 \quad The upper endpoint test}
+In each of the four rows on page 10 assume $H_G^+\ge t$. At each cash knot take the minimum floor over $[t,b]$, checking the cutoff and every higher level. Connecting these minima by chords remains valid by concavity of true consumption. Retain the final slope $.01$.
+
+In each capital cell $[k,k+.01]$ covering $[42.2,43.5]$ take the upper cash input
+\[
+                  x=\overline R_G(k)a+e\,\overline y_G(k+.01).
+\]
+At that input subtract the floor, round saving up and take the maximum over cells. This bounds true saving at asset $a$ by monotonicity of true saving in cash. Call these bounds $g_e(a)$, calculated on $a=0,1/8,\ldots,200$.
+
+\sub{Applying the drift inequality}
+Use $V_e(a)=Ba^2+e(la+w)$. The coefficients in \code{proof.py} in units of $10^{-6}$ are
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$b$&$B$&$l$&$w$\\
+\midrule
+325&1\,888\,002&14\,409\,072&16\,458\,613\\
+310&1\,963\,588&14\,991\,597&17\,306\,794\\
+297&2\,261\,411&17\,273\,199&20\,516\,050\\
+287&2\,417\,401&18\,467\,020&22\,370\,365\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $T$ for good times. With true saving $s_e(a)$, the expression $a+\sum_jT_{ej}V_j(s_e(a))$ is convex by increasing convex $V_j$ and convex saving. Thus endpoint checks using $g_e$ bound this expression by chords. Subtracting $V_e(a)$ costs at most $B/256$ in chord error on each interval.
+
+Above 200, since $\beta R_G(M)<1$, true saving has slope at most one. Put $\delta_e=g_e(200)-200$. Substitute $a+\delta_e$ for saving in (2). The squared terms cancel and the remaining slope
+\[
+                      1+2B\delta_e+l(T_{e1}-e)
+\]
+is checked to be nonpositive. This covers every asset. Integration of (2) against $\mu^+$ cancels the two potential terms by invariance, with no integrability issue by compactness. This proves the fourth column on page 10, and hence $H_i\le280$ in both regimes throughout.
+\nextp{13 \quad The lower endpoint contradiction}
+With ceiling 280 take the minimum over all five bad levels. Use the same construction as on page 13, with stock cells of length $.01$ covering $[36.23,37.4]$ and asset knots $0,1,\ldots,80$. The code verifies
+\[
+ s_E(80)\le80+.16,\quad s_U(80)\le78,\quad c_U(80)\ge .8+2.411463,
+\]
+where the argument of $c_U$ is cash and those of $s$ are assets.
+
+\sub{The part above 80}
+If the maximum asset $A$ of $\mu^-$ is at least 80, then $R=R_B(m)>1$. By the lower slope and (4) at infinity, with $y=y_B(m)$,
+\[
+ c_U(RA)\ge .01RA+2.411463,\qquad
+ c_E(RA+y)\le .01(RA+y+280.30).
+\]
+Thus $s_E(A)-s_U(A)\ge\beta y+2.411463-2.803>2$. Since $s_E(A)\le A$, convexity between 80 and $A$ gives
+\[
+       s_e(a)\le a+\delta_e,\qquad (\delta_U,\delta_E)=(-2,.16).
+\]
+If $A<80$ there is no tail to check. This step matters because the recession return at $m$ is too high to deduce unit slope directly.
+
+\sub{Integrating the last test}
+Use the nonnegative increasing convex functions in \code{Vbad}, scaled by $10^{-7}$. For each employment state use 81 knot values and linear interpolation, then for $t\ge0$ set
+\[
+                 V_e(80+t)=V_e(80)+m_e t+B t^2.
+\]
+The two slopes and $B$ follow the 162 values. The last entry is unused. The checker verifies ordered slopes. Up to 80 the convex forward term in (2) needs only the integer tests since the subtracted term is linear on each interval. From 80 to 82 substitute $a+\delta_e$ and check steps of $1/8$ with $B/256$ added. Above 82 all terms are quadratic and the remaining slope $1+2B\delta_e+\sum_jT_{ej}m_j-m_e$ is nonpositive.
+
+With the bad transition matrix, integrating (2) against $\mu^-$ therefore gives
+\[
+                  \boxed{36.23<m\le28.238057.}
+\]
+This contradiction rules out the proposed pair of monotone forecasts. These bounds concern the same hypothetical stock. Their difference has no interpretation as a forecast error.
+\nextp{14 \quad Audit and reproduction}
+\sub{The global polynomial on page 3}
+Write $t=q^{1/25}$. The good output coefficient $z_GL_G^{.64}$ lies between $1.052591$ and $1.052592$ by comparison of 25th powers. In the left side of the inequality use the upper coefficient for output and the lower for returns. Write $r_j(t)=d t^{16}+\alpha\underline z_j$ where $\underline z_j$ denotes the lower output coefficient. Multiply right minus left by $\beta r_B r_G$ to obtain a polynomial of degree 57. On consecutive finite intervals with endpoints $0,1.14,1.15,1.16,1.17$ substitute $t=a+(b-a)v/(1+v)$ and multiply by $(1+v)^{57}$. On the last ray set $t=1.17+v$. The function \code{poly} in \code{common.py}, called with the constants set by \code{verify.py}, verifies strictly positive coefficients in each case.
+
+\sub{The preliminary drift checks on pages 5 and 6}
+In \code{highcoef} and \code{coefs.txt} use $V_e=Ba^2+l_e a+we$ in millionths. In \code{potential.txt} use the mesh values in millionths through 200, linear between knots, then the listed right slopes and a quadratic term $12(a-200)^2$. The same chord argument as on page 13 adds $B/256$ with $B=12$ for the latter case. That case extends the tests to $202.5$ so that both successor arguments are in the quadratic region. The final affine slopes are checked as on page 14 with the origin of the tail at 200. One can always use the unrounded saving envelopes in the comparison process and bound their knot values by the rounded values in the checks.
+
+\sub{Running the verifier}
+Extract the archive and run \code{sh run.sh} in its directory. See \code{README.md} for dependencies and file order. Prices use exact comparisons of 25th powers. The household tables use units of $10^{-8}$. Reciprocal terms are rounded up and harmonic outputs down. The two C++ checks use wide integer products. Table generation is immaterial to the proof. Rerunning the verifier checks the supplied witnesses, without simulation or equilibrium fitting. The arithmetic relies on the included implementation and toolchain. Independent verification remains necessary.
+
+\sub{Calibration sources}
+{\footnotesize
+[1] P. Krusell and A. A. Smith Jr. (1998). \href{https://doi.org/10.1086/250034}{Income and Wealth Heterogeneity in the Macroeconomy}. \emph{Journal of Political Economy} 106, 867--896, especially pp. 876--878.\\[3pt]
+[2] W. J. Den Haan, K. L. Judd and M. Juillard (2010). \href{https://doi.org/10.1016/j.jedc.2009.07.001}{Computational suite of models with heterogeneous agents: Incomplete markets and aggregate uncertainty}. \emph{JEDC} 34, 1--3, tables 1--2.\\[3pt]
+}\nextp{15 \quad What a forecaster can infer}
+A slightly stronger conclusion uses probabilities, so it distinguishes behavior at an isolated support point from behavior seen on events of positive probability.
+
+\sub{Two groups of observations in the same regime}
+There exist disjoint positive-probability events $E_1,E_2$ in a common regime, numbers $y_1>y_2$, and one of the following two patterns.
+\begin{enumerate}
+\item Every stock on $E_1$ is strictly below every stock on $E_2$.
+\item Both events have the very same current stock, which is an atom.
+\end{enumerate}
+In either case $K'\ge y_1$ on $E_1$ and $K'\le y_2$ on $E_2$, up to null sets.
+
+To see this, any strict reversal in the joint support gives the first case by taking small neighborhoods. Otherwise, for each regime let $I_k$ be the closed interval from the smallest to the largest next stock in the support at current stock $k$. For $k<l$, $\max I_k\le\min I_l$. Nontrivial intervals thus have disjoint interiors, so only countably many exist.
+
+If the conditional law of $K'$ were a point mass at each atom of $K$ in that regime, select that value at atoms and the lower endpoint elsewhere. This gives a nondecreasing function on the capital support, extendible by running suprema. Off the atoms, all nontrivial intervals together have probability zero. Doing this in both regimes would contradict the theorem. Thus some atom has a nondegenerate conditional law in one regime. Two separated parts of that law give the second case.
+
+\sub{A positive error floor within a fixed equilibrium}
+Let $p_j=\Pr(E_j)>0$. For any nondecreasing pair of forecasts, the mean prediction on $E_1$ is at most the mean prediction on $E_2$. Jensen's inequality on the two events and minimization over these two ordered means give
+\[
+ \E\big[(K'-f_i(K))^2\big]\ \ge\
+          \frac{p_1p_2}{p_1+p_2}(y_1-y_2)^2>0.
+\]
+Indeed the smallest squared loss for two ordered predictions facing reversed target means occurs at their common weighted mean. This is a bound for a fixed stationary law. The proof supplies no numerical lower bound on the event probabilities or the gap.
+
+If $K$ has no atoms, the first case is necessary. The result still allows a nonmonotone rule to be exact. Ruling that out requires a further argument.
+\end{document}

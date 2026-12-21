@@ -1,0 +1,2 @@
+adjusted lower and upper squared margins, rounded down 26219 3585430 thousandths
+ratios and sensitivity passed

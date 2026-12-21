@@ -1,0 +1,5 @@
+a and w endpoints (millionths, outward) 1039349 1055463 992571 1006826
+Z in thousandths 3814
+Margin in billionths, rounded down 43558
+Z in thousandths 3800
+Margin in billionths, rounded down 46698

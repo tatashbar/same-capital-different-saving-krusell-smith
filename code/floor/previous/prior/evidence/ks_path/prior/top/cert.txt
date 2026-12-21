@@ -1,0 +1,22 @@
+Upper stabilization 551
+Predecessor above 42.2 0 margin in millionths rounded down 231578
+Gross return above one 0 margin in millionths rounded down 6494
+Wage upper 0 margin in millionths rounded down 4007
+Predecessor above 42.2 1 margin in millionths rounded down 145777
+Gross return above one 1 margin in millionths rounded down 8486
+Wage upper 1 margin in millionths rounded down 12903
+Initial stock ceiling margin in millionths rounded down 3934
+Current employed saving margin in millionths rounded down 24000
+Wage ceiling 0 margin in millionths rounded down 22262
+Wage ceiling 1 margin in millionths rounded down 91033
+Individual value difference 0 margin in millionths rounded down 67000
+Individual value difference 1 margin in millionths rounded down 93333
+Terminal harmonic residual margin in millionths rounded down 6464
+Lower tail residual 0 margin in millionths rounded down 45382
+Lower tail residual 1 margin in millionths rounded down 99272
+Lower tail residual 2 margin in millionths rounded down 42100
+Lower tail residual 3 margin in millionths rounded down 84676
+Parent 0 maximum millionths rounded up 1114719 at lower endpoint in hundredths 0
+Parent 1 maximum millionths rounded up 149956 at lower endpoint in hundredths 90
+Aggregate loss max margin in millionths rounded down 1453
+Contradiction at 43.47 margin in millionths rounded down 5800

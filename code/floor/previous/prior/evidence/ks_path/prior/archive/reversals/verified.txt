@@ -1,0 +1,54 @@
+Unrestricted floor bad-run band 0 drift upper millionths 21565238
+Unrestricted floor bad-run band 1 drift upper millionths 20691501
+Unrestricted floor bad-run band 2 drift upper millionths 21025588
+Unrestricted floor bad-run band 3 drift upper millionths 20424021
+Unrestricted floor bad-run band 4 drift upper millionths 21295196
+Unrestricted floor bad-run band 5 drift upper millionths 20606540
+Unrestricted floor bad-run band 6 drift upper millionths 22300178
+Unrestricted floor bad-run band 7 drift upper millionths 20079136
+Unrestricted floor bad-run band 8 drift upper millionths 18135612
+Unrestricted floor bad-run band 9 drift upper millionths 18526679
+Unrestricted floor bad-run band 10 drift upper millionths 17406065
+Unrestricted floor bad-run band 11 drift upper millionths 16755311
+Unrestricted floor bad-run band 12 drift upper millionths 20201857
+Aggregate checks passed.
+Slope and tail test 0 offset (1e-8) -233501824
+Slope and tail test 1 offset (1e-8) 20538669
+Band 0 drift upper bound rounded up 35.8241
+Band 1 drift upper bound rounded up 42.9741
+Band 2 drift upper bound rounded up 40.1066
+Band 3 drift upper bound rounded up 36.814
+Band 4 drift upper bound rounded up 33.9426
+Band 5 drift upper bound rounded up 29.887
+Band 6 drift upper bound rounded up 25.7295
+Band 7 drift upper bound rounded up 21.6842
+Band 8 drift upper bound rounded up 18.428
+Band 9 drift upper bound rounded up 16.037
+Band 10 drift upper bound rounded up 14.8933
+Band 11 drift upper bound rounded up 18.9528
+Band 12 drift upper bound rounded up 18.1231
+All drift checks passed.
+Coarse and refined increments x 1e6 292305 36559 224670 7180
+Lipschitz coefficient x 1e6 25661763
+Minimum lower bounds, rounded down in millionths 253488799 257408371
+Good cutoff 304 implies global cap below 310 upper millionths 309902221
+Good cutoff 294 implies global cap below 300 upper millionths 299160666
+Good cutoff 285 implies global cap below 290 upper millionths 289493267
+Good cutoff 280 implies global cap below 285 upper millionths 284122490
+cap 330
+minimum slack (1e-12) 25954 failures 0
+cap 310
+minimum slack (1e-12) 26705 failures 0
+cap 300
+minimum slack (1e-12) 31643 failures 0
+cap 290
+minimum slack (1e-12) 37545 failures 0
+cap 285
+minimum slack (1e-12) 37643 failures 0
+Good drift upper bound, millionths 35892812
+Good drift upper bound, millionths 32334699
+Good drift upper bound, millionths 35720636
+Good drift upper bound, millionths 34274629
+Unemployed residual at cash 80, floor in millionths 2398662
+Bad drift upper bound, millionths 31015066
+All finite checks passed.

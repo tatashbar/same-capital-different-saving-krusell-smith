@@ -1,0 +1,4 @@
+Fitted coefficients, rational spread 259421801/50000000000 floors in ppb before rounding correction [1714, 1966, 2207, 2411, 2552, 2615, 2609, 2550, 2461, 2358, 2248]
+Floor after rounding correction 2614 ppb
+Fitted coefficients, rational spread 519/100000 floors in ppb before rounding correction [1643, 1889, 2126, 2325, 2463, 2525, 2519, 2462, 2376, 2277, 2171]
+Floor after rounding correction 2524 ppb

@@ -1,0 +1,12 @@
+80 terminal asset floor and gap margin, millionths 6246636 39219
+90 terminal asset floor and gap margin, millionths 12224203 73546
+100 terminal asset floor and gap margin, millionths 18419793 98900
+110 terminal asset floor and gap margin, millionths 24859421 118603
+120 terminal asset floor and gap margin, millionths 31505256 134416
+130 terminal asset floor and gap margin, millionths 38314168 147438
+140 terminal asset floor and gap margin, millionths 45253445 158356
+150 terminal asset floor and gap margin, millionths 52296086 167646
+160 terminal asset floor and gap margin, millionths 59441296 175665
+170 terminal asset floor and gap margin, millionths 66664725 182657
+180 terminal asset floor and gap margin, millionths 73964197 188805
+190 terminal asset floor and gap margin, millionths 81325860 194259

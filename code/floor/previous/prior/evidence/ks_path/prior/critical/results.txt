@@ -1,0 +1,17 @@
+Truncation ceiling 0 margin lower bound in billionths 279748091
+Truncation ceiling 1 margin lower bound in billionths 57759857
+base consumption at 41 margin lower bound in billionths 14017520
+fine consumption at 41 margin lower bound in billionths 15021290
+Good ceiling at 41 margin lower bound in billionths 7606900
+Good floor at 42.2 margin lower bound in billionths 689249
+Bad floor at 42.2 margin lower bound in billionths 1801518
+Bad upper below 43.8 margin lower bound in billionths 493343376
+Good displacement 41 margin lower bound in billionths 8689802
+Good displacement 41.2 margin lower bound in billionths 1574527
+Bad rate margin lower bound in billionths 86425
+Low good rate margin lower bound in billionths 14998
+High good rate margin lower bound in billionths 3314
+No-bad case margin lower bound in billionths 159884
+Bad case margin lower bound in billionths 301621
+Initial step in bootstrapping margin lower bound in billionths 25000000
+End of bootstrapping margin lower bound in billionths 10000000

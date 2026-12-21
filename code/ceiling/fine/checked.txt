@@ -1,0 +1,3 @@
+bd4: OK
+cdf4: OK
+Joint 00 refinement 27744 rows, improvements 26954 largest range in 1e-10 units 61414122

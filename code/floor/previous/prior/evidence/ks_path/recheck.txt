@@ -1,0 +1,20 @@
+Passed history/certify.py
+Passed history/paired.py
+Passed pool/independent.py
+Passed pool/pool.py
+Passed poly/model.py
+Passed forecast/affine.py
+Passed forecast/mean.py
+Passed prior/cycles/check.py
+Passed prior/width/widths.py
+Passed prior/top/proof.py
+Checking price
+Checking tails
+Checking forecast
+Checking order
+Checking endpoint
+Checking run
+Checking gap
+Checking wide
+Checking audit
+New calculations passed.

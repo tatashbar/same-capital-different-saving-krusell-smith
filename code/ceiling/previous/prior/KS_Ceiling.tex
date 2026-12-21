@@ -1,0 +1,239 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.91in,right=.91in,top=.9in,bottom=.94in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks,pdftitle={Capital-only forecast errors in the Krusell--Smith economy}]{hyperref}
+\definecolor{ink}{HTML}{143650}
+\definecolor{teal}{HTML}{006957}
+\definecolor{pale}{HTML}{E9F4F1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries KRUSELL--SMITH\quad /\quad FORECAST ERROR}
+\fancyhead[R]{\small\color{ink}\sffamily Research note\quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Stationary sequential equilibrium\quad / \quad Quarterly benchmark}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\titleline}[1]{{\raggedright\sffamily\color{ink}\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\color{teal}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\emergencystretch=1.3em
+\raggedbottom
+\begin{document}
+\titleline{Capital-only forecast errors in the\\Krusell--Smith economy}
+\note{\textbf{The adjusted rule has long-run RMS log error at most 1,557 ppm (0.1557\%).}
+The fitted rule's ceiling falls from 2,859 to 2,043 ppm (0.2043\%), a 28.5\% reduction. The first target, 1,000 ppm, remains open.}
+\sub{What the bounds cover}
+For realized next capital $q$ and forecast $\widehat q$, take $10^6$ times the root mean square of $\log(q/\widehat q)$, including bias. Both ceilings hold for the stationary law and almost surely for the upper limit of time RMS in \emph{every} strictly stationary sequential equilibrium of the quarterly zero-benefit benchmark. Cash saving is nonnegative. Utility is logarithmic and $\beta=.99$. Households optimize with finite values, capital is positive and finite, markets clear, job flows are exact conditional on personal histories, and the prescribed regime chain supplies the only new aggregate shocks. The public state can include the population and continuation tree. The proof uses the prior household and stock results listed on page 8 of the research note.
+\sub{The two rules}
+Let $j=B,G$ denote the current regime and $k$ current capital. With $z=(.99,1.01)$, $L=(1,16/15)$ and $Y_j=z_j k^{.36}L_j^{.64}$, set $p_j=.975k+Y_j-H_j(k)$. Then
+\[
+ \widehat q^{\,\rm adj}_j=p_j(k)\exp(g_j(k)/1000),\qquad
+ \widehat q^{\,\rm fit}_j=k(k_{*,j}/k)^{d_j},\quad
+ k_*=(36.61,42.46),\quad d=(.035,.037).
+\]
+{\small For $H_j$, multiply the following coefficients by $10^{-12}$ and use ascending powers of $(k-45)/9$.}
+\begingroup\fontsize{8.4}{10}\selectfont
+\begin{verbatim}
+B 3086039386405 386476108944 -11665537651 1115200847 -136638177 19624045 -2806123
+G 3108067579326 387250267245 -11725861499 1122473200 -137471681 19862327 -2990069
+\end{verbatim}
+\endgroup
+{\small Let $m=\lfloor2(k-36)\rfloor$, $t=2(k-36)-m$, $a=1-t$. For $g_j$ take entries $m,\ldots,m+3$ of the corresponding list below, counting from zero, and take their dot product with
+$(a^3,4-6t^2+3t^3,4-6a^2+3a^3,t^3)/(6\cdot10^7)$. Each list wraps over three lines.}
+\begingroup\fontsize{8.1}{9.4}\selectfont
+\begin{verbatim}
+B 125000 0 2583556 9246441 8409326 7886755 7786678 7658714 7478447 7639254 10289968
+  14630855 17326538 21323724 27667055 31491014 30490277 28491508 28065790 26792916 26505718 25870114
+  23834641 22693808 20146270 18511109 17356945 12125000 5125000 1125000 125000 125000 0
+G 125000 0 0 125000 125000 125000 125000 125000 125000 125000 125000
+  125000 3125000 10884659 19490435 22485320 21099786 20089834 19546928 19016553 18578558 18092516
+  15885669 15217613 14438322 14713654 15356345 14625000 9875000 3444637 125000 125000 0
+\end{verbatim}
+\endgroup
+\sub{The floor and the remaining gap}
+The fitted ceiling divided by the rounded 3.4 ppm floor is \textbf{600.88}. Using the earlier 3.366388 ppm certificate gives \textbf{606.88} to two decimals. The adjusted rule has no corresponding floor here. These ceilings alone cannot rank realized errors. The example on page 6 of the note shows why the tested aggregate restrictions cannot deliver 1,000 ppm. Whether households could generate such errors remains open.
+\newpage
+\titleline{1\quad From households to two branch restrictions}
+\sub{Timing and primitives}
+A pre-shock history has previous regime $i$ and predetermined stock $k$. Today's regime $j$ has probability $Q_{ij}$, with $Q_{ii}=7/8$ and $Q_{i,1-i}=1/8$. In branch $j$, households choose assets averaging $q_j$ before the next draw. Write
+\[
+ F_j(k)=.975 k+Y_j(k),\quad R_j(k)=F'_j(k),\quad \rho_j(k)=.99R_j(k),
+ \quad C_j=F_j(k)-q_j.
+\]
+Employed income is $y_j=(32/45)Y_j/L_j$. Unemployment masses are $.10,.04$. The two probabilities of unemployment tomorrow conditional on current unemployment or employment, respectively, are
+\[
+ BB:(3/5,2/45),\quad BG:(1/4,1/60),\quad
+ GB:(3/4,7/96),\quad GG:(1/3,1/36).
+\]
+Combining these with $Q$ gives the household transition $P$. Take a common full-probability set over all dates and finite descendants. Positivity of every finite word permits this convention. Strict stationarity permits finite backward comparisons, or use a two-sided extension.
+
+\sub{Lemma 1. Current capital and next capital}
+Almost surely $36.23<k\le50.30$. On cell $[h,h+1]/50$ both branches satisfy
+\[
+ p_j(k)\le q_j\le k+b_{hj},\qquad b_{hj}=10^{-6}\,[\text{column }3+j\text{ of row }h\text{ in \file{lower/improved.csv}}],
+\]
+where $B=0,G=1$ and $h$ is the first column. The lower predictor $p_j$ is the earlier one. Appendix 1 proves the upper inequality. In brief, finite Euler iterations give lower cash policies jointly concave in cash and $k^8-36^8$. Affine upper policies give lower saving maps and hence upper conditional asset CDFs. Quantile coupling bounds consumption after subtracting its linear part $.01R_j a$. The extra restriction $\E_\mu(a-18)_+\le37.1$ prices the truncated asset mean. Successive maximal landings of nondecreasing moves are bounded by 50.300470, 50.280374 and 50.280218. The first pass warrants 50.4. The second warrants 50.3.
+
+\sub{Lemma 2. A joint restriction on the two branches}
+Let $\mathcal T=\{0,\pm.005,\pm.010,\pm.025,\pm.050,\pm.100,\pm.150\}$. In
+\file{extension/inherited.txt}, let $b^*_{hi\eta}$ be the last entry divided by $10^{10}$ in row $(h,i,1000\eta)$. Define
+\[
+ \D_{hi}=\min_{\eta\in\mathcal T}\left\{ b^*_{hi\eta}-\eta\sum_jQ_{ij} C_j\right\}.
+\]
+Then $\E\D_{hi}\ge0$ and the sample mean has nonnegative liminf almost surely. Every plane bounds the same conditional expected increase of a bounded population potential. Consequently the minimum may be taken \emph{before} averaging. At a shared endpoint use either applicable cell. The construction and proof continue on page 3.
+\newpage
+\titleline{2\quad Conditional drift and forecast error}
+\sub{Proof of Lemma 2}
+For previous joint type $v$ and inherited asset $a$, let $s_w,c_w$ be today's saving and consumption under joint shock $w=(j,e)$. Integrate the following quantity over the population before today's shock, using the piecewise linear $V_v,u$ of \file{euler/household.txt},
+\[
+ V_v(a)-\sum_w P_{vw}R_j(k)u(a)/c_w .
+\]
+The mean is bounded since $V_v$ grows at most linearly, $u(0)=0$, $u$ is Lipschitz, $c_w\ge .01 R_j a$, and aggregate assets are bounded. The Euler equality and exact flows turn its expected change into the integral of
+\[
+ \sum_wP_{vw}\left[V_w(s_w)+
+ \frac{R_j(k)u(a)-u(s_w)/.99}{c_w}\right]-V_v(a).
+\]
+Appendix 2 bounds this expression after adding $\eta c_w$ inside the brackets. Appendix 3 uses the inherited lower-tail estimates at each previous type to sharpen the bound to $b^*_{hi\eta}$. All branches start from the same $a$. The population integral of the added term is $\eta\sum_j Q_{ij}C_j$. Telescoping and the strong law for bounded martingale differences prove Lemma 2. A separate log-stock certificate in Appendix 2 gives $\E\log K\le3.689471392765$, also for the upper time mean. We retain the entire family $\D$ in the error proof.
+
+\sub{Lemma 3. Two tests of the aggregate Euler inequality}
+Now fix the realized branch $j$, write $q=q_j$, $C=C_j$, and define
+\[
+ \ell=10^{-9}\begin{pmatrix}54826&18563\\63790&19292\end{pmatrix},\quad
+ A_j(q)=\sum_v Q_{jv}\frac{H_v(q)-\ell_{jv}}{\rho_v(q)},\quad
+ d_t^*=\frac{q-p_j(k)}{\rho_j(k)},\qquad D_t=A_j(q)-C .
+\]
+Here $v$ indexes the next aggregate regime. The entries $\ell$ are one-period arithmetic minus harmonic consumption losses from \file{ix_households}. Conditional on $v$, averaging the household job harmonic means gives at most $C'_v-\ell_{jv}$. Bounding the outer harmonic mean by its arithmetic mean gives $C\le\sum_v Q_{jv}(C'_v-\ell_{jv})/\rho_v(q)$. Hence $\E_t d^*_{t+1}\le D_t$.
+
+Take $\phi_1(z)=z$ and $\phi_2(z)=.15-(.30-z)_+^2/.6$. Both are increasing weakly and concave. For each bounded nonnegative pair $L^r$,
+\[
+ L^r_j(q)\phi_r(D_t)-L^r_i(k)\phi_r(d_t^*)
+\]
+has nonnegative stationary mean and almost surely nonnegative lower time mean. Indeed, Jensen bounds the conditional mean of the next term by the first term displayed. The multiplier is known before the next shock. Replace the conditional mean by its realization and telescope as above.
+\newpage
+\titleline{3\quad A certificate for either forecast}
+Let $r_j=1000\log(q_j/\widehat q_j(k))$ and evaluate $D_j,d_j^*$ as in Lemma 3, separately in each possible branch. For bounded functions $U$ and multipliers $L^1,L^2\ge0$, put
+\[
+ T_{ij}=r_j^2+U_j(q_j)-U_i(k)+
+ \sum_{s=1}^2\big[L^s_j(q_j)\phi_s(D_j)-L^s_i(k)\phi_s(d_j^*)\big].
+\]
+\sub{Theorem. A sufficient inequality and its evaluation}
+Suppose that for every admissible $h,i,k,q_B,q_G$ of Lemma 1, a constant $f\ge0$ satisfies
+\[
+ f\D_{hi}+\sum_j Q_{ij} T_{ij}\le M_i. \tag{1}
+\]
+Then stationary RMS and almost sure upper time RMS in ppm are at most
+$1000\sqrt{(M_B+M_G)/2}$.
+
+\textbf{Proof.} The difference between the realized $T$ and its pre-shock conditional expectation is a bounded martingale difference. The $U$ terms telescope. Apply Lemmas 2 and 3 and use the equal stationary and limiting frequencies of the previous regimes. This proves both assertions without ergodicity of the population. The history-dependent objects in (1) are proof variables. The forecasts on page 1 use only $k,j$.
+
+\sub{The witnesses and the arithmetic}
+In \file{proof/fit.txt} and \file{proof/adjusted.txt}, the first row is $(2,10^7 f)$. Successive rows encode $U_B,U_G,L^1_B,L^1_G,L^2_B,L^2_G$ and, for the adjusted rule, $g_B,g_G$. Use the cubic formula on page 1 and the same $10^7$ scale for every row. The first six rows have no role in evaluating a forecast. The verifier checks all signs and coefficient bounds. The floating-point search is dispensable.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Fitted & Adjusted\\
+\midrule
+$B$ mesh maximum & 5.4375969511141 & 10.0620714787977\\
+$G$ mesh maximum & 2.8970182383623 & $-5.2257631283804$\\
+Stock allowance & .0039062500000 & .0039062500000\\
+Next-stock allowance & .0016784667969 & .0016784667969\\
+Upper mean $r^2$ after rounding & 4.1728923115351 & 2.4237388920056\\
+\textbf{Upper RMS in ppm} & \textbf{2,043} & \textbf{1,557}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each $M_i$ is its mesh maximum plus both allowances. A negative branch bound is possible since $T$ includes potential differences. The program rounds the average of the two maxima up before adding the allowances. In squared ppm the slacks to the integer ceilings are $956.6884649$ and $510.1079944$ respectively.
+
+\sub{Why this can beat the pointwise band}
+A high saving realization shifts the Euler restriction on the next date. The capped concave test measures the persistence that such realizations require. Lemma 2 also limits how often both regimes can have particular consumption levels at the same inherited population. Maximizing the current error alone discards both restrictions.
+\newpage
+\titleline{4\quad Verification between mesh points}
+\sub{A single plane covers each small box}
+Use the 704 cells $h=1811,\ldots,2514$, covering $[36.22,50.30]$. Within a cell put
+\[
+ w_j=k+b_{hj}-p_j(k),\qquad q_j=p_j(k)+u_j w_j,\quad 0\le u_j\le1 .
+\]
+Each $k$ cell has eight subdivisions. Each $u_j$ has 512 subdivisions grouped into 32 sectors. At either end of a small $k$ interval and for fixed $\eta$, maximize $T_{ij}-f\eta C_j$ separately over the mesh of each branch sector, including its two endpoints. Mix the two maxima with $Q_{ij}$ and add $f b^*_{hi\eta}$. Take the larger of the two stock-endpoint results, then the \emph{least} across $\eta$. This order selects a single plane on the entire box. The true minimum in (1) lies below that plane throughout. There is no differentiation across a change of active plane.
+
+\sub{Curvature bounds}
+On $[36,51]$ the coefficient and power tests in \file{proof/shape.py} give $2<H<4$, $.039<H'<.048$, $|H''|<.0005$, $1.003<F'<1.014$, $|F''|<.0008$, $.95<p'<1$, $|p''|<.0013$, $.99<\rho<1.004$, $|\rho'|<.0008$, $|\rho''|<.000037$. Hence $0<A'<.054$, $|A''|<.001$ by the quotient rule. At the stock mesh endpoints the interval checks give $36<p<k+b<51$, $0<w<.4$ and $|A(p)-H|<.001$. Monotonicity of $p,w$ extends the range tests. The derivative bound $.102$ gives $|A(p)-H|<.005$ throughout. Thus $-.005<D<.5$, $0\le d^*<.405$. On this range $|\phi_s|\le .5$, $0\le\phi_s'\le1.02$ and $|\phi_s''|\le10/3$ almost everywhere. Both first derivatives are Lipschitz.
+
+Successive differences of the cubic coefficients bound first and second derivatives by twice the largest absolute first difference and four times the largest absolute second difference, by the nonnegative lower-degree spline bases. The verified bounds on value, slope and curvature are $(6000,381,151)$ for $U$, $(4000,871,1101)$ for $L$, $(5,3,4)$ for $g$. Both rules give $|r|<45$ by $|q-k|<.60$, $w<.4$ and the forecast formulas.
+
+At fixed $k$, $(r^2)_{qq}=2000(1000-r)/q^2>0$, $D_q\le1.054$ and $|D_{qq}|<.001$. The negative of the current concave term is convex in $q$. Product differentiation bounds the negative curvature of each branch score by
+\[
+ 151+2(1101/2+2\cdot871\cdot1.08+4000\cdot.0011)
+ +4000(10/3)1.054^2<22000.
+\]
+At fixed $u_j$, $.95<q'\le1$, $|q''|\le.0013$, $0<C'\le.064$, $|C''|\le.0021$. Since $D'=A'q'-C'$, $|D'|\le.065$, $|D''|<.004$. Differentiating $u_j w_j/\rho_j$ gives $|(d^*)'|<.052$, $|(d^*)''|<.0016$. Either composed test has derivative bounds $.067,.019$. Each of the four products costs at most $750$ in absolute curvature. The two $U$ terms cost at most $303$. Direct log differentiation gives $|r''|\le6$, so the negative part of $(r^2)''$ costs at most $540$. Adding $2000(.15)(.0021)$ for the plane still gives less than $5000$.
+
+For a second derivative bounded below by $-B$, excess above the chord is at most $B\Delta^2/8$. Interpolate first in $k$, then at fixed $k$ in each $q_j$. The total allowance is $5000/(8\cdot400^2)+22000(.4)^2/(8\cdot512^2)$ since branch probabilities sum to one.
+\newpage
+\titleline{5\quad What prevents a 1,000 ppm certificate}
+\sub{A limit on this set of aggregate restrictions}
+\textbf{Proposition.} There is one stationary ergodic aggregate process whose stationary and almost sure limiting RMS log errors exceed \textbf{1,076 ppm for every positive capital-and-regime forecast} and \textbf{1,402 ppm for the fitted rule}. It satisfies the bands in Lemma 1, the older increment table, the stronger seven-spread lower predictor of Appendix 7, the benchmark aggregate transition and timing, and
+\[
+ C\le\left(\sum_v\frac{Q_{jv}\rho_v(q)}{C'_v-\ell_{jv}}\right)^{-1},\quad
+ 39.9884<\E K<39.9886,\quad 3.68789<\E\log K<3.68790.
+\]
+It also passes the unconditional mean test of Lemma 2, with a margin above $.00016$ even taking minima over applicable cells and the three drift tables. These statements concern the specified aggregate inequalities. The construction supplies no household policies, asset distribution or verification of individual optimality.
+
+\textbf{Proof outline.} Appendix 8 gives the construction and exact checks. A deterministic public clock drives a 480-quarter cycle of additions to an interpolated stock floor. Capital is rounded to a grid of spacing $1/25000$. A cyclic sequence containing every triple of digit blocks once supplies the rounding digits, with no innovation beyond the regime. A stationary irreducible class has uniform clock phase. Coupling extreme initial stocks controls possible dependence on the clock at the start. After two blocks the disagreement probability is below $10^{-7}$. The third block permits a finite lower approximation to the stationary moments.
+
+Pool successors at each \emph{exact} pair $(k,j)$. Conditional variance is a lower bound on the squared error of every prediction there. Using $\log$ slope at least $1/(k+.4)$ between successors gives 1,158,685 squared ppm on the retained mass. The fitted positive-part calculation gives 1,967,775. Clipping predictions to the feasible range permits a coupling deduction of 90 squared ppm in each calculation. The remainders exceed $1076^2$ and $1402^2$ by 819 and 2,081 respectively.
+\note{This rules out a 1,000 ppm proof using only the listed aggregate implications, even with an arbitrarily flexible capital-only rule. It supplies no lower error bound for a household equilibrium.}
+
+\sub{The missing restriction}
+A real population must be transported through the saving policies with the exact joint flows. A scalar expected change of a household potential retains only part of that information. For instance, conditional expectations of several functions of tomorrow's inherited assets must all come from the \emph{same} choices in both branches. Enforcing their joint evolution would require more than testing the mean of the single drift bound. The proposition leaves that route open.
+\newpage
+\titleline{6\quad What the history calculation delivers}
+\sub{Lemmas A and B at a common threshold}
+Appendix 4 differentiates the household Euler equation on each side and propagates lower bounds on $c/m-x$, where $m$ is a cash MPC at cash $x$. The result is a uniform two-sided bound for every job, regime and continuation. Appendix 5 uses conditional saving maps to bound the population, wealth and consumption shares below the same cutoff. The table takes the worst regime separately in each column.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Cutoff $a_0$ & Cash MPC if $a\ge a_0$ & Population below & Wealth below & Consumption below\\
+\midrule
+5 & $[.01,.214619]$ & 12.7623\% & 1.3794\% & 10.3092\%\\
+10 & $[.01,.120131]$ & 63.1245\% & 13.5554\% & 58.2114\%\\
+20 & $[.01,.056757]$ & 100\% & 55.2029\% & 94.4769\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $a\ge40$ and $a\ge100$ the MPC ceilings fall to .030199 and .019572. Multiply the cash bounds by $R$ for slopes in assets. No displayed cutoff simultaneously controls the consumption share tightly and makes the residual slope small.
+
+\sub{Lemma C and the attempted enclosure}
+With public policies and unlabelled asset laws fixed, employment-label memory after 20 quarters costs at most .079 ppm in log capital. This uses the exact transition weights $1/20,21/1000,13/500,22/1875$ in $BB,BG,GB,GG$ order. The older \emph{wealth} contribution decays much more slowly. Replaying from zero assets and retaining the actual linear capital term, Appendix 6 bounds the RMS log discrepancy by
+\[
+ .075\sqrt{18(1-\lambda)\lambda^n/(1-\lambda^{n+1})},\qquad \lambda=.99999.
+\]
+At one million quarters this costs at most 6.780 ppm. Replacing the policies by depth-2,000 approximations adds at most .145 ppm. This 6.925 ppm bound requires contingent prices including next capital. In particular it does not certify an observable forecast.
+
+To test an a-posteriori argument, suppose an approximate log rule has Lipschitz constant $\gamma=.965$ and uniform one-step discrepancy $\epsilon$ on reachable states. From a common starting stock the depth-$n$ discrepancy along matched branches is at most $(1-\gamma^n)\epsilon/(1-\gamma)$. Insert this increasing sequence into the price-tree inequality (3) of Appendix 6. Summation by parts bounds the weighted increments of the running maximum by those of this upper sequence. The resulting log policy bound at common cash has coefficient
+\[
+ \frac{\beta(.36+.025/(1-\beta))}{1-\beta\gamma}>63.41.
+\]
+Using $C/q\le.075$ leaves a first-order upper estimate with coefficient above 4.75 even before movement of wealth. This estimate fails the contraction test. No approximate equilibrium is enclosed here, and no selection or uniqueness claim follows.
+\newpage
+\titleline{7\quad Dependencies and replication}
+\sub{What is imported}
+The proofs of the earlier archive are shipped unpacked in \file{code/floor/previous/}; start in \file{code/floor/previous/prior/evidence}. The results use the stationary sequential formulation on page 1. All comparisons apply at actual histories, including finite continuations. Existence of a capital-only law is unnecessary.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \file{ks_path/prior/existence} and \file{ks_path/pool} supply the model, increasing concave cash policies through zero, slopes in $[.01,1]$, the ordering at common cash, and Euler inversion. The MPC argument also uses the finite-horizon budget bound.
+\item \file{ks_path/price}, \file{ks_path/tails} and \file{ks_path/forecast} supply $36.23<K\le50.9$, $\E_\mu(a-18)_+\le37.1$, the original cell increments, increasing lower stock forecasts and the on-path affine forecast inequalities.
+\item \file{ix_households} gives the ordering and losses. \file{wh_paired/transferred.md} with \file{wh_households} supplies $p_j$. Its effective transfer losses are used only through the prior polynomial comparison. Appendix 7 additionally uses the base employment spreads of \file{wh_paired/sharper.md}.
+\item \file{mid_bridge/alt.md} supplies the mean level ceiling for one optional population-share column. \file{mid_lead} and \file{mid_ratio} supply the earlier fitted floor and ceiling for comparison only. The new RMS proof does not use either prior mean bound or the floor.
+\end{itemize}
+We reran the ordering and conditional-loss program and the transferred-polynomial program, including their archived comparisons. Matching transcripts verify those computations. The other earlier results remain imported lemmas. The numerical results here do not constitute an independent audit of the entire archive.
+
+\sub{Directed evaluation}
+In \file{proof/certify.cpp} endpoints are signed integers at scale $10^{13}$. Products and scaled divisions use wider integers and floor or ceiling according to endpoint. A 25th-power comparison brackets $Y_j(n)$ at integer anchors. For $k=n(1+t)$, $0\le t\le1/35$, the degree-nine binomial expansion of $(1+t)^{.36}$ has absolute remainder at most $(1/35)^{10}/(1-1/35)$. For $\log(a/b)$ use $z=(a-b)/(a+b)$, $|z|\le1/5$, summing $2z^m/m$ through odd degree 21. The tail is at most $2(1/5)^{23}/[23(1-1/25)]$. Both remainders fit one unit. Every spline evaluation stays within a single closed knot interval.
+\sub{How to reproduce the results}
+Run \file{sh run_all.sh} from the unpacked directory. The script regenerates the new tables, checks all stored certificate outputs and runs the two archived comparisons. The eight technical appendices contain the proofs of the individual inputs developed here. See \file{MARGINS.md} for numerical slacks and \file{README.md} for requirements, file locations and the optional search.
+\end{document}

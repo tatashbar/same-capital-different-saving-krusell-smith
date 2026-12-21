@@ -1,0 +1,272 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.91in,right=.91in,top=.9in,bottom=.94in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,xcolor,fancyhdr}
+\usepackage[hidelinks,pdftitle={Household saving and forecast errors in the Krusell--Smith economy}]{hyperref}
+\definecolor{ink}{HTML}{143650}
+\definecolor{teal}{HTML}{006957}
+\definecolor{pale}{HTML}{E9F4F1}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries KRUSELL--SMITH\quad /\quad FORECAST ERROR}
+\fancyhead[R]{\small\color{ink}\sffamily Research note\quad 21 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Stationary sequential equilibrium\quad / \quad Quarterly benchmark}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\titleline}[1]{{\raggedright\sffamily\color{ink}\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\color{teal}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\E}{\mathbb E}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\note}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathcal R}
+\emergencystretch=1.3em
+\raggedbottom
+\begin{document}
+\titleline{Household saving and forecast errors in the\\Krusell--Smith economy}
+\note{\textbf{The adjusted forecast has long-run RMS log error at most 1,144 ppm (0.1144\%).}
+The previous ceiling was 1,557 ppm. The fitted rule's ceiling falls from 2,043 to 1,424 ppm (0.1424\%). The 1,000 ppm target remains open.}
+\sub{What the bounds cover}
+For realized next capital $q$ and forecast $\widehat q$, take $10^6$ times the root mean square of $\log(q/\widehat q)$, including bias. Both ceilings hold for the stationary law and almost surely for the upper limit of time RMS in \emph{every} strictly stationary sequential equilibrium of the quarterly zero-benefit benchmark. Cash saving is nonnegative. Utility is logarithmic and $\beta=.99$. Households optimize with finite values, capital is positive and finite, markets clear, job flows are exact conditional on personal histories, and the prescribed regime chain supplies the only new aggregate shocks. The public state can include the population and continuation tree. The proof uses the prior household and stock results listed on the final page.
+\sub{The two rules}
+Let $j=B,G$ denote the current regime and $k$ current capital. With $z=(.99,1.01)$, $L=(1,16/15)$ and $Y_j=z_j k^{.36}L_j^{.64}$, set $p_j=.975k+Y_j-H_j(k)$. Then
+\[
+ \widehat q^{\,\rm adj}_j=p_j(k)\exp(g_j(k)/1000),\qquad
+ \widehat q^{\,\rm fit}_j=k(k_{*,j}/k)^{\alpha_j},\quad
+ k_*=(36.61,42.46),\quad \alpha=(.035,.037).
+\]
+{\small For $H_j$, multiply the following coefficients by $10^{-12}$ and use ascending powers of $(k-45)/9$.}
+\begingroup\fontsize{8.4}{10}\selectfont
+\begin{verbatim}
+B 3086039386405 386476108944 -11665537651 1115200847 -136638177 19624045 -2806123
+G 3108067579326 387250267245 -11725861499 1122473200 -137471681 19862327 -2990069
+\end{verbatim}
+\endgroup
+{\small Let $d=2$, $m=\lfloor d(k-36)\rfloor$, $t= d(k-36)-m$, $a=1-t$. For $g_j$ take entries $m,\ldots,m+3$ of the corresponding list below, counting from zero, and take their dot product with
+$(a^3,4-6t^2+3t^3,4-6a^2+3a^3,t^3)/(6\cdot10^7)$. Each list wraps over three lines.}
+\begingroup\fontsize{8.1}{9.4}\selectfont
+\begin{verbatim}
+B 27195966 12195966 2664186 5632405 4374625 4186430 4261918 4647857 4313754 4190469 4383120
+  7925081 13889119 19613793 21798221 21379675 20767385 22794607 23085956 21761016 27939280 30174355
+  19909429 20323179 18857804 18213114 17769665 16655866 17226834 15027473 15433092 3338711 0
+G 32500000 17500000 2500000 0 883634 1723309 1224484 515135 1696452 1005470 1125362
+  1001438 3820005 9971220 13957586 12726521 13009992 15900803 15960623 14900328 17725076 21231692
+  12238307 13423726 12050969 11168265 10394987 9713977 8337669 7454219 6776873 5938407 0
+\end{verbatim}
+\endgroup
+\sub{How the results compare}
+The fitted ceiling is \textbf{418.82 times} the rounded 3.4 ppm floor, or 423.01 times the earlier 3.366388 ppm certificate. No same-rule floor is established here for the adjusted forecast. A new example shows why even the strengthened aggregate tests cannot prove a 1,000 ppm fitted ceiling. The example has no known household implementation.
+\newpage
+\titleline{1\quad What persistence adds to the proof}
+\sub{Timing}
+A pre-shock history has previous regime $i$ and predetermined stock $k$. Today's regime $j$ has probability $Q_{ij}$, with $Q_{ii}=7/8$ and $Q_{i,1-i}=1/8$. In branch $j$, households choose assets averaging $q_j$ before the next draw. Write
+\[
+ F_j(k)=.975 k+Y_j(k),\quad R_j(k)=F'_j(k),\quad \rho_j(k)=.99R_j(k),
+ \quad C_j=F_j(k)-q_j.
+\]
+Employed income is $w^{\rm lab}_j=(32/45)Y_j/L_j$. Unemployment masses are $.10,.04$. The two probabilities of unemployment tomorrow conditional on current unemployment or employment, respectively, are
+\[
+ BB:(3/5,2/45),\quad BG:(1/4,1/60),\quad
+ GB:(3/4,7/96),\quad GG:(1/3,1/36).
+\]
+Combining these with $Q$ gives the household transition $P$. Take a common full-probability set over all dates and finite descendants. Positivity of every finite word permits this convention. Strict stationarity permits finite backward comparisons, or use a two-sided extension.
+
+\sub{Lemma 1. Saving above the lower predictor}
+Write $s_j=q_j-p_j(k)=H_j(k)-C_j$. The stock and policy comparisons of the preceding note give $36.23<k\le50.30$ and
+\[
+ 0\le s_j\le w_j(k)=k+b_{hj}-p_j(k)\le .36218790.
+\]
+Here $k\in[h/50,(h+1)/50]$, $1811\le h\le2514$. The increment $b_{hj}$ is column $3+j$ of row $h$ in \file{prior/lower/improved.csv} divided by $10^6$, counting columns from one and regimes from zero. Either row works at ties. The last inequality is checked at right endpoints since $p_j'<1$.
+
+For a realized node write $s=s_j$. Let $Z=s+y$, with
+\[
+ y=.84 Z'_{j}+.10 Z'_{1-j}.
+\]
+This is a discounted sum on the continuation tree. Iteration from zero increases to a unique bounded solution, and $Z\le.366/(1-.94)=6.1$. The coefficients equal $Q_{jv}\lambda_{jv}$, with $\lambda=.96$ on a repeat and $.80$ on a switch. Only the proof uses this variable.
+
+\sub{Lemma 2. A current cost of future saving}
+Let $(B,\gamma)$ be the last two columns of \file{credit/tilt.csv} for $h,j$, divided by $10^8$. Then $s+\gamma Z\le B$, with $\gamma\ge.01300233$. The proof in \file{credit/PROOF.md} holds the tree of excesses fixed when comparing policies across capital. It uses concavity of Euler inversion to propagate a lower bound on consumption affine in truncated $Z/6.1$. The iteration lasts 120 quarters. Its residual is charged at $.94^{120}$. Conditional asset distributions and $\E_\mu(a-18)_+\le37.1$ convert household bounds to this aggregate one.
+
+Set $V=(4.643,4.397)$ and $T_j=.84V_j+.10V_{1-j}$. All rows satisfy $B+T_j\le(1+\gamma)V_j$. For $e=\sup(Z-V_j)_+$ on the tree, $(1+\gamma)Z\le B+y\le (1+\gamma)V_j+.94e$, hence $e=0$. Thus
+\[
+ y\le Y^+_j(s)=\min\{T_j,(B-s)/\gamma-s\},\qquad T=(4.33982,4.15778).
+\]
+\newpage
+\titleline{2\quad Two directions of the Euler restriction}
+\sub{Lemma 3. Large excess saving persists}
+Conditional on a realized node, the reverse Euler estimate in \file{resets/PROOF.md} gives
+\[
+ \E_t s'\ \ge\ .99(1.038s-L_j(q))_+\ \ge\ 1.02762s-.03853,
+ \qquad L_B\le.038911,\quad L_G\le.027084 .
+\]
+The upper bound on the arithmetic minus harmonic gap comes from maximizing that gap on the feasible household consumption sets, applying the conditional distribution bounds and charging the price of mean saving. The comparison uses the full joint shock. The previous 480-quarter example has a last peak above .1688 followed in both branches by a value below .00255. The displayed lower bound exceeds .1349 at that peak. This rules out the abrupt reset in that example.
+
+For each $0\le n\le13$, take $a_0=b_0=0$ and
+\[
+ a_{n+1}=.8(1.02762)(1+a_n),\qquad b_{n+1}=.8[.03853(1+a_n)+b_n].
+\]
+Then $y\ge a_ns-b_n$. Indeed $y\ge.8\E_t(s'+y')$, so each inequality implies the next. Round $a_n$ down and $b_n$ up at $10^{-13}$ after the exact recursion. With these rounded values define
+\[
+ l(s)=\max_n(a_ns-b_n),\qquad
+ s\le S_j=\min\left\{ w_j,\min_n\frac{B+\gamma b_n}{1+\gamma(1+a_n)}\right\}.
+\]
+The cap follows from $l(s)\le Y^+_j(s)$. These inequalities quantify how a future burden of saving limits extreme current outcomes.
+
+\sub{Lemma 4. Job risk reduces the next available excess}
+Set $\ell=10^{-9}\bigl(\begin{smallmatrix}54826&18563\\63790&19292\end{smallmatrix}\bigr)$ and use the ten rows $(h,i,j,t,v,g)$ in \file{losses/gain_loss.txt} to define
+\[
+ E_{ij}(s)=\max\{0,\max_t[10^{-10}(v+g(s+l(s)))+.001ts-\ell_{ij}]\},\qquad
+ X_{ij}=\frac{s+E_{ij}(s)}{\rho_j(k)}.
+\]
+The household loss is the population average of the gap between arithmetic and harmonic consumption over the two job outcomes, conditional on the new regime. It is at least $\ell_{ij}+E_{ij}(s)$. Indeed the job-risk certificate in \file{losses/PROOF.md} proves these planes with $Z$ in place of $s+l(s)$ by supporting the convex gap and integrating lower consumption bounds. Each $g\ge0$.
+
+Put $A_j(q)=\sum_v Q_{jv}(H_v(q)-\ell_{jv})/\rho_v(q)$ and $D_j=A_j(q_j)-C_j$. The household Euler equation first takes the harmonic mean over next jobs, then over next regimes after division by discounted return. Bounding the outer mean by the arithmetic mean and integrating gives
+\[
+ C_j\le\sum_v Q_{jv}\frac{C'_v-\ell_{jv}-E_{jv}(s'_v)}{\rho_v(q_j)}.
+ \qquad\text{Thus}\qquad \sum_v Q_{jv} X'_{jv}\le D_j .
+\]
+\newpage
+\titleline{3\quad A restriction on the household distribution}
+\sub{Lemma 5. Controlling the change in household assets}
+Let $u_j=s_j/w_j$. Read the last four integers of row $(h,i,1000\eta)$ of \file{final/upper.txt} as corner values at $(0,0),(0,1),(1,0),(1,1)$ in units of $10^{-10}$. Let $B_\eta(u_B,u_G)$ denote their bilinear interpolant. With
+\[
+ \mathcal T=\{0,\pm .005,\pm .010,\pm .025,\pm .050,\pm .100,\pm .150\},
+ \quad
+ \D_i=\min_{\eta\in\mathcal T}\left[B_\eta(u_B,u_G)-\eta\sum_jQ_{ij}C_j\right],
+\]
+there is a bounded population quantity $\Pi$ whose conditional expected increment at every pre-shock history is at most $\D_i$.
+
+\sub{Proof and the role of wealth}
+A household enters with previous joint type $v$ and assets $a$. Let $w=(j,e)$ denote its new type and $a_w^+,c_w$ its saving and consumption. Integrate over the population the expression
+\[
+ V_v(k,a)-\sum_w P_{vw} R_j(k)\frac{U(k,a)}{c_w}.
+\]
+Here $V,U$ are the functions in \file{final/potential.txt}. They are affine in capital and piecewise linear in assets through 200. Thereafter $V$ has slope one and $U$ vanishes. Since $U$ also vanishes near zero, $c_w\ge .01R_j a$ and total assets are bounded, the integral $\Pi$ is bounded.
+
+By the household Euler equality at positive saving and exact job flows, the expected increment plus $\eta\sum_jQ_{ij}C_j$ is the integral of
+\[
+ \sum_w P_{vw}\left[
+ V_w(q_j,a_w^+)+\eta c_w+
+ \frac{R_j(k)U(k,a)-U(q_j,a_w^+)/.99}{c_w}\right]-V_v(k,a).
+\]
+The verifier holds the actual household choices fixed as it interpolates the capital arguments of $V,U$. It bounds the expression on feasible saving polygons, averages using upper distribution functions conditional on the previous type, and adjusts for mean assets. The proof of every corner, including continuation beyond 200, is in \file{final/PROOF.md}. The chord and change-of-coordinate errors are included in the table. The same $\Pi$ works at every corner, for all thirteen values of $\eta$, which allows the minimum before taking expectations.
+
+\sub{What this rules out}
+Two populations with the same capital can have different saving rates. The lemma links today's choices in both aggregate branches to tomorrow's asset distribution. Over time the expected changes must average to zero. A sequence that makes the right side negative on average cannot arise in stationary equilibrium, even if each individual saving choice lies inside its allowed interval.
+\newpage
+\titleline{4\quad The certificate before the aggregate shock}
+\sub{Lemma 6. Two variables suffice for the test}
+At a pre-shock history set
+\[
+ \bar X=\sum_j Q_{ij}X_{ij},\qquad
+ \bar Y=\sum_j Q_{ij}\lambda_{ij}(s_j+y_j).
+\]
+Conditional on today's realized branch $j$, the next pre-shock state has
+$\bar X'\le D_j$ by Lemma 4 and $\bar Y'=y_j$ by definition. These statements are conditional on the entire public history. They leave the individual successor choices free.
+
+For $r>0$ put $\phi_r(x)=r/2-(r-x)_+^2/(2r)$. Use separate spline coefficients for each regime to form
+\[
+ \begin{split}
+ W_i(k,x,y)={}& U_i(k)+L_i(k)x+P_i(k)\phi_{.29}(x)+M_i(k)y\\
+ &+N_i(k)\min(x,.11y)+R_i^*(k)\phi_{.14}(x).
+ \end{split}
+\]
+Here $U_i$ is distinct from the household function $U$. All coefficients except $U_i,M_i$ are nonnegative. In particular $W$ is increasing weakly in $x$. It need not increase in $y$ because the second continuation quantity is known exactly.
+
+\sub{Theorem. From a deterministic test to a stationary ceiling}
+For a rule $\widehat q$ let $r_j=1000\log(q_j/\widehat q_j)$ and take $f\ge0$. Suppose that on all cells, for $0\le s_j\le S_j$ and $l(s_j)\le y_j\le Y^+_j(s_j)$,
+\[
+ \boxed{\ f\D_i+\sum_j Q_{ij}\,[r_j^2+W_j(q_j,D_j,y_j)]
+ -W_i(k,\bar X,\bar Y)\le m_i.\ }\tag{1}
+\]
+Both stationary RMS log error and the almost sure upper time RMS, in ppm, are at most $1000\sqrt{(m_B+m_G)/2}$.
+
+\textit{Proof.} The left side dominates the conditional expectation of the realized squared error in thousandths plus the one-step change of $W+f\Pi$, by Lemmas 5 and 6. The functions and errors are bounded on feasible histories. Taking expectations under stationarity removes the change, and the two previous regimes have equal probability. For the sample assertion subtract the conditional expectation from the realized sum. These bounded martingale differences have time average zero almost surely. The remaining changes telescope, and regime frequencies tend to one half by the two-state Markov law. No ergodicity of the population is needed. Taking square roots proves the result.
+
+\sub{Why use the pre-shock state?}
+Both saving choices come from the same inherited population. The nonlinear test applies to their conditional average before either branch is selected. The term $\min(x,.11y)$ prices a joint restriction that would disappear if the two continuation bounds were checked separately.
+\newpage
+\titleline{5\quad How to verify the continuum inequality}
+\sub{Integer witnesses}
+For each rule the first row of the witness gives spline density $d$ and $10^7 f$. The remaining rows give coefficients at scale $10^7$ for $U,L,P,M,N,R^*,g$ in that order, B then G. Use the basis on page 1 with $d(k-36)$ as argument. For the fitted rule ignore the two zero rows for $g$. Bounds on the absolute value, first derivative and second derivative follow from the maximum absolute coefficients and their first and second differences multiplied by $d,d^2$, respectively. This uses the nonnegative lower-degree spline bases.
+\[
+\begin{array}{c|rrrrrrr}
+ &U&L&P&M&N&R^*&g\\\hline
+ \text{value}&6001&4001&4001&33&401&3001&7\\
+ \text{slope}&391&901&901&16&161&801&4\\
+ \text{curvature}&241&1201&1201&16&221&1201&6
+\end{array}
+\]
+\sub{Finite maximization}
+Split each stock cell into $n_k$ parts of length $\delta=1/(50n_k)$. At each endpoint allow the enlarged cap $w_j+.05\delta$ in place of $w_j$ in $S_j$, rounding the resulting maximum up at $10^{-13}$. This covers the same saving values at both ends of every interval since $|w'_j|<.05$. Formula (1) is extended algebraically to these endpoints, even when $u_j$ slightly exceeds one. The economic drift inequality is needed only on the true domain.
+
+For fixed stock and saving, expand $-N_i\min(\bar X,.11\bar Y)$ as the maximum of two linear terms. Choose the same one for both branches. For each branch the remaining dependence on $y$ is piecewise linear with just one possible kink at $D_j/.11$. Evaluate the two limits and this kink clipped to the interval. At a rounded cap replace the upper limit by its maximum with the lower one. Every pair of saving vertices now has an upper score for each $\eta$.
+
+Split each saving interval into $n_s$ parts, inserting extra vertices as on page 7. For each rectangle choose a single $\eta$ after maximizing its score over all four corners. This order matters because a different minimizing plane at each vertex could miss an interior maximum. The program can stop testing planes on a rectangle once one bounds all four corners by the running maximum.
+
+\sub{Directed arithmetic}
+All endpoints in \file{proof/check.cpp} are signed integers at scale $10^{13}$ with 128-bit intermediate products. Division rounds outward. Production at integer stocks is bracketed by 25th powers. For $k=n(1+t)$ the degree-nine binomial series has remainder bounded by $(1/35)^{10}/(1-1/35)$. For the logarithm use $z=(q-b)/(q+b)$ and the odd series through degree 21. Its tail is bounded by $2(1/5)^{23}/[23(1-1/25)]$. Each bound fits one unit. The spline interval check is explicit.
+\newpage
+\titleline{6\quad Filling the gaps in capital}
+\sub{Lemma 7. Interpolating (1) at fixed saving and continuation}
+For any admissible point between stock endpoints, use its $s_B,s_G,y_B,y_G$ at both endpoints. The enlarged caps on page 6 guarantee coverage. The stock interpolation cost, in squared thousandths, is at most
+\[
+ 5300\,\delta^2/8 + .001(401)\delta/2+.074 f\delta/4. \tag{2}
+\]
+To see this, use the preceding polynomial checks on $[36,51]$. They give
+\[
+ \begin{gathered}
+ .039<H'<.048,\quad |H''|<.0005,\quad .99<\rho<1.004,\quad
+ |\rho'|<.0008,\quad |\rho''|<.000037,\\
+ .95<p'<1,\quad |p''|<.0013,\quad 0<A'<.054,\quad |A''|<.001 .
+ \end{gathered}
+\]
+At $s=0$ the grid checks $0<D<.00002$. Throughout the interval $|D_{kk}|<.0017$ by the chain rule. The chord error gives total oscillation below .0000201 over the full range at zero saving. At any point take a one-sided step of .15 inside the range. Taylor's formula bounds $|D_k|$ at zero saving by $.0000201/.15+.0017(.15)/2$. Changing $s$ costs at most $.001(.37)$, so $|D_k|<.001$.
+
+The numerator of $X$ is constant in stock here. Vertex bounds $X<.45$ extend by monotonicity in saving and in stock since $\rho$ decreases. Likewise $D<.45$, and on the relevant segments $D\ge0$ since \file{knots.cpp} checks $D(0)>10^{-5}$ on the .02 grid and the chord loss is below $10^{-7}$. The resulting derivative bounds are $|X_k|<.0004$ and $|X_{kk}|<.00002$. For $u=s/w$ use $w>.16$, $u\le1.002$, $|u'|<.32$, $|u''|<.22$. The table range is below .045. Thus each bilinear partial is bounded by .046, and the mixed partial by .09.
+
+\sub{Curvature and switches}
+For a product use $|(bc)''|\le |b''c|+2|b'c'|+|bc''|$. For the $\phi$ terms use $|\phi'|\le1$ on the positive axis and $|\phi''|\le 1/r$ where defined. Their first derivatives are continuous. Since $|r_j|<45$ and $|r_j''|<8$, the square has second derivative at least $-720$. Direct substitution in \file{proof/calculus.py} bounds total negative curvature for fixed smooth choices by 5,287. The negative minimum in the current term is a maximum, so use a branch active at the interior point. For the positive future minimum a change of branch costs at most $401(.001)\delta/2$ by comparing $D$ to the constant $.11y$ at the endpoints and using the weighted mean distance to the interior point.
+
+Finally each drift plane has stock derivative bounded by $.037$ before multiplying by $f$. For the minimizing planes at the two ends, the difference of their slopes in the chord interpolation is at most $.074 f$. The smaller chord can exceed the chord of endpoint minima by at most $.074 f\delta\, t(1-t)$ at fraction $t$. Together these estimates prove (2).
+\newpage
+\titleline{7\quad Filling the gaps in saving}
+\sub{Lemma 8. Interpolating the two saving coordinates}
+At fixed stock the saving allowance for (1) is
+\[
+ 61000\, (.37/n_s)^2/8+.0002 .\tag{3}
+\]
+The implementation labels a vertex by the active lower line in $l$, the maximizing job-loss line (including zero), the active upper bound in $Y^+$, and the side of $.11Y^+=D$. If endpoint labels differ, bisection inserts a pair at distance at most $10^{-11}$ across a change. Continue until every neighboring pair either agrees or is this close. Only the resulting endpoint property is needed.
+
+On a matching segment $l$ is affine. The job loss is a maximum of affine functions there. An active common line therefore gives the whole chord to within its endpoint error. The upper cap is the minimum of two affine functions. The cases $D\gtreqless .11Y^+$ change in just one direction because $D_s=1+A'>1$ and $Y^+$ decreases weakly. Also $.11l\le D$ since $l(0)=0$ and all its slopes are below 5.
+
+At each end mark the three heights $l,Y^+$ and the clipped $D/.11$ in between. Connect like heights and interpolate at fixed proportion in each of the resulting strips. This covers all feasible interior heights. On such a line $|y_s|\le80$ since the upper slope magnitude is at most $1+1/.013$, and the middle slope at most $1.054/.11$ or an endpoint slope. The same argument applies at the tiny extension of the upper endpoint by using $\max(l,Y^+)$. On a strip the future minimum is bounded above by a smooth branch agreeing at both ends. The current negative potential is convex as a function of the two averages at fixed stock, so it needs no curvature charge along affine paths.
+
+The squared log error is convex in saving, and each drift plane is separately affine. Use the product estimate on page 7 for the other future terms with $D_s<1.054$, $|D_{ss}|<.001$, $|y_s|\le80$ and $|(.11y)_s|<9$. This gives at most 60,488 for negative curvature before branch weighting. Apply the chord inequality in each coordinate with one common $\eta$ for the rectangle. The weights sum to one.
+
+\sub{Ties, rounding and tiny segments}
+The checked interval widths for the loss, upper bound and comparison with $D$ are at most $1,1,2$ times $10^{-10}$ respectively. A common selected loss line misses the true chord by at most $10^{-10}$ in its numerator. The cap is within $3\cdot10^{-10}$ of its selected affine line, including the possible extension at the rounded endpoint. Projecting the interpolated height costs at most $6\cdot10^{-10}$ in height. A near tie in the future minimum costs at most $401(10^{-9})$. On a tiny segment one can instead project onto the nearer endpoint, moving saving by at most $10^{-11}$ and height by at most $80$ times that amount. The absolute slope bounds for the score are $10^5$ in saving and $10^3$ in height by page 6, $|X_s|<1.21$ and the bounds on $u$. With current $x$ slope below 12,000, these errors for both coordinates together fit the .0002 reserve.
+
+\newpage
+\titleline{8\quad Results and the remaining gap}
+\sub{Certified maxima}
+In the units of (1), add (2) and (3) to each row's previous-regime maxima, then take the equally weighted average. The table shows the unadjusted mesh maxima and the resulting upper bound including all allowances, at scale $10^{13}$. A maximum may be negative because the test includes changes of signed functions.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Rule & $(n_k,n_s)$ & Previous B & Previous G & Scaled upper\\\midrule
+Adjusted & (12,320) & 33173590709733 & -7414923385622 & 13069038963985\\
+Fitted & (8,224) & 97408639666696 & $-57708773006678$ & 20269274885775\\
+\bottomrule
+\end{tabular}
+\end{center}
+The adjusted result uses $f=207.6361953$ and the fitted result uses $f=352.1786103$. The respective slacks to the reported integer ceilings are 1832.1036015 and 848.5114225 squared ppm. The adjusted ceiling remains 144 ppm above the target. The two upper bounds alone do not rank the errors households actually experience.
+
+\sub{A barrier for the fitted rule}
+Keep the aggregate tests listed in \file{final_barrier/PROOF.md}, including the two directions of the Euler inequality, the continuation restrictions, job-risk planes and the mean drift restriction of Lemma 5. A stationary process passes them and has fitted mean squared error at least $1{,}300{,}153$ squared ppm, strictly above $1{,}140^2$. It uses a uniform public clock of period 2,800. Excess saving rises slowly to .19, stays there for 120 quarters, falls gradually and spends the rest of the cycle near zero. Capital follows $q=p_j(k)+s$ continuously. Contraction constructs the stationary process. Directed coupling to a finite grid verifies its moments.
+
+Thus this set of aggregate tests cannot deliver the fitted target, even with an exact optimizer. The example imposes no individual saving policies. It leaves the true equilibrium ceiling open and gives no lower bound for the adjusted rule. Two earlier variants, with their own distinct wealth tests, are included for comparison.
+
+\sub{Dependencies and reproduction}
+Use \file{sh run_all.sh} in the accompanying archive. Complete household proofs are in the indicated \file{PROOF.md} files. The preceding note, its eight appendices and the original archive are under \file{prior/}. We use the model and policy comparisons in \file{ks_path/prior/existence} and \file{ks_path/pool}, price, tail and forecast results in \file{ks_path}, the job-loss floors in \file{ix_households}, and the predictor of \file{wh_paired/transferred.md}. The proof uses Appendices 1--4 of the preceding note for stock bounds, polygons, distributions and consumption ratios. Its page 7 gives the separate MPC, low-wealth and history estimates and explains the limitation of contingent-price replay. The earlier floor is used only for comparison. Several imported analytic lemmas lack a full independent audit.
+\end{document}

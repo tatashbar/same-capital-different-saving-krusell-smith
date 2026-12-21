@@ -1,0 +1,36 @@
+mesh/checked.txt
+bd4: OK
+cdf4: OK
+Additional fine mesh nodes and improvements 57800 57713
+Mesh rows and values 18304 457600
+Largest absolute partials in 1e-10, first and mixed 604775892 385525824
+Largest row range in 1e-10 442560610
+Nodes strictly improved during convexification 3219
+
+joint/checked.txt
+bd4: OK
+cdf4: OK
+Verified curvature bounds in millionths 45727 8353
+Joint bounds 27744 corners 110976 largest range in 1e-10 units 60057192
+Loss-floor clearance at .09 in 1e-10 units 340824
+
+fine/checked.txt
+bd4: OK
+cdf4: OK
+Joint 00 refinement 27744 rows, improvements 26954 largest range in 1e-10 units 61414122
+
+proof/replication.txt
+Outer harmonic comparison in 1e-10 units, minimum spread, maximum spread, maximum level 150611240 166128679 33462552155
+Saving curvature above .05 rounded up 21457
+Second derivative bounds rounded up, stock and saving 5345 50341
+Stock knots D at zero, scale 10000000000000 lower 117011121 upper 154325406
+witness adjusted.txt scale 10000000000000 cells 704 subdivisions 12 1400
+previous regime 0 maximum 22593169893548 index 1812 substep 10 right u 8165586465974 8286514466190
+previous regime 1 maximum -2976229998997 index 2020 substep 12 right u 50339754832 30502073163
+stock allowance 50877663432 saving allowance 35163265307 scaled MSE upper 9894510876015
+RMSE ppm 995 scaled slack in ppm squared 5739123985000000
+Upper MSE in squared ppm 1978902175203/2000000
+Slack to 1000 ppm in squared ppm 21097824797/2000000
+Slack to 995 ppm in squared ppm 1147824797/2000000
+Stationary and almost sure upper time RMS ceiling in ppm 995
+

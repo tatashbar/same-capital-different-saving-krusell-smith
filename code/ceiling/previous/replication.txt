@@ -1,0 +1,196 @@
+Household tables, loss, dynamics and initial wealth certificate
+Stage 0 updates: 150
+Stage 0 updates: 300
+Stage 0 updates: 450
+Stage 0 updates: 600
+Stage 0 updates: 750
+Stage 1 updates: 150
+Stage 1 updates: 300
+Stage 1 updates: 450
+Stage 1 updates: 600
+shape margins, numerator floor 724519/850000 curvature margin 7042687/42006150000
+max landing 5030047/100000 ceiling 252/5
+1812 221759 388242 6074 4963
+1850 207955 374008 6298 5155
+1900 190631 355933 6607 5418
+2000 151516 316141 7083 5833
+2100 109308 273735 7459 6169
+2200 64765 229400 7763 6449
+2300 13733 179417 7915 6598
+2400 -67747 100277 7432 6142
+2500 -158999 13472 6803 5582
+max landing 25140187/500000 ceiling 503/10
+1812 212100 380555 5807 4751
+1850 199081 366957 6058 4964
+1900 183162 349972 6410 5261
+2000 145422 311278 6931 5712
+2100 104129 269590 7335 6070
+2200 60203 225737 7660 6365
+2300 11156 177387 7859 6554
+2400 -69774 98842 7389 6112
+2500 -160847 12204 6766 5557
+max landing 25140109/500000 ceiling 503/10
+1812 210584 379383 5765 4719
+1850 197857 365988 6025 4938
+1900 182251 349246 6387 5242
+2000 144743 310737 6914 5698
+2100 103548 269145 7322 6059
+2200 59731 225351 7649 6357
+2300 10932 177187 7854 6549
+2400 -69974 98710 7385 6109
+2500 -161095 12037 6761 5553
+Final stock height 503/10
+Improved increments in millionths
+1811 1812 203584 373827
+1850 1851 197857 365988
+1900 1901 182251 349246
+2000 2001 144743 310737
+2100 2101 103548 269145
+2200 2201 59731 225351
+2300 2301 10932 177187
+2400 2401 -69974 98710
+2500 2501 -161095 12037
+Upper bounds on curvature costs in thousandths (rounded up), q and K: 19835734 3818246
+20 done 8298483 12140390 9935708 12630178 
+40 done 7571744 11359776 8984404 11932126 
+60 done 7325696 11060936 8673841 11667396 
+80 done 7233206 10941891 8558163 11560013 
+100 done 7196854 10894815 8512586 11515095 
+120 done 7182280 10875913 8494291 11496260 
+1811 0 20698409 2014734
+1811 1 16981035 2147328
+1850 0 22910796 1897056
+1850 1 18810106 2034858
+1900 0 24917313 1808646
+1900 1 20490438 1949038
+2000 0 28353836 1678389
+2000 1 23412834 1823576
+2100 0 31487217 1577798
+2100 1 26106537 1725237
+2200 0 34422953 1495550
+2200 1 28658235 1644682
+2300 0 37228279 1426003
+2300 1 31117940 1575173
+2400 0 39989342 1363452
+2400 1 33547692 1511882
+2500 0 42688047 1306805
+2500 1 35953891 1444232
+Maximum d up in 1e-8 36218790 minimum gamma down in 1e-8 1300233
+1811 0 20698409 2014734
+1811 1 16981035 2147328
+1850 0 22910796 1897056
+1850 1 18810106 2034858
+1900 0 24917313 1808646
+1900 1 20490438 1949038
+2000 0 28353836 1678389
+2000 1 23412834 1823576
+2100 0 31487217 1577798
+2100 1 26106537 1725237
+2200 0 34422953 1495550
+2200 1 28658235 1644682
+2300 0 36927715 1426003
+2300 1 30838829 1575173
+2400 0 36223023 1363452
+2400 1 30035373 1511882
+2500 0 34567942 1306805
+2500 1 28435509 1444232
+Maximum d up in 1e-8 36218790 minimum gamma down in 1e-8 1300233
+Matched 28160 static and 28160 forecast-dependent lower bounds for the loss from job risk.
+Minimum continuation margins in 1e-13 590319500 215324300
+Lower stock knot, upper stock knot (x10), B and G loss in millionths, price of mean saving (x1e5) by regime
+36 370 27902 20926 26 29
+37 380 29249 21801 25 29
+38 390 30610 22607 25 28
+39 400 31614 23248 24 28
+40 410 32813 23919 24 28
+41 420 33751 24572 23 27
+42 430 34719 25087 23 26
+43 440 35437 25532 22 26
+44 450 36255 25892 22 25
+45 460 36819 26228 22 25
+46 470 37413 26544 21 24
+47 480 38144 26766 21 23
+48 490 38520 26981 20 23
+49 500 38911 27084 19 22
+50 503 38267 26336 18 21
+Uniform B G in millionths 38911 27084
+Regime 0 arithmetic floor margin, billionths down 65584
+Regime 1 arithmetic floor margin, billionths down 36571
+bd.txt: OK
+cdf.tmp: OK
+cashbound.txt: OK
+Checked 18304 stock-regime-coefficient triples and 73216 drift values.
+Largest corner range in units 1e-10 432654524
+Checked 13324 binned triples and 4980 uniform triples.
+Largest binned corner range in units 1e-10 415703720
+All transport bounds match.
+Revised wealth certificate
+bd.txt: OK
+cdf.tmp: OK
+Checked 18304 stock-regime-coefficient triples and 73216 drift values.
+Largest corner range in units 1e-10 444421522
+All transport bounds match.
+Final wealth certificate
+bd.txt: OK
+cdf.tmp: OK
+Checked 18304 stock-regime-coefficient triples and 73216 drift values.
+Largest corner range in units 1e-10 448291684
+All transport bounds match.
+Initial aggregate example
+pointwise margin 0 in 1e-10 508387850
+pointwise margin 1 in 1e-10 10658020
+pointwise margin 2 in 1e-10 38513
+pointwise margin 3 in 1e-10 36466434
+period 2510 active 390
+missing mass in 1e-12 up 42
+mean stock center in 1e-10 397564661249
+mean log lower in 1e-10 36814913009
+mean log upper in 1e-10 36823480426
+weighted drift in 1e-10 2666743
+earlier drift in 1e-10 43586168
+fitted ppm squared 1450370
+Revised aggregate example
+pointwise margin 0 in 1e-10 508387850
+pointwise margin 1 in 1e-10 10658020
+pointwise margin 2 in 1e-10 38513
+pointwise margin 3 in 1e-10 36466434
+period 2670 active 390
+missing mass in 1e-12 up 44
+mean stock center in 1e-10 397295628404
+mean log lower in 1e-10 36808413987
+mean log upper in 1e-10 36816986770
+weighted drift in 1e-10 703022
+earlier drift in 1e-10 48294573
+fitted ppm squared 1363456
+Final aggregate example
+pointwise margin 0 in 1e-10 508387850
+pointwise margin 1 in 1e-10 10658020
+pointwise margin 2 in 1e-10 38513
+pointwise margin 3 in 1e-10 36466434
+period 2800 active 390
+missing mass in 1e-12 up 45
+mean stock center in 1e-10 397099678812
+mean log lower in 1e-10 36803680435
+mean log upper in 1e-10 36812257128
+weighted drift in 1e-10 326774
+earlier drift in 1e-10 51723931
+fitted ppm squared 1300153
+RMS verification and independent scale checks
+Upper bounds on curvature costs in thousandths (rounded up), q and K: 19835734 3818246
+Second derivative bounds rounded up, stock and saving 5287 60488
+Stock knots D at zero, scale 10000000000000 lower 117011121 upper 154325406
+witness fitted.txt scale 10000000000000 cells 704 subdivisions 8 224
+previous regime 0 maximum 97408639666696 index 2220 substep 8 right u 477761554164 565361530260
+previous regime 1 maximum -57708773006678 index 2455 substep 8 right u 9768146903663 9303942104418
+stock allowance 209301357264 saving allowance 210040198502 scaled MSE upper 20269274885775
+RMSE ppm 1424 scaled slack in ppm squared 8485114225000000
+witness adjusted.txt scale 10000000000000 cells 704 subdivisions 12 320
+previous regime 0 maximum 33173590709733 index 1851 substep 12 right u 4481921883931 2416809580398
+previous regime 1 maximum -7414923385622 index 1835 substep 12 right u 7828029038924 5231516261621
+stock allowance 85765604663 saving allowance 103939697266 scaled MSE upper 13069038963985
+RMSE ppm 1144 scaled slack in ppm squared 18321036015000000
+fitted ceiling ppm 1424 slack in 1e-7 squared ppm 8485114225
+adjusted ceiling ppm 1144 slack in 1e-7 squared ppm 18321036015
+barrier fitted squared ppm excess 754
+revised_barrier fitted squared ppm excess 1567
+final_barrier fitted squared ppm excess 553

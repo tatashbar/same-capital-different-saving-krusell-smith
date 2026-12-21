@@ -1,0 +1,5 @@
+bd4: OK
+cdf4: OK
+Verified curvature bounds in millionths 45727 8353
+Joint bounds 27744 corners 110976 largest range in 1e-10 units 60057192
+Loss-floor clearance at .09 in 1e-10 units 340824

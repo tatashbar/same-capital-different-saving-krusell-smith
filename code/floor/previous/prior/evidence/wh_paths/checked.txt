@@ -1,0 +1,6 @@
+a and w endpoints (millionths, outward) 1039349 1055463 992571 1006826
+Second moment, up by regime (millionths) B 95945
+Second moment, up by regime (millionths) G 97377
+0 [374, 34, 37] margin, billionths down 31313
+1 [375, 34, 39] margin, billionths down 31865
+2 [376, 34, 37] margin, billionths down 35075

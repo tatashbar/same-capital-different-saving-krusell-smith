@@ -1,0 +1,1 @@
+nodes, min and interpolated slack in 1e-14 5520 283163 163163

@@ -1,0 +1,29 @@
+potK371006.txt 56524 43910615445286 -121891131885802
+potN369962.txt 56524 34089160898 -125125030127
+potN371006.txt 56524 33802929002 -124064603501
+potO369962.txt 56524 34073383078 -125038443712
+potO371006.txt 56524 33788087658 -123981484701
+log in millionths 3698436 K in millionths 40509470
+old/new via mean, old/new log, old/new relative in thousandths of ppm
+1141475 1062545 979783 951550 979304 951098
+log in millionths 3699620 K in millionths 40561460
+old/new via mean, old/new log, old/new relative in thousandths of ppm
+1188007 1105110 1020126 991912 1019606 991420
+log in millionths 3701534 K in millionths 40645505
+old/new via mean, old/new log, old/new relative in thousandths of ppm
+1263227 1173918 1085343 1057158 1084754 1056600
+log in millionths 3704000 K in millionths 40753788
+old/new via mean, old/new log, old/new relative in thousandths of ppm
+1360141 1262571 1169368 1141222 1168684 1140571
+log in millionths 3705587 K in millionths 40823474
+old/new via mean, old/new log, old/new relative in thousandths of ppm
+1422510 1319623 1223214 1195091 1222466 1194377
+log in millionths 3710060 K in millionths 41019887
+old/new via mean, old/new log, old/new relative in thousandths of ppm
+1598299 1480428 1374348 1346292 1373404 1345386
+log in millionths 3730560 K in millionths 41920054
+old/new via mean, old/new log, old/new relative in thousandths of ppm
+2403949 2217402 2067004 2039252 2064869 2037174
+EX sufficient to give log MAE <1000 ppm, downward
+N 3699857280
+O 3699029339

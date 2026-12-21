@@ -1,0 +1,1 @@
+Excess, slope, corrected MSE at scale 100000: 1503928 3904325 1503932

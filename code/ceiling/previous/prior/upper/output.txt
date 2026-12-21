@@ -1,0 +1,19 @@
+Human wealth slack (millionths, down) 0 0 40123
+Human wealth slack (millionths, down) 0 1 40298
+Human wealth slack (millionths, down) 1 0 53686
+Human wealth slack (millionths, down) 1 1 53811
+Transfer targets (billionths) 1 50521594 40002144
+Transfer targets (billionths) 2 51089090 40355917
+Transfer targets (billionths) 3 51372107 40497060
+Transfer targets (billionths) 4 51512235 40558119
+Transfer targets (billionths) 5 51581362 40586017
+Transfer targets (billionths) 6 51615399 40599192
+Transfer targets (billionths) 7 51632142 40605530
+Ratio margins (parts per billion, down) [[210026, 176412], [387487, 156835]]
+Loss margins (trillionths, down) [[38216, 10936], [47550, 11711]]
+Penalty coefficient (millionths, up) 39302
+Interpolated Euler slack (trillionths, down) 0 16031
+Increase in stock floor at K=40 (billionths, down) 0 19117
+Interpolated Euler slack (trillionths, down) 1 15914
+Increase in stock floor at K=40 (billionths, down) 1 17691
+All inequalities passed.

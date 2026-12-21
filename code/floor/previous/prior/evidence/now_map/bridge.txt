@@ -1,0 +1,9 @@
+Three cells lower G, upper G, lower B margins in 1e-10 28523373 1996496 84758691
+Switch margin in 1e-10 24212
+Cohort endpoint lower 57.6, horizon 2639520
+Grid 36.23 36.61 43.31 employed PV upper in millionths 244192783 global max 269322478
+Gap lower in millionths 9596016
+Grid 36.59 36.91 43.31 employed PV upper in millionths 247214469 global max 271267295
+Gap lower in millionths 7479299
+Grid 36.89 37.11 43.31 employed PV upper in millionths 249250445 global max 272565967
+Gap lower in millionths 6193120

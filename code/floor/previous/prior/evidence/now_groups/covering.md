@@ -1,0 +1,7 @@
+# A common terminal run for the two perturbations
+
+This check supplements Section 1 of now_loss/loss.md. It gives the two-successor conclusion for **either current regime at every stock in the full interval** $[3.64,3.71]$.
+
+For $i=0,1$ let $J_i$ be as in that note. Fix a run length $n$ between 1 and 60. For each constant perturbation apply the $n$ maps of regime $i$ beginning with duration one to the interval $J_{1-i}$. Intersect the two resulting intervals, retaining closed inner enclosures. The union of those intersections over $n$ covers $J_i$. Run `python3 covering.py` after checking the assumptions and monotonicity with now_loss/exact.py. In units of $10^{-14}$ the contiguous coverage from the left endpoints reaches at least 370616130994962 and 374369828386599 respectively. These endpoints exceed the required 370000000000000 and 371000000000000.
+
+Given a target in $J_i$, choose a common final run length from that cover. Each perturbation now has a predecessor in $J_{1-i}$, possibly different. Extend the prehistories separately backwards and apply the rare-run support and contraction argument in now_loss. At date zero choose either current regime. Its duration is one after a switch or $\min(6,n+1)$ on a stay, identical under the two perturbations. Thus the two successor logs differ by exactly 86 ppm in the limiting support. Since $J_0\cup J_1=[3.64,3.71]$, the conclusion holds throughout that interval.

@@ -1,0 +1,3 @@
+regime 0 affine error ppm rounded up 4431
+regime 1 affine error ppm rounded up 3716
+stationary RMS relative error ppm rounded up 4089

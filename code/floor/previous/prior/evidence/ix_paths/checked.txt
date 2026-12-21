@@ -1,0 +1,16 @@
+a and w endpoints (millionths, outward) 1039349 1055463 992571 1006826
+3740 4620 G margin in billionths, rounded down 46202
+3740 5610 B margin in billionths, rounded down 45678
+3750 4480 G margin in billionths, rounded down 45611
+3750 5670 B margin in billionths, rounded down 44931
+3760 4340 G margin in billionths, rounded down 45290
+3760 5740 B margin in billionths, rounded down 46005
+3770 4200 G margin in billionths, rounded down 45232
+3770 5800 B margin in billionths, rounded down 45574
+3780 4050 G margin in billionths, rounded down 46770
+3780 5860 B margin in billionths, rounded down 45300
+3800 3780 G margin in billionths, rounded down 46650
+3800 5980 B margin in billionths, rounded down 45227
+3818 3500 G margin in billionths, rounded down 52367
+3818 6080 B margin in billionths, rounded down 44391
+Maximum interpolation loss across Z (billionths, up) 362

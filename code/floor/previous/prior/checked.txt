@@ -1,0 +1,63 @@
+19/5 2719/1000000 859/1000000
+189/50 2657/1000000 821/1000000
+151/40 2641/1000000 203/250000
+377/100 1313/500000 803/1000000
+753/200 2611/1000000 397/500000
+a and w endpoints (millionths, outward) 1039349 1055463 992571 1006826
+Second moment, up by regime (millionths) B 95945
+Second moment, up by regime (millionths) G 97377
+0 [374, 34, 37] margin, billionths down 31313
+1 [375, 34, 39] margin, billionths down 31865
+2 [376, 34, 37] margin, billionths down 35075
+Lower margins at scale 100000000000000 {('harmonic', 0): 2302354801, ('arithmetic', 0): 161188691915, ('V', 0): 2983721018829, ('P', 0): 2895499947040, ('U', 0): 26021696060478, ('harmonic', 1): 1687564237, ('arithmetic', 1): 243692143499, ('V', 1): 2695404615772, ('P', 1): 2614139050660, ('U', 1): 21098954100868}
+tail units 889 0 0 11090284415 17925409220
+tail units 889 0 1 1597055519 837597207
+loss bound in billionths, rounded up 738272
+tail units 889 1 0 11517479716 18599488035
+tail units 889 1 1 2172582521 1221436779
+loss bound in billionths, rounded up 535395
+CDF and integrated harmonic bounds passed
+Equality endpoint passed
+Rare perturbation, time windows, collision interval and mean passed
+spreads 1 50390 39910
+spreads 2 50891 40228
+spreads 3 51140 40354
+spreads 4 51263 40408
+effective losses, billionths [[61643, 20461], [71877, 21275]]
+All transfer inequalities passed
+All tangent checks passed
+job spread margin in billionths 0 4513
+job spread margin in billionths 1 1023
+conditional losses, billionths [[57224, 19072], [66715, 19830]]
+Regime 0 Euler margin, billionths 16
+Regime 1 Euler margin, billionths 17
+Mean log stock floor, units of 1e-9 3670853176
+1 37 39 374047 22 2512
+1 37 38 374150 27 2508
+1 37 37 374284 33 2519
+0 34 36 358924 33 2508
+0 35 36 359172 27 2506
+0 36 36 359438 22 2506
+job spread margin in billionths 0 4513
+job spread margin in billionths 1 1023
+conditional losses, billionths [[57224, 19072], [66715, 19830]]
+spreads 1 50390 39910
+spreads 2 50891 40228
+spreads 3 51140 40354
+spreads 4 51263 40408
+effective losses, billionths [[61643, 20461], [71877, 21275]]
+All transfer inequalities passed
+All tangent checks passed
+Regime 0 Euler margin, billionths 16
+Regime 1 Euler margin, billionths 17
+Mean log stock floor, units of 1e-9 3670900481
+1 37 39 374052 22 2500
+1 37 38 374154 27 2514
+1 37 37 374289 33 2501
+0 34 36 358929 33 2513
+0 35 36 359177 27 2510
+0 36 36 359443 22 2510
+threshold 471/125 mean comparison target 92227/25000 margin billionths 124506
+threshold 376789/100000 mean comparison target 36889799/10000000 margin billionths 14646
+threshold 753/200 mean comparison target 3689783/1000000 margin billionths 1303
+Slope-specific checks passed

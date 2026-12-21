@@ -1,0 +1,45 @@
+from fractions import Fraction as Q
+import sys
+sys.path.insert(0,'../ks_path/history')
+import paired as P
+from paired import exp_lo,exp_hi,check,beta,lam,a,d,lo,hi
+Z=P.Z=Q('3.824')
+p=Q('.006505')
+X0,X1=Q('3.58'),Q('3.94')
+Y0,Y1=Q('3.56'),Q('3.96')
+check(exp_hi(X0)<Q('36.23') and exp_lo(X1)>Q('50.9'))
+def shifts(k,l,b,c,t):
+    return [r*(Z-x)-t for x in (k,l) for r in (Q(b),Q(c))]
+v=shifts(X0,X1,'.034','.036',p)
+check(Y0<X0+min(v) and X1+max(v)<Y1)
+check(-Q('.011')<min(v) and max(v)<Q('.003'))
+u=v+shifts(Y0,Y1,'.034','.036',p)+shifts(Y0,Y1,'.037','.039',0)
+s0,s1,fl,fh,rl,rh=map(Q,['.078','.109','.988','1.011','.992','1.005'])
+check(s0<beta*exp_lo(-lam*Y1) and hi*exp_hi(-lam*Y0)<s1)
+check(fl<exp_lo(min(u)) and exp_hi(max(u))<fh)
+check(rl<beta*(d+a*s0) and beta*(d+a*s1)<rh)
+check(Q('.98')<fl/rh and fh/rl<Q('1.02'))
+check(exp_hi(max(v))/rl<Q('1.012'))
+T,Tp,Tpp=map(Q,['.1','.037','.054'])
+check(d+s0-fh>0 and (d+s1-fl)/rl<T)
+rp=beta*a*lam*s1
+check((-lam*s1+Q('.034')*fl)/rl>-Tp)
+check(-lam*s0+Q('.039')*fh+rp*T<0)
+check((lam**2*s1+Q('.039')**2*fh+lam*rp*T+2*rp*Tp)/rl<Tpp)
+check(d*exp_lo(X0-Y1)>Tpp)
+check((d+s0)*exp_lo(-max(v))-Tp>Q('1.012'))
+check((d+s1)*exp_hi(-min(v))<Q('1.097'))
+check((d+s1)*exp_hi(-min(v))+Tpp<Q('1.16'))
+check((d*Q('.036')**2+s1*lam**2)*exp_hi(-min(v))+Tpp<Q('.11'))
+check(Q('1.02')*(Q('.039')+rp/rl)<Q('.07'))
+check(max(Z-Y0,Y1-Z)<Q('.27'))
+check(Q('1.02')*Q('.27')**2<Q('.08'))
+check(Q('1.16')*Q('.27')**2+2*(Q('1.02')+Q('.07')*Q('.27'))*Q('.27')+Q('.08')<Q('.75'))
+worst=max(P.upper(Q(k,400),p,Q(g,1000),Q(b,1000),0) for k in range(1432,1577) for g in (37,39) for b in (34,36))
+err=(Q('.11')/400**2+Q('.83')/500**2)/8
+print('B residual (billionths, up)',-(-(worst+err)*10**9//1))
+check(worst+err<-Q(39,10**6))
+check((Q('1.097')**2+Q('1.02')**2+7*Q('.117')**2)/16<Q('.39')**2)
+g,b=Q('.037'),Q('.034')
+check(b+(1+3*b)*g/(1+3*g)>Q('.0707'))
+check(Q('.0707')*(Z-Q('3.73056'))-Q('.0001')>p)
