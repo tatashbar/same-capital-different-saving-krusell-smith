@@ -3,7 +3,9 @@
 ## What can actually be proved about approximate aggregation in the Krusell-Smith economy
 
 Tohid Atashbar. Version 1.0, 21 December 2026. Not yet peer reviewed.
-DOI: (added at release)
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25507093 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25507094 .
+
+This is ongoing work. For the most recent version, check https://github.com/tatashbar/same-capital-different-saving-krusell-smith.
 
 ## What this is
 
@@ -77,4 +79,4 @@ Text, technical notes, data tables and saved outputs of the author: CC BY 4.0. P
 
 ## How to cite
 
-Atashbar, T. (2026). *Same capital, different saving: believed to 0.003%, proved to 0.1%. What can actually be proved about approximate aggregation in the Krusell-Smith economy.* Version 1.0, 21 December 2026. https://github.com/tatashbar/same-capital-different-saving-krusell-smith. See `CITATION.cff`.
+Atashbar, T. (2026). *Same capital, different saving: believed to 0.003%, proved to 0.1%. What can actually be proved about approximate aggregation in the Krusell-Smith economy.* Version 1.0, 21 December 2026. https://doi.org/10.5281/zenodo.25507093 (all versions); https://github.com/tatashbar/same-capital-different-saving-krusell-smith. See `CITATION.cff`.
