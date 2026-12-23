@@ -77,6 +77,10 @@ Every result stated in the paper was divided into parts, and each part was read 
 
 Text, technical notes, data tables and saved outputs of the author: CC BY 4.0. Programs of the author: MIT. See `LICENSE`.
 
+## Additional material for the journal version
+
+`journal-version-additional-material/additional_material.pdf` (with its LaTeX source, a small file of cross-reference numbers and its own `SHA256SUMS`) contains proofs and tables that complement a shorter journal version of this paper, "Bounds on the Error of Approximate Aggregation in the Krusell-Smith Economy", and its Online Appendix. It adds no result beyond version 1.0 of the text; it arranges proofs of that version under the numbers used in the journal version. It is in the folder https://github.com/tatashbar/same-capital-different-saving-krusell-smith/tree/main/journal-version-additional-material .
+
 ## How to cite
 
 Atashbar, T. (2026). *Same capital, different saving: believed to 0.003%, proved to 0.1%. What can actually be proved about approximate aggregation in the Krusell-Smith economy.* Version 1.0, 21 December 2026. https://doi.org/10.5281/zenodo.25507093 (all versions); https://github.com/tatashbar/same-capital-different-saving-krusell-smith. See `CITATION.cff`.
